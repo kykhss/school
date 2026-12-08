@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LSS & USS Scholarship Coaching — Student Exam Portal</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js for Exam Performance & Sector Analytics Graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 leading-tight truncate">
+            LSS & USS Coaching Portal
+          </h1>
+          <p class="text-[11px] font-medium text-slate-500 hidden sm:block">
+            Kerala Scholarship Mock Test & Sector Diagnostic System
+          </p>
+        </div>
+      </div>
+
+      <!-- Student Profile Pill, Refresh & Logout (Visible after login) -->
+      <div id="nav-student-box" class="hidden items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="hidden md:flex flex-col text-right mr-1">
+          <span id="nav-student-name" class="text-xs font-bold text-slate-900">Student Name</span>
+          <span id="nav-student-meta" class="text-[11px] font-medium text-slate-500">Class 7-A • USS</span>
+        </div>
+        <span id="nav-course-badge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+          USS
+        </span>
+        <button
+          id="refresh-exams-btn"
+          type="button"
+          title="Refresh Exams & Scores"
+          class="px-3 py-2 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition flex items-center gap-1.5"
+        >
+          <i id="refresh-exams-icon" class="fa-solid fa-rotate"></i>
+          <span class="hidden sm:inline">Refresh Exams</span>
+        </button>
+        <button
+          id="logout-btn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="hidden sm:inline">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION & LOADING OVERLAY                                  -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <div id="global-loader" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 shadow-2xl border border-slate-100 flex flex-col items-center gap-3 max-w-xs w-full text-center">
+      <div class="w-11 h-11 rounded-full border-4 border-indigo-100 border-t-indigo-600 animate-spin"></div>
+      <p id="loader-text" class="text-sm font-bold text-slate-800">Connecting to Exam Server...</p>
+      <p class="text-xs text-slate-500">Please wait a moment</p>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Replaces alert/confirm) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-start gap-3.5">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirm-title" class="text-base font-bold text-slate-900">Confirm Action</h3>
+          <p id="confirm-message" class="text-sm text-slate-600 mt-1 leading-relaxed">Are you sure?</p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          Cancel
+        </button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 1: STUDENT LOGIN SCREEN                                        -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-login" class="max-w-md mx-auto">
+      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+        <!-- Top Banner -->
+        <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-800 px-6 py-8 text-white text-center relative overflow-hidden">
+          <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-3 shadow-inner">
+            <i class="fa-solid fa-user-graduate text-2xl"></i>
+          </div>
+          <h2 class="text-xl font-extrabold tracking-tight">Student Exam Login</h2>
+          <p class="text-xs text-indigo-100 mt-1">
+            Sign in with your Admission Number & Date of Birth
+          </p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="p-6 sm:p-8 space-y-5">
+          <div>
+            <label for="login-adnumber" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              Admission Number
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <i class="fa-solid fa-id-card"></i>
+              </span>
+              <input
+                id="login-adnumber"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="e.g., 2001"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              Password (DOB in ddmmyyyy)
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <i class="fa-solid fa-calendar-day"></i>
+              </span>
+              <input
+                id="login-password"
+                type="password"
+                inputmode="numeric"
+                maxlength="8"
+                required
+                autocomplete="current-password"
+                placeholder="e.g., 22082013"
+                class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              />
+              <button
+                type="button"
+                id="toggle-pass-btn"
+                aria-label="Toggle password visibility"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600"
+              >
+                <i id="toggle-pass-icon" class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1">
+              <i class="fa-solid fa-circle-info text-indigo-500"></i>
+              Format: Day + Month + Year without slashes (e.g., 09012014)
+            </p>
+          </div>
+
+          <!-- Remember Credentials Toggle & Clear Saved Option -->
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input
+                id="remember-me-checkbox"
+                type="checkbox"
+                checked
+                class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              />
+              <span class="text-xs font-semibold text-slate-600">Remember login on this device</span>
+            </label>
+            <button
+              id="forget-creds-btn"
+              type="button"
+              class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline transition"
+            >
+              Forget saved
+            </button>
+          </div>
+
+          <button
+            id="login-submit-btn"
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2"
+          >
+            <span>Sign In to Exam Portal</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <!-- Quick Demo Helper -->
+          <div class="pt-3 border-t border-slate-100">
+            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 text-center">
+              Quick Demo Credentials
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="fillDemoLogin('1001', '15052016')"
+                class="p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-left transition"
+              >
+                <div class="text-[11px] font-bold text-indigo-700">LSS Demo (Class 4)</div>
+                <div class="text-[11px] text-slate-600 font-mono">1001 / 15052016</div>
+              </button>
+              <button
+                type="button"
+                onclick="fillDemoLogin('2003', '30122013')"
+                class="p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-left transition"
+              >
+                <div class="text-[11px] font-bold text-emerald-700">USS Demo (Class 7)</div>
+                <div class="text-[11px] text-slate-600 font-mono">2003 / 30122013</div>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 2: STUDENT EXAM DASHBOARD                                      -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-dashboard" class="hidden space-y-6">
+      <!-- Student Welcome Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span id="dash-course-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
+            <i class="fa-solid fa-award"></i> USS SCHOLARSHIP BATCH
+          </span>
+          <h2 id="dash-welcome" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Welcome back, Student!
+          </h2>
+          <p id="dash-details" class="text-xs sm:text-sm text-slate-500 mt-1">
+            Admission No: 2001 • Class 7-A • Mobile: 9847020001
+          </p>
+        </div>
+
+        <!-- Summary KPI Badges -->
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <div class="px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <div id="dash-kpi-attended" class="text-lg font-extrabold text-indigo-700">0</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Attended</div>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <div id="dash-kpi-avg" class="text-lg font-extrabold text-emerald-600">0%</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Avg Score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attended Exam Results Graph Card (Shown when student has >= 1 completed exam) -->
+      <div id="dash-analytics-card" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-chart-line text-indigo-600"></i>
+              Attended Exam Performance Overview
+            </h3>
+            <p class="text-xs text-slate-500">Percentage score comparison across all your completed tests</p>
+          </div>
+          <span id="dash-best-score-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-center">
+            Best Score: 0%
+          </span>
+        </div>
+        <div class="relative w-full h-60 sm:h-64">
+          <canvas id="dashboard-history-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Available & Completed Exams Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600">
+            Assigned Practice & Mock Exams
+          </h3>
+          <span id="dash-exam-count" class="text-xs font-bold text-slate-500">0 Exams</span>
+        </div>
+        <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 3: ACTIVE TIMED EXAM INTERFACE                                 -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-exam" class="hidden space-y-5">
+      <!-- Sticky Exam Status Header -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="exam-badge-id" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-900 text-white">
+              USS-MOCK-01
+            </span>
+            <span id="exam-progress-label" class="text-xs font-bold text-slate-500">
+              Answered 0 of 6
+            </span>
+          </div>
+          <h2 id="exam-active-title" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+            Exam Title
+          </h2>
+        </div>
+
+        <!-- Countdown Timer Pill -->
+        <div class="flex items-center gap-3">
+          <div id="timer-box" class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center gap-2.5">
+            <i class="fa-regular fa-clock text-indigo-600 text-base"></i>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 leading-none">Time Left</div>
+              <div id="exam-timer" class="text-base sm:text-lg font-extrabold font-mono leading-tight">20:00</div>
+            </div>
+          </div>
+
+          <button
+            id="top-submit-exam-btn"
+            type="button"
+            class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-100 transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Submit Test</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Exam Grid: Question Card (Left) + Question Palette (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Display Card -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
+                Question 1
+              </span>
+              <span id="q-sector-badge" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+                Sector
+              </span>
+              <span id="q-level-badge" class="px-2.5 py-1 rounded-xl text-xs font-bold border">
+                Medium
+              </span>
+            </div>
+
+            <button
+              id="mark-review-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1.5"
+            >
+              <i class="fa-regular fa-bookmark"></i>
+              <span>Mark for Review</span>
+            </button>
+          </div>
+
+          <!-- Question Stem -->
+          <div id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+            Question text loads here...
+          </div>
+
+          <!-- Shuffled Options Container -->
+          <div id="q-options-list" class="space-y-3"></div>
+
+          <!-- Navigation Footer -->
+          <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button
+                id="prev-q-btn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 disabled:opacity-40"
+              >
+                <i class="fa-solid fa-chevron-left"></i> Previous
+              </button>
+              <button
+                id="clear-choice-btn"
+                type="button"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-500 font-semibold text-xs transition"
+              >
+                Clear Choice
+              </button>
+            </div>
+
+            <button
+              id="next-q-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5"
+            >
+              <span>Save & Next</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+              Question Palette
+            </h3>
+            <span class="text-[11px] font-semibold text-slate-400">
+              Tap to jump
+            </span>
+          </div>
+
+          <!-- Palette Grid -->
+          <div id="question-palette" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2"></div>
+
+          <!-- Legend -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] font-semibold text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span> Answered
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-amber-400 inline-block"></span> Marked Review
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-indigo-600 inline-block"></span> Current
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-300 inline-block"></span> Unanswered
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 4: POST-EXAM & SAVED SCORECARD, GRAPH & FULL REVIEW            -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Top Scorecard Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
+              <i class="fa-solid fa-circle-check"></i> Evaluated Response Report
+            </span>
+            <h2 id="res-exam-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Exam Result Summary
+            </h2>
+            <p id="res-composite-id" class="text-xs font-mono text-slate-500 mt-1">
+              Response ID: USS-MOCK-01-2001
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="text-center px-5 py-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+              <div class="text-[11px] font-bold uppercase text-indigo-500">Score</div>
+              <div id="res-score-fraction" class="text-2xl sm:text-3xl font-extrabold text-indigo-700">4 / 6</div>
+            </div>
+            <div class="text-center px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+              <div class="text-[11px] font-bold uppercase text-emerald-600">Accuracy</div>
+              <div id="res-percentage" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">67%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Difficulty Level Breakdown Pills -->
+        <div id="res-level-breakdown" class="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Sector Performance Graph + Improvement Areas Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Sector-Wise Bar Chart -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-chart-column text-indigo-600"></i>
+            Sector-Wise Performance Graph
+          </h3>
+          <p class="text-xs text-slate-500 mb-4">Accuracy percentage across each subject/topic sector in this exam</p>
+          <div class="relative w-full h-64">
+            <canvas id="result-sector-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Sector Improvement Areas -->
+        <div id="weak-sectors-card" class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-amber-600"></i>
+              Recommended Sectors to Improve
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">
+              Sectors below 60% accuracy are highlighted for focused coaching revision.
+            </p>
+            <div id="weak-sectors-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question-by-Question True/Fail Review -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">
+              Question-by-Question Answer Key & Review
+            </h3>
+            <p class="text-xs text-slate-500">Full question review with your selected choice, right answer, and explanation</p>
+          </div>
+          <button
+            type="button"
+            onclick="backToDashboard()"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+          </button>
+        </div>
+
+        <div id="res-review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * ============================================================================
+     * CONFIGURATION & GLOBAL STATE
+     * ============================================================================
+     */
+    const API_URL = "https://script.google.com/macros/s/AKfycbzObeIr59svEQcEZXoP5WeO2hZTycZ9erqnHcKPxP-l_EW42hK3ks13HMLj8Yy5wRNG/exec";
+
+    const state = {
+      student: null,
+      password: "",
+      exams: [],
+      activeExam: null,     // { exam_id, title, course, duration_mins, questions: [...shuffled] }
+      currentIndex: 0,
+      answers: {},          // { "uss-1": "B", ... } (Original option keys!)
+      markedReview: {},     // { "uss-1": true, ... }
+      endTimeMs: null,
+      timerInterval: null,
+      isSubmitting: false
+    };
+
+    let dashboardChartInstance = null;
+    let resultSectorChartInstance = null;
+
+    /**
+     * ============================================================================
+     * LOCAL CREDENTIAL STORAGE HELPERS
+     * ============================================================================
+     */
+    const SAVED_CREDS_KEY = "lss_uss_saved_credentials";
+
+    function getSavedCredentials() {
+      try {
+        const raw = localStorage.getItem(SAVED_CREDS_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveCredentialsLocally(adnumber, password, autoLogin = true) {
+      try {
+        localStorage.setItem(SAVED_CREDS_KEY, JSON.stringify({
+          adnumber,
+          password,
+          autoLogin,
+          savedAt: new Date().toISOString()
+        }));
+        updateForgetButtonVisibility();
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function clearSavedCredentials() {
+      localStorage.removeItem(SAVED_CREDS_KEY);
+      updateForgetButtonVisibility();
+    }
+
+    function updateForgetButtonVisibility() {
+      const btn = document.getElementById("forget-creds-btn");
+      if (!btn) return;
+      if (getSavedCredentials()) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("forget-creds-btn").addEventListener("click", () => {
+      clearSavedCredentials();
+      document.getElementById("login-adnumber").value = "";
+      document.getElementById("login-password").value = "";
+      showToast("Saved login credentials removed from this device.", "info");
+    });
+
+    /**
+     * ============================================================================
+     * FISHER-YATES SHUFFLING UTILITIES (Silent Anti-Malpractice Randomization)
+     * ============================================================================
+     */
+    function fisherYatesShuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Shuffles question order AND shuffles A/B/C/D option order inside each question
+     * while preserving `origKey` ("A"|"B"|"C"|"D") so grading against Google Sheets stays 100% exact.
+     */
+    function buildShuffledExamQuestions(rawQuestions) {
+      const displayLetters = ["A", "B", "C", "D"];
+      const shuffledQs = fisherYatesShuffle(rawQuestions);
+
+      return shuffledQs.map(q => {
+        const optionEntries = Object.entries(q.options || {})
+          .filter(([, text]) => text !== null && text !== undefined && String(text).trim() !== "")
+          .map(([origKey, text]) => ({
+            origKey: origKey.toUpperCase(),
+            text: String(text)
+          }));
+
+        const shuffledOpts = fisherYatesShuffle(optionEntries).map((opt, idx) => ({
+          displayLabel: displayLetters[idx] || String(idx + 1),
+          origKey: opt.origKey,
+          text: opt.text
+        }));
+
+        return {
+          id: q.id,
+          sector: q.sector,
+          level: q.level || "Medium",
+          question: q.question,
+          shuffledOptions: shuffledOpts
+        };
+      });
+    }
+
+    /**
+     * ============================================================================
+     * UI HELPERS: VIEWS, LOADERS, TOASTS, CUSTOM MODAL
+     * ============================================================================
+     */
+    function showView(viewId) {
+      ["view-login", "view-dashboard", "view-exam", "view-result"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+
+      const navBox = document.getElementById("nav-student-box");
+      const refreshBtn = document.getElementById("refresh-exams-btn");
+      if (viewId === "view-login") {
+        navBox.classList.add("hidden");
+        navBox.classList.remove("flex");
+      } else {
+        navBox.classList.remove("hidden");
+        navBox.classList.add("flex");
+        // Show Refresh Exams in top bar on Dashboard & Result views, hide during active timed test
+        if (viewId === "view-exam") {
+          refreshBtn.classList.add("hidden");
+        } else {
+          refreshBtn.classList.remove("hidden");
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setLoading(isLoading, message = "Loading...") {
+      const loader = document.getElementById("global-loader");
+      document.getElementById("loader-text").textContent = message;
+      if (isLoading) {
+        loader.classList.remove("hidden");
+      } else {
+        loader.classList.add("hidden");
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const styles = {
+        success: "bg-emerald-600 text-white border-emerald-700",
+        error: "bg-rose-600 text-white border-rose-700",
+        warning: "bg-amber-500 text-slate-950 border-amber-600",
+        info: "bg-slate-900 text-white border-slate-800"
+      };
+      const icons = {
+        success: "fa-circle-check",
+        error: "fa-circle-exclamation",
+        warning: "fa-triangle-exclamation",
+        info: "fa-circle-info"
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i>
+        <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-6px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function showConfirmDialog(title, message, okText = "Confirm", isDanger = false) {
+      return new Promise(resolve => {
+        const modal = document.getElementById("confirm-modal");
+        document.getElementById("confirm-title").textContent = title;
+        document.getElementById("confirm-message").textContent = message;
+
+        const okBtn = document.getElementById("confirm-ok-btn");
+        const cancelBtn = document.getElementById("confirm-cancel-btn");
+        okBtn.textContent = okText;
+        okBtn.className = isDanger
+          ? "px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition"
+          : "px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition";
+
+        modal.classList.remove("hidden");
+
+        const cleanup = result => {
+          modal.classList.add("hidden");
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          resolve(result);
+        };
+
+        okBtn.onclick = () => cleanup(true);
+        cancelBtn.onclick = () => cleanup(false);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getLevelBadgeClasses(level) {
+      const l = String(level || "Medium").toLowerCase();
+      if (l === "easy") return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      if (l === "hard") return "bg-rose-50 text-rose-700 border-rose-200";
+      return "bg-amber-50 text-amber-700 border-amber-200";
+    }
+
+    /**
+     * ============================================================================
+     * API COMMUNICATION HELPERS (Google Apps Script Web App)
+     * ============================================================================
+     */
+    async function apiGet(params) {
+      const url = new URL(API_URL);
+      Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+      const res = await fetch(url.toString(), { method: "GET" });
+      const data = await res.json();
+      if (data.status === "error") throw new Error(data.message || "Server error");
+      return data;
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status === "error") throw new Error(data.message || "Submission failed");
+      return data;
+    }
+
+    /**
+     * ============================================================================
+     * AUTHENTICATION & DASHBOARD FLOW
+     * ============================================================================
+     */
+    function fillDemoLogin(ad, dob) {
+      document.getElementById("login-adnumber").value = ad;
+      document.getElementById("login-password").value = dob;
+    }
+
+    document.getElementById("toggle-pass-btn").addEventListener("click", () => {
+      const input = document.getElementById("login-password");
+      const icon = document.getElementById("toggle-pass-icon");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.classList.replace("fa-eye", "fa-eye-slash");
+      } else {
+        input.type = "password";
+        icon.classList.replace("fa-eye-slash", "fa-eye");
+      }
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const adnumber = document.getElementById("login-adnumber").value.trim();
+      const password = document.getElementById("login-password").value.trim();
+      const rememberMe = document.getElementById("remember-me-checkbox").checked;
+
+      if (!adnumber || password.length !== 8) {
+        showToast("Enter your Admission Number and 8-digit DOB (ddmmyyyy).", "warning");
+        return;
+      }
+
+      setLoading(true, "Verifying Student Credentials...");
+      try {
+        const data = await apiGet({
+          action: "studentLogin",
+          adnumber,
+          password
+        });
+
+        state.student = data.student;
+        state.password = password;
+        state.exams = data.exams || [];
+
+        if (rememberMe) {
+          saveCredentialsLocally(adnumber, password, true);
+        } else {
+          clearSavedCredentials();
+        }
+
+        renderDashboard();
+        showView("view-dashboard");
+        showToast(`Welcome back, ${state.student.name}!`, "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      if (state.activeExam) {
+        const ok = await showConfirmDialog(
+          "Leave Active Exam?",
+          "You are currently inside an exam. Logging out now will pause your screen until you return.",
+          "Logout Anyway",
+          true
+        );
+        if (!ok) return;
+      }
+      clearInterval(state.timerInterval);
+      state.student = null;
+      state.password = "";
+      state.activeExam = null;
+
+      // Keep credentials pre-filled on the login form, but disable instant auto-login until they click Sign In again
+      const saved = getSavedCredentials();
+      if (saved && saved.adnumber && saved.password) {
+        saveCredentialsLocally(saved.adnumber, saved.password, false);
+        document.getElementById("login-adnumber").value = saved.adnumber;
+        document.getElementById("login-password").value = saved.password;
+      } else {
+        document.getElementById("login-password").value = "";
+      }
+
+      updateForgetButtonVisibility();
+      showView("view-login");
+    });
+
+    document.getElementById("refresh-exams-btn").addEventListener("click", async () => {
+      if (!state.student) return;
+      const icon = document.getElementById("refresh-exams-icon");
+      icon.classList.add("fa-spin");
+      setLoading(true, "Refreshing Assigned Exams...");
+      try {
+        const data = await apiGet({
+          action: "studentLogin",
+          adnumber: state.student.adnumber,
+          password: state.password
+        });
+        state.exams = data.exams || [];
+        renderDashboard();
+        if (!document.getElementById("view-dashboard").classList.contains("hidden")) {
+          showToast("Exam list and scores updated.", "success");
+        } else {
+          showView("view-dashboard");
+          showToast("Dashboard refreshed.", "success");
+        }
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        icon.classList.remove("fa-spin");
+        setLoading(false);
+      }
+    });
+
+    function renderDashboard() {
+      const st = state.student;
+      document.getElementById("nav-student-name").textContent = st.name;
+      document.getElementById("nav-student-meta").textContent = `Class ${st.class}-${st.div} • Ad #${st.adnumber}`;
+      document.getElementById("nav-course-badge").textContent = st.course;
+
+      document.getElementById("dash-course-pill").innerHTML = `<i class="fa-solid fa-award"></i> ${escapeHtml(st.course)} SCHOLARSHIP BATCH`;
+      document.getElementById("dash-welcome").textContent = `Welcome, ${st.name}`;
+      document.getElementById("dash-details").textContent =
+        `Admission No: ${st.adnumber}  •  Class ${st.class}-${st.div}  •  Mobile: ${st.mobile || "N/A"}`;
+
+      const attendedExams = state.exams.filter(ex => ex.attempted && ex.result);
+      const totalAttended = attendedExams.length;
+      let avgPct = 0;
+      let bestPct = 0;
+
+      if (totalAttended > 0) {
+        const pcts = attendedExams.map(ex =>
+          ex.result.total > 0 ? Math.round((ex.result.score / ex.result.total) * 100) : 0
+        );
+        avgPct = Math.round(pcts.reduce((acc, v) => acc + v, 0) / totalAttended);
+        bestPct = Math.max(...pcts);
+      }
+
+      document.getElementById("dash-kpi-attended").textContent = totalAttended;
+      document.getElementById("dash-kpi-avg").textContent = `${avgPct}%`;
+      document.getElementById("dash-exam-count").textContent = `${state.exams.length} Exam(s)`;
+
+      // Render Attended Exams Performance Graph
+      const analyticsCard = document.getElementById("dash-analytics-card");
+      if (totalAttended > 0) {
+        analyticsCard.classList.remove("hidden");
+        document.getElementById("dash-best-score-badge").textContent = `Best Score: ${bestPct}%`;
+        renderDashboardHistoryChart(attendedExams);
+      } else {
+        analyticsCard.classList.add("hidden");
+      }
+
+      const grid = document.getElementById("exams-grid");
+      grid.innerHTML = "";
+
+      if (state.exams.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
+            <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-2"></i>
+            <p class="text-sm font-bold text-slate-700">No active exams assigned for ${escapeHtml(st.course)} right now.</p>
+            <p class="text-xs text-slate-500 mt-1">Check back later or click Refresh Exams in the top bar.</p>
+          </div>
+        `;
+        return;
+      }
+
+      state.exams.forEach(exam => {
+        const isDone = exam.attempted && exam.result;
+        const pct = isDone && exam.result.total > 0
+          ? Math.round((exam.result.score / exam.result.total) * 100)
+          : 0;
+
+        // Check if an in-progress exam exists in localStorage
+        const savedDraft = localStorage.getItem(getStorageKey(exam.exam_id));
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 text-slate-700 font-mono">
+                ${escapeHtml(exam.exam_id)}
+              </span>
+              ${isDone
+                ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                     <i class="fa-solid fa-check-circle mr-1"></i> Completed (${exam.result.score}/${exam.result.total} • ${pct}%)
+                   </span>`
+                : savedDraft
+                  ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">
+                       <i class="fa-solid fa-hourglass-half mr-1"></i> In Progress
+                     </span>`
+                  : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                       <i class="fa-solid fa-circle-play mr-1"></i> Ready to Start
+                     </span>`
+              }
+            </div>
+
+            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+              ${escapeHtml(exam.title)}
+            </h4>
+
+            <div class="flex flex-wrap items-center gap-4 mt-3 text-xs font-semibold text-slate-500">
+              <span><i class="fa-regular fa-circle-question text-indigo-500 mr-1"></i> ${exam.question_count} Questions</span>
+              <span><i class="fa-regular fa-clock text-indigo-500 mr-1"></i> ${exam.duration_mins} Minutes</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            ${isDone
+              ? `<button
+                   type="button"
+                   onclick="viewSavedSummary('${escapeHtml(exam.exam_id)}')"
+                   class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm"
+                 >
+                   <i class="fa-solid fa-chart-pie"></i>
+                   <span>View Sector Breakdown & Review</span>
+                 </button>`
+              : `<button
+                   type="button"
+                   onclick="startOrResumeExam('${escapeHtml(exam.exam_id)}')"
+                   class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-100 transition flex items-center justify-center gap-2"
+                 >
+                   <i class="fa-solid ${savedDraft ? "fa-play" : "fa-pen-to-square"}"></i>
+                   <span>${savedDraft ? "Resume Exam Now" : "Start Exam Now"}</span>
+                 </button>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderDashboardHistoryChart(attendedExams) {
+      const ctx = document.getElementById("dashboard-history-chart");
+      if (!ctx) return;
+
+      if (dashboardChartInstance) {
+        dashboardChartInstance.destroy();
+      }
+
+      const labels = attendedExams.map(ex => ex.exam_id);
+      const percentages = attendedExams.map(ex =>
+        ex.result.total > 0 ? Math.round((ex.result.score / ex.result.total) * 100) : 0
+      );
+      const barColors = percentages.map(p =>
+        p >= 75 ? "#10b981" : p >= 50 ? "#4f46e5" : "#f59e0b"
+      );
+
+      dashboardChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Score (%)",
+            data: percentages,
+            backgroundColor: barColors,
+            borderRadius: 10,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (context) => {
+                  const ex = attendedExams[context.dataIndex];
+                  return `Marks: ${ex.result.score} / ${ex.result.total} (${ex.title})`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { callback: val => val + "%", font: { family: "Inter", size: 11 } },
+              grid: { color: "#f1f5f9" }
+            },
+            x: {
+              ticks: { font: { family: "Inter", weight: "bold", size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * EXAM LAUNCH, SHUFFLE PERSISTENCE & TIMED RUNNER
+     * ============================================================================
+     */
+    function getStorageKey(examId) {
+      return `lss_uss_attempt_${state.student.adnumber}_${examId}`;
+    }
+
+    function getCachedReviewKey(examId) {
+      return `lss_uss_review_${state.student.adnumber}_${examId}`;
+    }
+
+    function saveExamProgressToLocal() {
+      if (!state.activeExam || !state.student) return;
+      const payload = {
+        exam: state.activeExam,
+        answers: state.answers,
+        markedReview: state.markedReview,
+        endTimeMs: state.endTimeMs,
+        currentIndex: state.currentIndex
+      };
+      localStorage.setItem(getStorageKey(state.activeExam.exam_id), JSON.stringify(payload));
+    }
+
+    async function startOrResumeExam(examId) {
+      const storageKey = getStorageKey(examId);
+      const savedRaw = localStorage.getItem(storageKey);
+
+      // Resume existing shuffled attempt if available
+      if (savedRaw) {
+        try {
+          const saved = JSON.parse(savedRaw);
+          if (saved && saved.exam && saved.endTimeMs) {
+            state.activeExam = saved.exam;
+            state.answers = saved.answers || {};
+            state.markedReview = saved.markedReview || {};
+            state.endTimeMs = saved.endTimeMs;
+            state.currentIndex = saved.currentIndex || 0;
+            launchExamScreen();
+            showToast("Resumed your active test session.", "info");
+            return;
+          }
+        } catch {
+          localStorage.removeItem(storageKey);
+        }
+      }
+
+      const examMeta = state.exams.find(e => e.exam_id === examId);
+      const ok = await showConfirmDialog(
+        "Start Timed Exam?",
+        `You are about to start "${examMeta ? examMeta.title : examId}" (${examMeta ? examMeta.duration_mins : ""} mins). Once started, the countdown timer cannot be paused.`,
+        "Begin Exam Now",
+        false
+      );
+      if (!ok) return;
+
+      setLoading(true, "Preparing Exam Paper...");
+      try {
+        const data = await apiGet({
+          action: "getExamPaper",
+          exam_id: examId,
+          adnumber: state.student.adnumber,
+          password: state.password
+        });
+
+        const shuffledQuestions = buildShuffledExamQuestions(data.exam.questions || []);
+        if (shuffledQuestions.length === 0) {
+          throw new Error("This exam has no questions configured yet.");
+        }
+
+        state.activeExam = {
+          exam_id: data.exam.exam_id,
+          title: data.exam.title,
+          course: data.exam.course,
+          duration_mins: data.exam.duration_mins,
+          questions: shuffledQuestions
+        };
+        state.answers = {};
+        state.markedReview = {};
+        state.currentIndex = 0;
+        state.endTimeMs = Date.now() + data.exam.duration_mins * 60 * 1000;
+
+        saveExamProgressToLocal();
+        launchExamScreen();
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function launchExamScreen() {
+      document.getElementById("exam-badge-id").textContent = state.activeExam.exam_id;
+      document.getElementById("exam-active-title").textContent = state.activeExam.title;
+      showView("view-exam");
+      renderCurrentQuestion();
+      startCountdownTimer();
+    }
+
+    function startCountdownTimer() {
+      clearInterval(state.timerInterval);
+
+      const tick = () => {
+        const remainingMs = state.endTimeMs - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(state.timerInterval);
+          document.getElementById("exam-timer").textContent = "00:00";
+          showToast("Time is up! Submitting your answers automatically...", "warning");
+          submitExamFinal(true);
+          return;
+        }
+
+        const totalSec = Math.floor(remainingMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        document.getElementById("exam-timer").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+        const timerBox = document.getElementById("timer-box");
+        if (totalSec <= 60) {
+          timerBox.className = "px-4 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 flex items-center gap-2.5 animate-pulse";
+        } else {
+          timerBox.className = "px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center gap-2.5";
+        }
+      };
+
+      tick();
+      state.timerInterval = setInterval(tick, 1000);
+    }
+
+    function renderCurrentQuestion() {
+      const qs = state.activeExam.questions;
+      const q = qs[state.currentIndex];
+      const total = qs.length;
+
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById("exam-progress-label").textContent = `Answered ${answeredCount} of ${total}`;
+
+      document.getElementById("q-number-badge").textContent = `Question ${state.currentIndex + 1} / ${total}`;
+      document.getElementById("q-sector-badge").textContent = q.sector;
+
+      const lvlBadge = document.getElementById("q-level-badge");
+      lvlBadge.textContent = q.level;
+      lvlBadge.className = `px-2.5 py-1 rounded-xl text-xs font-bold border ${getLevelBadgeClasses(q.level)}`;
+
+      const isMarked = Boolean(state.markedReview[q.id]);
+      const markBtn = document.getElementById("mark-review-btn");
+      markBtn.innerHTML = isMarked
+        ? `<i class="fa-solid fa-bookmark"></i> <span>Marked for Review</span>`
+        : `<i class="fa-regular fa-bookmark"></i> <span>Mark for Review</span>`;
+
+      document.getElementById("q-text").textContent = q.question;
+
+      // Render Shuffled Options
+      const optionsContainer = document.getElementById("q-options-list");
+      optionsContainer.innerHTML = "";
+      const selectedOrigKey = state.answers[q.id] || null;
+
+      q.shuffledOptions.forEach(opt => {
+        const isSelected = selectedOrigKey === opt.origKey;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "w-full text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 shadow-xs transition flex items-center gap-3.5"
+          : "w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 transition flex items-center gap-3.5";
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+            isSelected ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700"
+          }">
+            ${escapeHtml(opt.displayLabel)}
+          </span>
+          <span class="text-sm sm:text-base font-semibold ${isSelected ? "text-indigo-950" : "text-slate-800"}">
+            ${escapeHtml(opt.text)}
+          </span>
+        `;
+
+        btn.onclick = () => {
+          state.answers[q.id] = opt.origKey;
+          saveExamProgressToLocal();
+          renderCurrentQuestion();
+        };
+
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("prev-q-btn").disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById("next-q-btn");
+      if (state.currentIndex === total - 1) {
+        nextBtn.innerHTML = `<span>Review & Finish</span> <i class="fa-solid fa-check"></i>`;
+      } else {
+        nextBtn.innerHTML = `<span>Save & Next</span> <i class="fa-solid fa-chevron-right"></i>`;
+      }
+
+      renderQuestionPalette();
+    }
+
+    function renderQuestionPalette() {
+      const palette = document.getElementById("question-palette");
+      palette.innerHTML = "";
+
+      state.activeExam.questions.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = Boolean(state.answers[q.id]);
+        const isMarked = Boolean(state.markedReview[q.id]);
+
+        let cls = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+        if (isCurrent) {
+          cls = "bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300";
+        } else if (isMarked) {
+          cls = "bg-amber-400 text-slate-950 border-amber-500";
+        } else if (isAnswered) {
+          cls = "bg-emerald-500 text-white border-emerald-600";
+        }
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = idx + 1;
+        pill.className = `h-10 rounded-xl border text-xs font-extrabold transition ${cls}`;
+        pill.onclick = () => {
+          state.currentIndex = idx;
+          saveExamProgressToLocal();
+          renderCurrentQuestion();
+        };
+        palette.appendChild(pill);
+      });
+    }
+
+    document.getElementById("prev-q-btn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        saveExamProgressToLocal();
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("next-q-btn").addEventListener("click", () => {
+      if (state.currentIndex < state.activeExam.questions.length - 1) {
+        state.currentIndex += 1;
+        saveExamProgressToLocal();
+        renderCurrentQuestion();
+      } else {
+        document.getElementById("top-submit-exam-btn").click();
+      }
+    });
+
+    document.getElementById("clear-choice-btn").addEventListener("click", () => {
+      const q = state.activeExam.questions[state.currentIndex];
+      delete state.answers[q.id];
+      saveExamProgressToLocal();
+      renderCurrentQuestion();
+    });
+
+    document.getElementById("mark-review-btn").addEventListener("click", () => {
+      const q = state.activeExam.questions[state.currentIndex];
+      if (state.markedReview[q.id]) {
+        delete state.markedReview[q.id];
+      } else {
+        state.markedReview[q.id] = true;
+      }
+      saveExamProgressToLocal();
+      renderCurrentQuestion();
+    });
+
+    document.getElementById("top-submit-exam-btn").addEventListener("click", async () => {
+      const total = state.activeExam.questions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+
+      const msg = unanswered > 0
+        ? `You have answered ${answered} of ${total} questions (${unanswered} unanswered). Once submitted, you cannot re-attempt this exam.`
+        : `You have answered all ${total} questions. Submit your test now for instant evaluation?`;
+
+      const ok = await showConfirmDialog("Submit Exam Now?", msg, "Yes, Submit Test", false);
+      if (ok) {
+        submitExamFinal(false);
+      }
+    });
+
+    /**
+     * ============================================================================
+     * SUBMIT EXAM & RENDER FULL SECTOR-WISE EVALUATION + REVIEW
+     * ============================================================================
+     */
+    async function submitExamFinal(isAutoTimeUp = false) {
+      if (state.isSubmitting || !state.activeExam) return;
+      state.isSubmitting = true;
+      clearInterval(state.timerInterval);
+
+      setLoading(true, isAutoTimeUp ? "Time Over — Auto-Submitting..." : "Evaluating Your Responses...");
+      try {
+        const examId = state.activeExam.exam_id;
+        const examTitle = state.activeExam.title;
+
+        const data = await apiPost({
+          action: "submitExam",
+          exam_id: examId,
+          adnumber: state.student.adnumber,
+          student_answers: state.answers
+        });
+
+        // Clear active draft & cache full review locally so student can revisit anytime
+        localStorage.removeItem(getStorageKey(examId));
+        localStorage.setItem(getCachedReviewKey(examId), JSON.stringify({
+          title: examTitle,
+          result: data.result
+        }));
+
+        state.activeExam = null;
+
+        renderResultScreen(data.result, examTitle);
+        showView("view-result");
+        showToast("Exam submitted and evaluated!", "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        state.isSubmitting = false;
+        setLoading(false);
+      }
+    }
+
+    function renderResultScreen(result, examTitle) {
+      document.getElementById("res-exam-title").textContent = examTitle || result.exam_id;
+      document.getElementById("res-composite-id").textContent = `Response ID: ${result.response_id}`;
+      document.getElementById("res-score-fraction").textContent = `${result.score} / ${result.total}`;
+      document.getElementById("res-percentage").textContent = `${result.percentage}%`;
+
+      // Difficulty Level Breakdown
+      const levelWrap = document.getElementById("res-level-breakdown");
+      levelWrap.innerHTML = "";
+      const levels = result.level_stats || {
+        Easy: { correct: 0, total: 0 },
+        Medium: { correct: 0, total: 0 },
+        Hard: { correct: 0, total: 0 }
+      };
+      ["Easy", "Medium", "Hard"].forEach(lvl => {
+        const stat = levels[lvl] || { correct: 0, total: 0 };
+        const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+        levelWrap.innerHTML += `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getLevelBadgeClasses(lvl)}">${lvl}</span>
+              <div class="text-xs font-bold text-slate-700 mt-1.5">${stat.correct} / ${stat.total} Correct</div>
+            </div>
+            <div class="text-base font-extrabold text-slate-900">${stat.total > 0 ? pct + "%" : "-"}</div>
+          </div>
+        `;
+      });
+
+      // Parse Sector Breakdown (from sector_summary string or review items)
+      const sectorStats = parseSectorBreakdown(result);
+      renderResultSectorChart(sectorStats);
+
+      // Weak Sectors vs Strong Performance
+      const weakList = document.getElementById("weak-sectors-list");
+      weakList.innerHTML = "";
+      const weakSectors = (result.weak_sectors && result.weak_sectors.length > 0)
+        ? result.weak_sectors
+        : sectorStats.filter(s => s.percentage < 60);
+
+      if (weakSectors.length === 0) {
+        weakList.innerHTML = `
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <div class="flex items-center gap-2 font-extrabold text-sm">
+              <i class="fa-solid fa-trophy text-emerald-600 text-lg"></i>
+              <span>Excellent All-Round Performance!</span>
+            </div>
+            <p class="text-xs text-emerald-800 mt-1.5 leading-relaxed">
+              You scored 60% or above in every sector of this test. Keep practicing higher-difficulty questions to stay ahead!
+            </p>
+          </div>
+        `;
+      } else {
+        weakSectors.forEach(ws => {
+          weakList.innerHTML += `
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-extrabold text-slate-900">${escapeHtml(ws.sector)}</div>
+                <div class="text-xs text-slate-600 mt-0.5">
+                  Scored <strong>${ws.correct} out of ${ws.total}</strong> — Focus revision on this area
+                </div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs shrink-0">
+                ${ws.percentage}%
+              </span>
+            </div>
+          `;
+        });
+      }
+
+      // Question-by-Question Review
+      const reviewList = document.getElementById("res-review-list");
+      reviewList.innerHTML = "";
+      const reviewItems = result.review || [];
+
+      if (reviewItems.length === 0) {
+        reviewList.innerHTML = `
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs font-semibold text-slate-600">
+            Question details are unavailable for this archived attempt.
+          </div>
+        `;
+        return;
+      }
+
+      reviewItems.forEach((item, idx) => {
+        const isCorrect = Boolean(item.is_correct);
+        const card = document.createElement("div");
+        card.className = `p-5 rounded-2xl border ${
+          isCorrect ? "bg-emerald-50/30 border-emerald-200" : "bg-rose-50/30 border-rose-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-slate-800">Q${idx + 1}. (${escapeHtml(item.id)})</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">${escapeHtml(item.sector)}</span>
+              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${getLevelBadgeClasses(item.level)}">${escapeHtml(item.level)}</span>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+              isCorrect
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-rose-100 text-rose-800"
+            }">
+              <i class="fa-solid ${isCorrect ? "fa-check" : "fa-xmark"} mr-1"></i>
+              ${isCorrect ? "TRUE (Passed)" : "FAIL (Incorrect)"}
+            </span>
+          </div>
+
+          <p class="text-sm font-bold text-slate-900 mb-3">${escapeHtml(item.question)}</p>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200">
+              Your Choice: <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(item.selected)}</strong>
+            </span>
+            ${item.correct_answer && item.correct_answer !== "-"
+              ? `<span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200">
+                   Right Answer: <strong class="text-emerald-700">${escapeHtml(item.correct_answer)}</strong>
+                 </span>`
+              : ""
+            }
+          </div>
+
+          ${item.explanation
+            ? `<div class="mt-3 p-3 rounded-xl bg-white/80 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+                 <strong class="text-slate-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Explanation:</strong>
+                 ${escapeHtml(item.explanation)}
+               </div>`
+            : ""
+          }
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    function parseSectorBreakdown(result) {
+      if (result.sector_summary) {
+        const parsed = String(result.sector_summary)
+          .split(",")
+          .filter(Boolean)
+          .map(entry => {
+            const idx = entry.lastIndexOf(":");
+            if (idx === -1) return null;
+            const sector = entry.slice(0, idx).trim();
+            const frac = entry.slice(idx + 1).trim();
+            const [c, t] = frac.split("/").map(Number);
+            if (isNaN(c) || isNaN(t)) return null;
+            return {
+              sector,
+              correct: c,
+              total: t,
+              percentage: t > 0 ? Math.round((c / t) * 100) : 0
+            };
+          })
+          .filter(Boolean);
+        if (parsed.length > 0) return parsed;
+      }
+
+      // Fallback from review items
+      const map = {};
+      (result.review || []).forEach(r => {
+        if (!map[r.sector]) map[r.sector] = { sector: r.sector, correct: 0, total: 0 };
+        map[r.sector].total += 1;
+        if (r.is_correct) map[r.sector].correct += 1;
+      });
+      return Object.values(map).map(s => ({
+        ...s,
+        percentage: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0
+      }));
+    }
+
+    function renderResultSectorChart(sectorStats) {
+      const ctx = document.getElementById("result-sector-chart");
+      if (!ctx) return;
+
+      if (resultSectorChartInstance) {
+        resultSectorChartInstance.destroy();
+      }
+
+      const labels = sectorStats.map(s => s.sector);
+      const values = sectorStats.map(s => s.percentage);
+      const colors = values.map(v => (v >= 60 ? "#10b981" : "#f59e0b"));
+
+      resultSectorChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label: "Sector Accuracy (%)",
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 10,
+            maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (context) => {
+                  const s = sectorStats[context.dataIndex];
+                  return `Correct: ${s.correct} / ${s.total}`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { callback: val => val + "%", font: { family: "Inter", size: 11 } },
+              grid: { color: "#f1f5f9" }
+            },
+            x: {
+              ticks: { font: { family: "Inter", weight: "bold", size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    /**
+     * Opens the exact same full scorecard, sector graph, and question-by-question review
+     * for any previously submitted exam (from local cache, live API, or sheet summary fallback).
+     */
+    async function viewSavedSummary(examId) {
+      const exam = state.exams.find(e => e.exam_id === examId);
+      if (!exam || !exam.result) return;
+
+      // 1. Check if full review is already cached on this device
+      const cachedRaw = localStorage.getItem(getCachedReviewKey(examId));
+      if (cachedRaw) {
+        try {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && cached.result && Array.isArray(cached.result.review) && cached.result.review.length > 0) {
+            renderResultScreen(cached.result, cached.title || exam.title);
+            showView("view-result");
+            return;
+          }
+        } catch {
+          localStorage.removeItem(getCachedReviewKey(examId));
+        }
+      }
+
+      // 2. Fetch full evaluated review from Google Apps Script API
+      setLoading(true, "Loading Detailed Sector Report & Answer Key...");
+      try {
+        const data = await apiGet({
+          action: "getStudentExamReview",
+          exam_id: examId,
+          adnumber: state.student.adnumber,
+          password: state.password
+        });
+
+        localStorage.setItem(getCachedReviewKey(examId), JSON.stringify({
+          title: exam.title,
+          result: data.result
+        }));
+
+        renderResultScreen(data.result, data.title || exam.title);
+        showView("view-result");
+      } catch {
+        // 3. Graceful fallback using saved eval_map & sector_summary from login payload
+        const r = exam.result;
+        const pct = r.total > 0 ? Math.round((r.score / r.total) * 100) : 0;
+
+        const ansMap = {};
+        String(r.answers || "").split(",").filter(Boolean).forEach(pair => {
+          const [qId, sel] = pair.split(":");
+          if (qId) ansMap[qId.trim()] = sel || "-";
+        });
+
+        const evalTokens = String(r.eval_map || "").split(",").filter(Boolean);
+        const fallbackReview = evalTokens.map(tok => {
+          const [qId, flag] = tok.split(":");
+          const isT = flag === "T";
+          return {
+            id: qId,
+            sector: "Exam Item",
+            level: "Medium",
+            question: `Question ID: ${qId}`,
+            selected: ansMap[qId] || (isT ? "Correct Option" : "Incorrect Option"),
+            correct_answer: isT ? (ansMap[qId] || "Matched") : "-",
+            is_correct: isT,
+            explanation: ""
+          };
+        });
+
+        const fallbackResult = {
+          response_id: r.response_id,
+          exam_id: exam.exam_id,
+          adnumber: state.student.adnumber,
+          score: r.score,
+          total: r.total,
+          percentage: pct,
+          sector_summary: r.sector_summary,
+          eval_map: r.eval_map,
+          level_stats: {
+            Easy: { correct: 0, total: 0 },
+            Medium: { correct: r.score, total: r.total },
+            Hard: { correct: 0, total: 0 }
+          },
+          review: fallbackReview
+        };
+
+        renderResultScreen(fallbackResult, exam.title);
+        showView("view-result");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function backToDashboard() {
+      setLoading(true, "Updating Dashboard...");
+      try {
+        const data = await apiGet({
+          action: "studentLogin",
+          adnumber: state.student.adnumber,
+          password: state.password
+        });
+        state.exams = data.exams || [];
+      } catch {
+        // Fallback to existing state if offline
+      } finally {
+        setLoading(false);
+        renderDashboard();
+        showView("view-dashboard");
+      }
+    }
+
+    // Subtle tab-switch warning during active test
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && state.activeExam && !state.isSubmitting) {
+        showToast("Warning: Please stay on the exam tab until you submit.", "warning");
+      }
+    });
+
+    // Restore saved credentials on page load (auto sign-in if active, or pre-fill after logout)
+    window.addEventListener("DOMContentLoaded", () => {
+      updateForgetButtonVisibility();
+      const saved = getSavedCredentials();
+      if (saved && saved.adnumber && saved.password) {
+        document.getElementById("login-adnumber").value = saved.adnumber;
+        document.getElementById("login-password").value = saved.password;
+        document.getElementById("remember-me-checkbox").checked = true;
+
+        if (saved.autoLogin) {
+          document.getElementById("login-form").dispatchEvent(new Event("submit"));
+        }
+      }
+    });
+  </script>
+</body>
+</html>
