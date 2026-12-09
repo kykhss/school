@@ -16,19 +16,94 @@
   <!-- Chart.js for Exam Performance & Sector Analytics Graphs -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Tailwind CSS (Static CDN for reliable loading in all environments) -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/40 { background-color: rgba(15, 23, 42, 0.45); }
+    .bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.55); }
+    .bg-white\/90 { background-color: rgba(255, 255, 255, 0.92); }
+    .bg-white\/80 { background-color: rgba(255, 255, 255, 0.85); }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-200\/80 { border-color: rgba(226, 232, 240, 0.8); }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-50\/30 { background-color: rgba(255, 241, 242, 0.45); }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .hover\:bg-rose-50:hover { background-color: #fff1f2; }
+    .hover\:bg-rose-700:hover { background-color: #be123c; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-rose-300 { border-color: #fda4af; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-50\/30 { background-color: rgba(236, 253, 245, 0.45); }
+    .bg-emerald-50\/60 { background-color: rgba(236, 253, 245, 0.65); }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-emerald-600 { background-color: #059669; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .text-emerald-900 { color: #064e3b; }
+    .border-emerald-100 { border-color: #d1fae5; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-300 { border-color: #6ee7b7; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-50\/60 { background-color: rgba(255, 251, 235, 0.7); }
+    .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.85); }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .hover\:bg-amber-600:hover { background-color: #d97706; }
+    .text-amber-500 { color: #f59e0b; }
+    .text-amber-600 { color: #d97706; }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-800 { color: #92400e; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .bg-indigo-50\/50 { background-color: rgba(238, 242, 255, 0.55); }
+    .bg-indigo-50\/70 { background-color: rgba(238, 242, 255, 0.75); }
+    .border-indigo-300 { border-color: #a5b4fc; }
+    .text-indigo-950 { color: #1e1b4b; }
+    .from-indigo-600 { --tw-gradient-from: #4f46e5; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(79, 70, 229, 0)); }
+    .via-indigo-700 { --tw-gradient-stops: var(--tw-gradient-from), #4338ca, var(--tw-gradient-to, rgba(67, 56, 202, 0)); }
+    .to-blue-800 { --tw-gradient-to: #1e40af; }
+    .to-blue-700 { --tw-gradient-to: #1d4ed8; }
+    .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .backdrop-blur-md { backdrop-filter: blur(12px); }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .shrink-0 { flex-shrink: 0; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
 
@@ -126,20 +201,18 @@
     <!-- ------------------------------------------------------------------- -->
     <!-- VIEW 1: STUDENT LOGIN SCREEN                                        -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-login" class="max-w-md mx-auto">
-      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
-        <!-- Top Banner -->
-        <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-800 px-6 py-8 text-white text-center relative overflow-hidden">
-          <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-3 shadow-inner">
-            <i class="fa-solid fa-user-graduate text-2xl"></i>
+    <section id="view-login" class="max-w-md mx-auto mt-2 sm:mt-6">
+      <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/80 border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-800 px-6 py-8 text-white text-center">
+          <div class="w-14 h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mx-auto mb-3">
+            <i class="fa-solid fa-graduation-cap text-2xl text-white"></i>
           </div>
-          <h2 class="text-xl font-extrabold tracking-tight">Student Exam Login</h2>
+          <h2 class="text-xl font-extrabold tracking-tight">Student Portal Sign In</h2>
           <p class="text-xs text-indigo-100 mt-1">
-            Sign in with your Admission Number & Date of Birth
+            Enter your Admission Number and DOB Password (ddmmyyyy)
           </p>
         </div>
 
-        <!-- Login Form -->
         <form id="login-form" class="p-6 sm:p-8 space-y-5">
           <div>
             <label for="login-adnumber" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
@@ -153,97 +226,65 @@
                 id="login-adnumber"
                 type="text"
                 required
-                autocomplete="username"
-                placeholder="e.g., 2001"
-                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                placeholder="e.g. 2001"
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
               />
             </div>
           </div>
 
           <div>
             <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-              Password (DOB in ddmmyyyy)
+              DOB Password (ddmmyyyy)
             </label>
             <div class="relative">
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                <i class="fa-solid fa-calendar-day"></i>
+                <i class="fa-solid fa-lock"></i>
               </span>
               <input
                 id="login-password"
                 type="password"
-                inputmode="numeric"
-                maxlength="8"
                 required
-                autocomplete="current-password"
-                placeholder="e.g., 22082013"
-                class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                placeholder="e.g. 15082012"
+                class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-slate-900 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
               />
               <button
                 type="button"
                 id="toggle-pass-btn"
-                aria-label="Toggle password visibility"
                 class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600"
               >
                 <i id="toggle-pass-icon" class="fa-solid fa-eye"></i>
               </button>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1">
-              <i class="fa-solid fa-circle-info text-indigo-500"></i>
-              Format: Day + Month + Year without slashes (e.g., 09012014)
-            </p>
           </div>
 
-          <!-- Remember Credentials Toggle & Clear Saved Option -->
-          <div class="flex items-center justify-between pt-0.5">
+          <div class="flex items-center justify-between">
             <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input
-                id="remember-me-checkbox"
-                type="checkbox"
-                checked
-                class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
-              />
-              <span class="text-xs font-semibold text-slate-600">Remember login on this device</span>
+              <input id="remember-me-checkbox" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span class="text-xs font-semibold text-slate-600">Remember on this device</span>
             </label>
             <button
-              id="forget-creds-btn"
               type="button"
-              class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline transition"
+              id="forget-creds-btn"
+              class="hidden text-xs font-bold text-rose-600 hover:underline"
             >
-              Forget saved
+              Forget Saved
             </button>
           </div>
 
           <button
-            id="login-submit-btn"
             type="submit"
-            class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2"
+            class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2"
           >
-            <span>Sign In to Exam Portal</span>
+            <span>Sign In to Portal</span>
             <i class="fa-solid fa-arrow-right"></i>
           </button>
 
-          <!-- Quick Demo Helper -->
-          <div class="pt-3 border-t border-slate-100">
-            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 text-center">
-              Quick Demo Credentials
-            </p>
-            <div class="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onclick="fillDemoLogin('1001', '15052016')"
-                class="p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-left transition"
-              >
-                <div class="text-[11px] font-bold text-indigo-700">LSS Demo (Class 4)</div>
-                <div class="text-[11px] text-slate-600 font-mono">1001 / 15052016</div>
-              </button>
-              <button
-                type="button"
-                onclick="fillDemoLogin('2003', '30122013')"
-                class="p-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-left transition"
-              >
-                <div class="text-[11px] font-bold text-emerald-700">USS Demo (Class 7)</div>
-                <div class="text-[11px] text-slate-600 font-mono">2003 / 30122013</div>
-              </button>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span>Demo Login:</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="fillDemoLogin('1001', '10052015')" class="font-bold text-indigo-600 hover:underline">LSS (1001)</button>
+              <span>•</span>
+              <button type="button" onclick="fillDemoLogin('2001', '15082012')" class="font-bold text-indigo-600 hover:underline">USS (2001)</button>
             </div>
           </div>
         </form>
@@ -251,202 +292,423 @@
     </section>
 
     <!-- ------------------------------------------------------------------- -->
-    <!-- VIEW 2: STUDENT EXAM DASHBOARD                                      -->
+    <!-- VIEW 2: STUDENT DASHBOARD HUB & SECTIONS                            -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-dashboard" class="hidden space-y-6">
-      <!-- Student Welcome Banner -->
-      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span id="dash-course-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
-            <i class="fa-solid fa-award"></i> USS SCHOLARSHIP BATCH
-          </span>
-          <h2 id="dash-welcome" class="text-xl sm:text-2xl font-extrabold text-slate-900">
-            Welcome back, Student!
-          </h2>
-          <p id="dash-details" class="text-xs sm:text-sm text-slate-500 mt-1">
-            Admission No: 2001 • Class 7-A • Mobile: 9847020001
-          </p>
-        </div>
-
-        <!-- Summary KPI Badges -->
-        <div class="flex items-center gap-3 self-start sm:self-center">
-          <div class="px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-            <div id="dash-kpi-attended" class="text-lg font-extrabold text-indigo-700">0</div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Attended</div>
-          </div>
-          <div class="px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-            <div id="dash-kpi-avg" class="text-lg font-extrabold text-emerald-600">0%</div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Avg Score</div>
-          </div>
-        </div>
+    <section id="view-dashboard" class="hidden space-y-5">
+      <!-- Top Section Breadcrumb / Back to Home Bar (Shown when inside a sub-section) -->
+      <div id="dash-subnav-bar" class="hidden bg-white rounded-2xl px-4 py-2.5 border border-slate-200 shadow-xs flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="openDashboardSection('home')"
+          class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-extrabold text-xs transition flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard Home</span>
+        </button>
+        <span id="dash-active-section-label" class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">
+          Dashboard
+        </span>
       </div>
 
-      <!-- Attended Exam Results Graph Card (Shown when student has >= 1 completed exam) -->
-      <div id="dash-analytics-card" class="hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <!-- SECTION A: DASHBOARD HOME (Welcome + 5 Interactive Navigation Tiles) -->
+      <div id="dash-sec-home" class="space-y-5">
+        <!-- Compact Welcome Banner -->
+        <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-blue-800 rounded-3xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <i class="fa-solid fa-chart-line text-indigo-600"></i>
-              Attended Exam Performance Overview
-            </h3>
-            <p class="text-xs text-slate-500">Percentage score comparison across all your completed tests</p>
+            <span id="dash-course-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/15 border border-white/20 mb-1.5">
+              <i class="fa-solid fa-award"></i> USS SCHOLARSHIP BATCH
+            </span>
+            <h2 id="dash-welcome" class="text-lg sm:text-2xl font-extrabold tracking-tight">
+              Welcome back, Student!
+            </h2>
+            <p id="dash-details" class="text-xs text-indigo-100 mt-0.5">
+              Admission No: 2001 • Class 7-A
+            </p>
           </div>
-          <span id="dash-best-score-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-center">
-            Best Score: 0%
-          </span>
+
+          <div class="flex items-center gap-2.5 self-start sm:self-center">
+            <div class="px-3.5 py-2 rounded-2xl bg-white/15 border border-white/20 text-center">
+              <div id="dash-kpi-attended" class="text-base sm:text-lg font-extrabold">0</div>
+              <div class="text-[9px] font-bold uppercase tracking-wider text-indigo-100">Attended</div>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-white/15 border border-white/20 text-center">
+              <div id="dash-kpi-avg" class="text-base sm:text-lg font-extrabold">0%</div>
+              <div class="text-[9px] font-bold uppercase tracking-wider text-indigo-100">Avg Score</div>
+            </div>
+          </div>
         </div>
-        <div class="relative w-full h-60 sm:h-64">
-          <canvas id="dashboard-history-chart"></canvas>
+
+        <!-- Dashboard Menu Grid (Profile, Pending Exams, Completed Exams, Performance, Practice Questions) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+          <!-- 1. Pending Exams Tile -->
+          <button
+            type="button"
+            onclick="openDashboardSection('pending')"
+            class="bg-white hover:border-indigo-400 rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs hover:shadow-md transition text-left flex flex-col justify-between gap-3 group"
+          >
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-clock text-base"></i>
+              </div>
+              <span id="tile-count-pending" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-700">0</span>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">Pending Exams</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Start or resume assigned tests</div>
+            </div>
+          </button>
+
+          <!-- 2. Practice Questions Generator Tile -->
+          <button
+            type="button"
+            onclick="openDashboardSection('practice')"
+            class="bg-gradient-to-br from-amber-50 to-orange-50/70 hover:border-amber-400 rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-xs hover:shadow-md transition text-left flex flex-col justify-between gap-3 group"
+          >
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shadow-xs">
+                <i class="fa-solid fa-dumbbell text-base"></i>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-200/80 text-amber-900">NEW</span>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">Practice Questions</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Custom count, sector & difficulty</div>
+            </div>
+          </button>
+
+          <!-- 3. Completed Exams Tile -->
+          <button
+            type="button"
+            onclick="openDashboardSection('completed')"
+            class="bg-white hover:border-emerald-400 rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs hover:shadow-md transition text-left flex flex-col justify-between gap-3 group"
+          >
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-circle-check text-base"></i>
+              </div>
+              <span id="tile-count-completed" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700">0</span>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">Completed Exams</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Scorecards & answer keys</div>
+            </div>
+          </button>
+
+          <!-- 4. Performance Analytics Tile -->
+          <button
+            type="button"
+            onclick="openDashboardSection('performance')"
+            class="bg-white hover:border-blue-400 rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs hover:shadow-md transition text-left flex flex-col justify-between gap-3 group"
+          >
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-chart-line text-base"></i>
+              </div>
+              <span id="tile-best-score" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-700">0% Best</span>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">Performance</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Progress graphs & stats</div>
+            </div>
+          </button>
+
+          <!-- 5. Student Profile Tile -->
+          <button
+            type="button"
+            onclick="openDashboardSection('profile')"
+            class="col-span-2 sm:col-span-2 bg-white hover:border-slate-400 rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs hover:shadow-md transition text-left flex items-center justify-between gap-4 group"
+          >
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 group-hover:bg-slate-900 group-hover:text-white flex items-center justify-center transition shrink-0">
+                <i class="fa-solid fa-id-badge text-lg"></i>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900">Student Profile & Batch Info</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">View admission number, class/division, batch & registered mobile</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+          </button>
         </div>
       </div>
 
-      <!-- Available & Completed Exams Grid -->
-      <div>
-        <div class="flex items-center justify-between mb-3 px-1">
-          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600">
+      <!-- SECTION B: EXAMS LIST (PENDING / COMPLETED / ALL) -->
+      <div id="dash-sec-exams" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <h3 id="exams-section-heading" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700">
             Assigned Practice & Mock Exams
           </h3>
-          <span id="dash-exam-count" class="text-xs font-bold text-slate-500">0 Exams</span>
+
+          <!-- Compact Status Filter Tabs (Pending / Completed / All) -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-slate-200/80 border border-slate-200 gap-1">
+            <button
+              type="button"
+              id="exam-tab-pending"
+              onclick="setDashboardExamFilter('pending')"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-xs transition flex items-center gap-1.5"
+            >
+              <span>Pending</span>
+              <span id="tab-count-pending" class="px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 text-indigo-700">0</span>
+            </button>
+            <button
+              type="button"
+              id="exam-tab-completed"
+              onclick="setDashboardExamFilter('completed')"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5"
+            >
+              <span>Completed</span>
+              <span id="tab-count-completed" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-300/70 text-slate-700">0</span>
+            </button>
+            <button
+              type="button"
+              id="exam-tab-all"
+              onclick="setDashboardExamFilter('all')"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5"
+            >
+              <span>All</span>
+              <span id="tab-count-all" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-300/70 text-slate-700">0</span>
+            </button>
+          </div>
         </div>
-        <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <div id="exams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- SECTION C: PERFORMANCE GRAPH -->
+      <div id="dash-sec-performance" class="hidden space-y-4">
+        <div id="dash-analytics-card" class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-chart-line text-indigo-600"></i>
+                Attended Exam Performance Overview
+              </h3>
+              <p class="text-xs text-slate-500">Percentage score comparison across all your completed tests</p>
+            </div>
+            <span id="dash-best-score-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-center">
+              Best Score: 0%
+            </span>
+          </div>
+          <div id="dash-chart-wrap" class="relative w-full h-60 sm:h-64">
+            <canvas id="dashboard-history-chart"></canvas>
+          </div>
+          <div id="dash-no-perf-msg" class="hidden py-10 text-center text-xs font-semibold text-slate-500">
+            No completed exams yet. Complete an exam to view your performance chart!
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION D: STUDENT PROFILE -->
+      <div id="dash-sec-profile" class="hidden">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-2xl mx-auto space-y-5">
+          <div class="flex items-center gap-4 border-b border-slate-100 pb-5">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl font-extrabold shadow-md shrink-0">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div>
+              <h3 id="prof-name" class="text-lg font-extrabold text-slate-900">Student Name</h3>
+              <span id="prof-course-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                USS Scholarship Batch
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Admission Number</div>
+              <div id="prof-adnumber" class="text-sm font-extrabold font-mono text-slate-900 mt-1">-</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Class & Division</div>
+              <div id="prof-classdiv" class="text-sm font-extrabold text-slate-900 mt-1">-</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Registered Mobile</div>
+              <div id="prof-mobile" class="text-sm font-extrabold font-mono text-slate-900 mt-1">-</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Exams Completed</div>
+              <div id="prof-completed-count" class="text-sm font-extrabold text-emerald-700 mt-1">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION E: SELF-PRACTICE QUESTION GENERATOR -->
+      <div id="dash-sec-practice" class="hidden">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm max-w-2xl mx-auto space-y-5">
+          <div class="flex items-start gap-3.5 border-b border-slate-100 pb-4">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-xs">
+              <i class="fa-solid fa-dumbbell text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Custom Practice Session</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Choose your question count, subject sector, and difficulty level. Questions & options are shuffled fresh from your batch bank and saved to the Practice Registry.
+              </p>
+            </div>
+          </div>
+
+          <form id="practice-setup-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">Number of Questions</label>
+                <select id="prac-count" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-slate-900">
+                  <option value="5">5 Questions</option>
+                  <option value="10" selected>10 Questions</option>
+                  <option value="15">15 Questions</option>
+                  <option value="20">20 Questions</option>
+                  <option value="30">30 Questions</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">Sector / Subject</label>
+                <select id="prac-sector" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-indigo-700">
+                  <option value="ALL">All Sectors (Mixed)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">Difficulty Level</label>
+                <select id="prac-level" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold text-slate-900">
+                  <option value="ALL">All Levels (Mixed)</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-200 transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-shuffle"></i>
+              <span>Generate Shuffled Practice Set</span>
+            </button>
+          </form>
+        </div>
       </div>
     </section>
 
     <!-- ------------------------------------------------------------------- -->
     <!-- VIEW 3: ACTIVE TIMED EXAM INTERFACE                                 -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-exam" class="hidden space-y-5">
-      <!-- Sticky Exam Status Header -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="exam-badge-id" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-900 text-white">
+    <section id="view-exam" class="hidden space-y-2.5 sm:space-y-3">
+      <!-- Compact Sticky Exam Status Header -->
+      <div class="bg-white rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <span id="exam-badge-id" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-slate-900 text-white shrink-0">
               USS-MOCK-01
             </span>
-            <span id="exam-progress-label" class="text-xs font-bold text-slate-500">
-              Answered 0 of 6
+            <span id="exam-progress-label" class="text-[11px] font-bold text-slate-500 truncate">
+              0 / 6 Done
             </span>
           </div>
-          <h2 id="exam-active-title" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+          <h2 id="exam-active-title" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate mt-0.5">
             Exam Title
           </h2>
         </div>
 
-        <!-- Countdown Timer Pill -->
-        <div class="flex items-center gap-3">
-          <div id="timer-box" class="px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center gap-2.5">
-            <i class="fa-regular fa-clock text-indigo-600 text-base"></i>
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-500 leading-none">Time Left</div>
-              <div id="exam-timer" class="text-base sm:text-lg font-extrabold font-mono leading-tight">20:00</div>
-            </div>
+        <!-- Countdown Timer & Submit Pill -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="timer-box" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center gap-1.5">
+            <i class="fa-regular fa-clock text-indigo-600 text-xs"></i>
+            <div id="exam-timer" class="text-xs sm:text-sm font-extrabold font-mono leading-none">20:00</div>
           </div>
 
           <button
             id="top-submit-exam-btn"
             type="button"
-            class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-100 transition flex items-center gap-2"
+            class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
           >
             <i class="fa-solid fa-paper-plane"></i>
-            <span>Submit Test</span>
+            <span>Submit</span>
           </button>
         </div>
       </div>
 
-      <!-- Main Exam Grid: Question Card (Left) + Question Palette (Right) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Question Display Card -->
-        <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm">
-          <!-- Question Meta Header -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
-            <div class="flex items-center gap-2">
-              <span id="q-number-badge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
-                Question 1
-              </span>
-              <span id="q-sector-badge" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
-                Sector
-              </span>
-              <span id="q-level-badge" class="px-2.5 py-1 rounded-xl text-xs font-bold border">
-                Medium
-              </span>
-            </div>
+      <!-- Compact Top Question Palette Bar (Above Question Area) -->
+      <div class="bg-white rounded-2xl px-3.5 py-2.5 sm:px-5 sm:py-3 border border-slate-200 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+            Questions
+          </span>
+          <div class="flex flex-wrap items-center gap-2.5 text-[10px] font-semibold text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>Done</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>Review</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-600 inline-block"></span>Current</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-200 border border-slate-300 inline-block"></span>Left</span>
+          </div>
+        </div>
 
+        <!-- Compact Palette Pills Grid -->
+        <div id="question-palette" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Main Question & Options Card (Maximized Screen Space) -->
+      <div class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-slate-200 shadow-sm">
+        <!-- Compact Single-Line Question Meta Header -->
+        <div class="flex flex-wrap items-center justify-between gap-1.5 pb-2.5 mb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="q-number-badge" class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">
+              Q1 / 6
+            </span>
+            <span id="q-sector-badge" class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">
+              Sector
+            </span>
+            <span id="q-level-badge" class="px-2 py-0.5 rounded-lg text-[10px] font-bold border">
+              Medium
+            </span>
+          </div>
+
+          <button
+            id="mark-review-btn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1"
+          >
+            <i class="fa-regular fa-bookmark"></i>
+            <span>Review</span>
+          </button>
+        </div>
+
+        <!-- Question Stem -->
+        <div id="q-text" class="text-sm sm:text-base font-bold text-slate-900 leading-snug sm:leading-relaxed mb-3.5">
+          Question text loads here...
+        </div>
+
+        <!-- Compact Shuffled Options Container -->
+        <div id="q-options-list" class="space-y-2"></div>
+
+        <!-- Unified Compact Navigation Footer (Prev + Clear + Save & Next Together) -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button
+            id="prev-q-btn"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1 disabled:opacity-40 shrink-0"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+            <span>Prev</span>
+          </button>
+
+          <div class="flex items-center gap-2">
             <button
-              id="mark-review-btn"
+              id="clear-choice-btn"
               type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1.5"
+              class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold text-xs transition"
             >
-              <i class="fa-regular fa-bookmark"></i>
-              <span>Mark for Review</span>
+              Clear
             </button>
-          </div>
-
-          <!-- Question Stem -->
-          <div id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
-            Question text loads here...
-          </div>
-
-          <!-- Shuffled Options Container -->
-          <div id="q-options-list" class="space-y-3"></div>
-
-          <!-- Navigation Footer -->
-          <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <button
-                id="prev-q-btn"
-                type="button"
-                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 disabled:opacity-40"
-              >
-                <i class="fa-solid fa-chevron-left"></i> Previous
-              </button>
-              <button
-                id="clear-choice-btn"
-                type="button"
-                class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-500 font-semibold text-xs transition"
-              >
-                Clear Choice
-              </button>
-            </div>
 
             <button
               id="next-q-btn"
               type="button"
-              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
             >
               <span>Save & Next</span>
               <i class="fa-solid fa-chevron-right"></i>
             </button>
-          </div>
-        </div>
-
-        <!-- Question Palette Sidebar -->
-        <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-              Question Palette
-            </h3>
-            <span class="text-[11px] font-semibold text-slate-400">
-              Tap to jump
-            </span>
-          </div>
-
-          <!-- Palette Grid -->
-          <div id="question-palette" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2"></div>
-
-          <!-- Legend -->
-          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] font-semibold text-slate-600">
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span> Answered
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded-md bg-amber-400 inline-block"></span> Marked Review
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded-md bg-indigo-600 inline-block"></span> Current
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded-md bg-slate-100 border border-slate-300 inline-block"></span> Unanswered
-            </div>
           </div>
         </div>
       </div>
@@ -555,7 +817,10 @@
       student: null,
       password: "",
       exams: [],
-      activeExam: null,     // { exam_id, title, course, duration_mins, questions: [...shuffled] }
+      dashboardSection: "home", // "home" | "pending" | "completed" | "performance" | "profile" | "practice"
+      dashboardFilter: "pending", // "pending" | "completed" | "all"
+      practiceSectorsLoaded: false,
+      activeExam: null,     // { exam_id, title, course, duration_mins, isPractice?, practiceMeta?, questions: [...shuffled] }
       currentIndex: 0,
       answers: {},          // { "uss-1": "B", ... } (Original option keys!)
       markedReview: {},     // { "uss-1": true, ... }
@@ -563,6 +828,8 @@
       timerInterval: null,
       isSubmitting: false
     };
+
+    const CREDENTIALS_STORAGE_KEY = "lss_uss_saved_credentials";
 
     let dashboardChartInstance = null;
     let resultSectorChartInstance = null;
@@ -572,25 +839,21 @@
      * LOCAL CREDENTIAL STORAGE HELPERS
      * ============================================================================
      */
-    const SAVED_CREDS_KEY = "lss_uss_saved_credentials";
-
     function getSavedCredentials() {
       try {
-        const raw = localStorage.getItem(SAVED_CREDS_KEY);
+        const raw = localStorage.getItem(CREDENTIALS_STORAGE_KEY);
         return raw ? JSON.parse(raw) : null;
       } catch {
         return null;
       }
     }
 
-    function saveCredentialsLocally(adnumber, password, autoLogin = true) {
+    function saveCredentialsToLocal(adnumber, password, autoLogin = true) {
       try {
-        localStorage.setItem(SAVED_CREDS_KEY, JSON.stringify({
-          adnumber,
-          password,
-          autoLogin,
-          savedAt: new Date().toISOString()
-        }));
+        localStorage.setItem(
+          CREDENTIALS_STORAGE_KEY,
+          JSON.stringify({ adnumber, password, autoLogin })
+        );
         updateForgetButtonVisibility();
       } catch {
         // Ignore storage quota errors
@@ -598,110 +861,41 @@
     }
 
     function clearSavedCredentials() {
-      localStorage.removeItem(SAVED_CREDS_KEY);
+      try {
+        localStorage.removeItem(CREDENTIALS_STORAGE_KEY);
+      } catch {}
+      document.getElementById("login-adnumber").value = "";
+      document.getElementById("login-password").value = "";
       updateForgetButtonVisibility();
+      showToast("Saved credentials removed from this device.", "info");
     }
 
     function updateForgetButtonVisibility() {
       const btn = document.getElementById("forget-creds-btn");
       if (!btn) return;
-      if (getSavedCredentials()) {
-        btn.classList.remove("hidden");
-      } else {
-        btn.classList.add("hidden");
-      }
+      const saved = getSavedCredentials();
+      btn.classList.toggle("hidden", !saved);
     }
 
-    document.getElementById("forget-creds-btn").addEventListener("click", () => {
-      clearSavedCredentials();
-      document.getElementById("login-adnumber").value = "";
-      document.getElementById("login-password").value = "";
-      showToast("Saved login credentials removed from this device.", "info");
-    });
+    document.getElementById("forget-creds-btn").addEventListener("click", clearSavedCredentials);
 
     /**
      * ============================================================================
-     * FISHER-YATES SHUFFLING UTILITIES (Silent Anti-Malpractice Randomization)
-     * ============================================================================
-     */
-    function fisherYatesShuffle(array) {
-      const arr = [...array];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    }
-
-    /**
-     * Shuffles question order AND shuffles A/B/C/D option order inside each question
-     * while preserving `origKey` ("A"|"B"|"C"|"D") so grading against Google Sheets stays 100% exact.
-     */
-    function buildShuffledExamQuestions(rawQuestions) {
-      const displayLetters = ["A", "B", "C", "D"];
-      const shuffledQs = fisherYatesShuffle(rawQuestions);
-
-      return shuffledQs.map(q => {
-        const optionEntries = Object.entries(q.options || {})
-          .filter(([, text]) => text !== null && text !== undefined && String(text).trim() !== "")
-          .map(([origKey, text]) => ({
-            origKey: origKey.toUpperCase(),
-            text: String(text)
-          }));
-
-        const shuffledOpts = fisherYatesShuffle(optionEntries).map((opt, idx) => ({
-          displayLabel: displayLetters[idx] || String(idx + 1),
-          origKey: opt.origKey,
-          text: opt.text
-        }));
-
-        return {
-          id: q.id,
-          sector: q.sector,
-          level: q.level || "Medium",
-          question: q.question,
-          shuffledOptions: shuffledOpts
-        };
-      });
-    }
-
-    /**
-     * ============================================================================
-     * UI HELPERS: VIEWS, LOADERS, TOASTS, CUSTOM MODAL
+     * UI HELPERS (VIEWS, TOASTS, LOADER, CONFIRM DIALOG, SHUFFLING)
      * ============================================================================
      */
     function showView(viewId) {
       ["view-login", "view-dashboard", "view-exam", "view-result"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== viewId);
       });
-      document.getElementById(viewId).classList.remove("hidden");
-
-      const navBox = document.getElementById("nav-student-box");
-      const refreshBtn = document.getElementById("refresh-exams-btn");
-      if (viewId === "view-login") {
-        navBox.classList.add("hidden");
-        navBox.classList.remove("flex");
-      } else {
-        navBox.classList.remove("hidden");
-        navBox.classList.add("flex");
-        // Show Refresh Exams in top bar on Dashboard & Result views, hide during active timed test
-        if (viewId === "view-exam") {
-          refreshBtn.classList.add("hidden");
-        } else {
-          refreshBtn.classList.remove("hidden");
-        }
-      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function setLoading(isLoading, message = "Loading...") {
+    function setLoading(show, text = "Connecting to Exam Server...") {
       const loader = document.getElementById("global-loader");
-      document.getElementById("loader-text").textContent = message;
-      if (isLoading) {
-        loader.classList.remove("hidden");
-      } else {
-        loader.classList.add("hidden");
-      }
+      document.getElementById("loader-text").textContent = text;
+      loader.classList.toggle("hidden", !show);
     }
 
     function showToast(message, type = "info") {
@@ -720,10 +914,10 @@
       };
 
       const toast = document.createElement("div");
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2.5 transition-all ${styles[type] || styles.info}`;
       toast.innerHTML = `
         <i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i>
-        <span class="flex-1 leading-snug">${escapeHtml(message)}</span>
+        <span class="leading-snug">${escapeHtml(message)}</span>
       `;
       container.appendChild(toast);
 
@@ -731,7 +925,7 @@
         toast.style.opacity = "0";
         toast.style.transform = "translateY(-6px)";
         setTimeout(() => toast.remove(), 300);
-      }, 4200);
+      }, 4000);
     }
 
     function showConfirmDialog(title, message, okText = "Confirm", isDanger = false) {
@@ -766,7 +960,29 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Converts Google Sheets ISO date strings (e.g., "2017-07-01T18:30:00.000Z")
+     * into readable date text (e.g., "02 Jul 2017") while leaving normal text untouched.
+     */
+    function formatReadableText(val) {
+      const str = String(val ?? "").trim();
+      if (!str) return "";
+      const isoMatch = str.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/);
+      if (isoMatch) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+          });
+        }
+      }
+      return str;
     }
 
     function getLevelBadgeClasses(level) {
@@ -776,9 +992,85 @@
       return "bg-amber-50 text-amber-700 border-amber-200";
     }
 
+    function shuffleArray(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Silently shuffles both question order and A/B/C/D options while mapping
+     * back to the original option key ("A"|"B"|"C"|"D") for accurate grading.
+     */
+    function buildShuffledExamQuestions(rawQuestions) {
+      const displayLabels = ["A", "B", "C", "D"];
+      return shuffleArray(rawQuestions).map(q => {
+        const rawOpts = [
+          { origKey: "A", text: formatReadableText(q.options?.A) },
+          { origKey: "B", text: formatReadableText(q.options?.B) },
+          { origKey: "C", text: formatReadableText(q.options?.C) },
+          { origKey: "D", text: formatReadableText(q.options?.D) }
+        ].filter(o => String(o.text).trim() !== "");
+
+        const shuffledOpts = shuffleArray(rawOpts).map((opt, idx) => ({
+          displayLabel: displayLabels[idx] || opt.origKey,
+          origKey: opt.origKey,
+          text: opt.text
+        }));
+
+        return {
+          ...q,
+          shuffledOptions: shuffledOpts
+        };
+      });
+    }
+
+    /**
+     * Security Shuffle: Keeps already-answered questions in their positions,
+     * re-shuffles all unanswered questions, and re-shuffles A/B/C/D options
+     * on every question (preserving selected origKey mappings).
+     */
+    function reshuffleUnansweredAndOptions(examObj, answersMap) {
+      if (!examObj || !Array.isArray(examObj.questions)) return;
+      const displayLabels = ["A", "B", "C", "D"];
+
+      const reshuffleOptsForQuestion = q => {
+        const baseOpts = Array.isArray(q.shuffledOptions) && q.shuffledOptions.length > 0
+          ? q.shuffledOptions.map(o => ({ origKey: o.origKey, text: formatReadableText(o.text) }))
+          : [
+              { origKey: "A", text: formatReadableText(q.options?.A) },
+              { origKey: "B", text: formatReadableText(q.options?.B) },
+              { origKey: "C", text: formatReadableText(q.options?.C) },
+              { origKey: "D", text: formatReadableText(q.options?.D) }
+            ].filter(o => String(o.text).trim() !== "");
+
+        const nextOpts = shuffleArray(baseOpts).map((opt, idx) => ({
+          displayLabel: displayLabels[idx] || opt.origKey,
+          origKey: opt.origKey,
+          text: opt.text
+        }));
+
+        return { ...q, shuffledOptions: nextOpts };
+      };
+
+      const updatedQuestions = examObj.questions.map(reshuffleOptsForQuestion);
+      const unansweredPool = shuffleArray(updatedQuestions.filter(q => !answersMap[q.id]));
+      let poolIdx = 0;
+
+      examObj.questions = updatedQuestions.map(q => {
+        if (answersMap[q.id]) return q;
+        const nextQ = unansweredPool[poolIdx];
+        poolIdx += 1;
+        return nextQ;
+      });
+    }
+
     /**
      * ============================================================================
-     * API COMMUNICATION HELPERS (Google Apps Script Web App)
+     * GOOGLE APPS SCRIPT API CLIENT
      * ============================================================================
      */
     async function apiGet(params) {
@@ -786,7 +1078,9 @@
       Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
       const res = await fetch(url.toString(), { method: "GET" });
       const data = await res.json();
-      if (data.status === "error") throw new Error(data.message || "Server error");
+      if (data.status === "error") {
+        throw new Error(data.message || "Server returned an error.");
+      }
       return data;
     }
 
@@ -797,28 +1091,30 @@
         body: JSON.stringify(payload)
       });
       const data = await res.json();
-      if (data.status === "error") throw new Error(data.message || "Submission failed");
+      if (data.status === "error") {
+        throw new Error(data.message || "Failed to submit data.");
+      }
       return data;
     }
 
     /**
      * ============================================================================
-     * AUTHENTICATION & DASHBOARD FLOW
+     * LOGIN, REFRESH EXAMS & LOGOUT HANDLERS
      * ============================================================================
      */
-    function fillDemoLogin(ad, dob) {
-      document.getElementById("login-adnumber").value = ad;
-      document.getElementById("login-password").value = dob;
+    function fillDemoLogin(adnumber, password) {
+      document.getElementById("login-adnumber").value = adnumber;
+      document.getElementById("login-password").value = password;
     }
 
     document.getElementById("toggle-pass-btn").addEventListener("click", () => {
-      const input = document.getElementById("login-password");
+      const inp = document.getElementById("login-password");
       const icon = document.getElementById("toggle-pass-icon");
-      if (input.type === "password") {
-        input.type = "text";
+      if (inp.type === "password") {
+        inp.type = "text";
         icon.classList.replace("fa-eye", "fa-eye-slash");
       } else {
-        input.type = "password";
+        inp.type = "password";
         icon.classList.replace("fa-eye-slash", "fa-eye");
       }
     });
@@ -829,8 +1125,8 @@
       const password = document.getElementById("login-password").value.trim();
       const rememberMe = document.getElementById("remember-me-checkbox").checked;
 
-      if (!adnumber || password.length !== 8) {
-        showToast("Enter your Admission Number and 8-digit DOB (ddmmyyyy).", "warning");
+      if (!adnumber || !password) {
+        showToast("Please enter both Admission Number and DOB Password.", "warning");
         return;
       }
 
@@ -847,14 +1143,25 @@
         state.exams = data.exams || [];
 
         if (rememberMe) {
-          saveCredentialsLocally(adnumber, password, true);
+          saveCredentialsToLocal(adnumber, password, true);
         } else {
-          clearSavedCredentials();
+          localStorage.removeItem(CREDENTIALS_STORAGE_KEY);
+          updateForgetButtonVisibility();
         }
 
+        // Update top navigation profile bar
+        document.getElementById("nav-student-name").textContent = state.student.name;
+        document.getElementById("nav-student-meta").textContent =
+          `Class ${state.student.class}-${state.student.div} • Ad# ${state.student.adnumber}`;
+        document.getElementById("nav-course-badge").textContent = state.student.course;
+        const navBox = document.getElementById("nav-student-box");
+        navBox.classList.remove("hidden");
+        navBox.classList.add("flex");
+
         renderDashboard();
+        openDashboardSection("home");
         showView("view-dashboard");
-        showToast(`Welcome back, ${state.student.name}!`, "success");
+        showToast(`Welcome, ${state.student.name}!`, "success");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
@@ -862,40 +1169,16 @@
       }
     });
 
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      if (state.activeExam) {
-        const ok = await showConfirmDialog(
-          "Leave Active Exam?",
-          "You are currently inside an exam. Logging out now will pause your screen until you return.",
-          "Logout Anyway",
-          true
-        );
-        if (!ok) return;
-      }
-      clearInterval(state.timerInterval);
-      state.student = null;
-      state.password = "";
-      state.activeExam = null;
-
-      // Keep credentials pre-filled on the login form, but disable instant auto-login until they click Sign In again
-      const saved = getSavedCredentials();
-      if (saved && saved.adnumber && saved.password) {
-        saveCredentialsLocally(saved.adnumber, saved.password, false);
-        document.getElementById("login-adnumber").value = saved.adnumber;
-        document.getElementById("login-password").value = saved.password;
-      } else {
-        document.getElementById("login-password").value = "";
-      }
-
-      updateForgetButtonVisibility();
-      showView("view-login");
-    });
-
     document.getElementById("refresh-exams-btn").addEventListener("click", async () => {
-      if (!state.student) return;
+      if (!state.student || !state.password) return;
+      if (state.activeExam) {
+        showToast("Finish or submit your active test before refreshing exams.", "warning");
+        return;
+      }
+
       const icon = document.getElementById("refresh-exams-icon");
       icon.classList.add("fa-spin");
-      setLoading(true, "Refreshing Assigned Exams...");
+      setLoading(true, "Refreshing Assigned Exams & Scores...");
       try {
         const data = await apiGet({
           action: "studentLogin",
@@ -904,12 +1187,8 @@
         });
         state.exams = data.exams || [];
         renderDashboard();
-        if (!document.getElementById("view-dashboard").classList.contains("hidden")) {
-          showToast("Exam list and scores updated.", "success");
-        } else {
-          showView("view-dashboard");
-          showToast("Dashboard refreshed.", "success");
-        }
+        showView("view-dashboard");
+        showToast("Exams & results updated!", "success");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
@@ -918,17 +1197,59 @@
       }
     });
 
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      if (state.activeExam) {
+        const ok = await showConfirmDialog(
+          "Leave Active Exam?",
+          "Your answers are saved on this device, but the countdown timer continues running. Are you sure you want to log out?",
+          "Logout Anyway",
+          true
+        );
+        if (!ok) return;
+      }
+
+      clearInterval(state.timerInterval);
+
+      // Keep saved credentials pre-filled for easy re-login, but disable autoLogin until next sign-in
+      const saved = getSavedCredentials();
+      if (saved && saved.adnumber && saved.password) {
+        saveCredentialsToLocal(saved.adnumber, saved.password, false);
+        document.getElementById("login-adnumber").value = saved.adnumber;
+        document.getElementById("login-password").value = saved.password;
+      } else {
+        document.getElementById("login-adnumber").value = "";
+        document.getElementById("login-password").value = "";
+      }
+
+      state.student = null;
+      state.password = "";
+      state.exams = [];
+      state.activeExam = null;
+
+      const navBox = document.getElementById("nav-student-box");
+      navBox.classList.add("hidden");
+      navBox.classList.remove("flex");
+
+      showView("view-login");
+      showToast("Signed out successfully.", "info");
+    });
+
+    /**
+     * ============================================================================
+     * STUDENT DASHBOARD & ATTENDED EXAM ANALYTICS GRAPH
+     * ============================================================================
+     */
     function renderDashboard() {
       const st = state.student;
-      document.getElementById("nav-student-name").textContent = st.name;
-      document.getElementById("nav-student-meta").textContent = `Class ${st.class}-${st.div} • Ad #${st.adnumber}`;
-      document.getElementById("nav-course-badge").textContent = st.course;
+      if (!st) return;
 
-      document.getElementById("dash-course-pill").innerHTML = `<i class="fa-solid fa-award"></i> ${escapeHtml(st.course)} SCHOLARSHIP BATCH`;
-      document.getElementById("dash-welcome").textContent = `Welcome, ${st.name}`;
+      document.getElementById("dash-course-pill").innerHTML =
+        `<i class="fa-solid fa-award"></i> ${escapeHtml(st.course)} SCHOLARSHIP BATCH`;
+      document.getElementById("dash-welcome").textContent = `Welcome back, ${st.name}!`;
       document.getElementById("dash-details").textContent =
-        `Admission No: ${st.adnumber}  •  Class ${st.class}-${st.div}  •  Mobile: ${st.mobile || "N/A"}`;
+        `Admission No: ${st.adnumber} • Class ${st.class}-${st.div}${st.mobile ? " • Mobile: " + st.mobile : ""}`;
 
+      // Calculate KPIs from attended exams
       const attendedExams = state.exams.filter(ex => ex.attempted && ex.result);
       const totalAttended = attendedExams.length;
       let avgPct = 0;
@@ -938,98 +1259,187 @@
         const pcts = attendedExams.map(ex =>
           ex.result.total > 0 ? Math.round((ex.result.score / ex.result.total) * 100) : 0
         );
-        avgPct = Math.round(pcts.reduce((acc, v) => acc + v, 0) / totalAttended);
+        avgPct = Math.round(pcts.reduce((a, b) => a + b, 0) / totalAttended);
         bestPct = Math.max(...pcts);
       }
 
       document.getElementById("dash-kpi-attended").textContent = totalAttended;
       document.getElementById("dash-kpi-avg").textContent = `${avgPct}%`;
-      document.getElementById("dash-exam-count").textContent = `${state.exams.length} Exam(s)`;
+      if (document.getElementById("tile-best-score")) {
+        document.getElementById("tile-best-score").textContent = `${bestPct}% Best`;
+      }
+
+      // Populate Profile Section
+      if (document.getElementById("prof-name")) {
+        document.getElementById("prof-name").textContent = st.name;
+        document.getElementById("prof-course-badge").textContent = `${st.course} Scholarship Batch`;
+        document.getElementById("prof-adnumber").textContent = st.adnumber;
+        document.getElementById("prof-classdiv").textContent = `Class ${st.class}-${st.div}`;
+        document.getElementById("prof-mobile").textContent = st.mobile || "Not Registered";
+        document.getElementById("prof-completed-count").textContent = `${totalAttended} Exam(s)`;
+      }
 
       // Render Attended Exams Performance Graph
-      const analyticsCard = document.getElementById("dash-analytics-card");
+      const chartWrap = document.getElementById("dash-chart-wrap");
+      const noPerfMsg = document.getElementById("dash-no-perf-msg");
       if (totalAttended > 0) {
-        analyticsCard.classList.remove("hidden");
+        if (chartWrap) chartWrap.classList.remove("hidden");
+        if (noPerfMsg) noPerfMsg.classList.add("hidden");
         document.getElementById("dash-best-score-badge").textContent = `Best Score: ${bestPct}%`;
         renderDashboardHistoryChart(attendedExams);
       } else {
-        analyticsCard.classList.add("hidden");
+        if (chartWrap) chartWrap.classList.add("hidden");
+        if (noPerfMsg) noPerfMsg.classList.remove("hidden");
       }
+
+      // Compute Pending vs Completed counts & update tab & tile badges
+      const pendingCount = state.exams.filter(ex => !(ex.attempted && ex.result)).length;
+      const completedCount = attendedExams.length;
+      const allCount = state.exams.length;
+
+      if (document.getElementById("tile-count-pending")) {
+        document.getElementById("tile-count-pending").textContent = pendingCount;
+      }
+      if (document.getElementById("tile-count-completed")) {
+        document.getElementById("tile-count-completed").textContent = completedCount;
+      }
+
+      document.getElementById("tab-count-pending").textContent = pendingCount;
+      document.getElementById("tab-count-completed").textContent = completedCount;
+      document.getElementById("tab-count-all").textContent = allCount;
+
+      updateDashboardFilterTabStyles();
 
       const grid = document.getElementById("exams-grid");
       grid.innerHTML = "";
 
       if (state.exams.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
-            <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-2"></i>
-            <p class="text-sm font-bold text-slate-700">No active exams assigned for ${escapeHtml(st.course)} right now.</p>
-            <p class="text-xs text-slate-500 mt-1">Check back later or click Refresh Exams in the top bar.</p>
+          <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200">
+            <i class="fa-regular fa-folder-open text-2xl text-slate-300 mb-2"></i>
+            <p class="text-xs sm:text-sm font-bold text-slate-700">No active exams assigned for ${escapeHtml(st.course)} right now.</p>
+            <p class="text-[11px] text-slate-500 mt-1">Check back later or click Refresh Exams in the top bar.</p>
           </div>
         `;
         return;
       }
 
-      state.exams.forEach(exam => {
+      // Filter exams by active tab ("pending", "completed", or "all")
+      const filteredExams = state.exams.filter(ex => {
+        const isDone = Boolean(ex.attempted && ex.result);
+        if (state.dashboardFilter === "pending") return !isDone;
+        if (state.dashboardFilter === "completed") return isDone;
+        return true;
+      });
+
+      if (filteredExams.length === 0) {
+        const emptyMsg = state.dashboardFilter === "pending"
+          ? "All assigned exams are completed! Switch to the Completed tab to review your scores."
+          : "No completed exams yet. Start a pending exam to see your results here.";
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-6 text-center border border-slate-200">
+            <p class="text-xs font-bold text-slate-600">${emptyMsg}</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort exams: 1) In Progress first, 2) Ready to Start second, 3) Completed last
+      const sortedExams = [...filteredExams].sort((a, b) => {
+        const getRank = ex => {
+          if (ex.attempted && ex.result) return 2;
+          if (localStorage.getItem(getStorageKey(ex.exam_id))) return 0;
+          return 1;
+        };
+        return getRank(a) - getRank(b);
+      });
+
+      sortedExams.forEach(exam => {
         const isDone = exam.attempted && exam.result;
         const pct = isDone && exam.result.total > 0
           ? Math.round((exam.result.score / exam.result.total) * 100)
           : 0;
 
         // Check if an in-progress exam exists in localStorage
-        const savedDraft = localStorage.getItem(getStorageKey(exam.exam_id));
+        const savedDraft = !isDone ? localStorage.getItem(getStorageKey(exam.exam_id)) : null;
+
+        // Status-based colorful card theme
+        let cardTheme = "bg-indigo-50/50 border-indigo-200 hover:border-indigo-300";
+        let idBadgeTheme = "bg-indigo-600 text-white";
+        let footerBorder = "border-indigo-100";
+
+        if (savedDraft) {
+          cardTheme = "bg-amber-50/60 border-amber-300 hover:border-amber-400";
+          idBadgeTheme = "bg-amber-500 text-slate-950";
+          footerBorder = "border-amber-200/80";
+        } else if (isDone) {
+          cardTheme = "bg-emerald-50/60 border-emerald-200 hover:border-emerald-300";
+          idBadgeTheme = "bg-emerald-600 text-white";
+          footerBorder = "border-emerald-200/80";
+        }
 
         const card = document.createElement("div");
-        card.className = "bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5";
+        card.className = `${cardTheme} rounded-2xl border shadow-xs hover:shadow-md transition flex items-stretch justify-between overflow-hidden`;
 
         card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 text-slate-700 font-mono">
-                ${escapeHtml(exam.exam_id)}
-              </span>
-              ${isDone
-                ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                     <i class="fa-solid fa-check-circle mr-1"></i> Completed (${exam.result.score}/${exam.result.total} • ${pct}%)
-                   </span>`
-                : savedDraft
-                  ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-50 text-amber-700 border border-amber-200">
-                       <i class="fa-solid fa-hourglass-half mr-1"></i> In Progress
+          <div class="min-w-0 flex-1 p-3.5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold font-mono ${idBadgeTheme} shrink-0">
+                  ${escapeHtml(exam.exam_id)}
+                </span>
+                ${isDone
+                  ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300 truncate">
+                       <i class="fa-solid fa-check-circle mr-0.5"></i> ${exam.result.score}/${exam.result.total} (${pct}%)
                      </span>`
-                  : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                       <i class="fa-solid fa-circle-play mr-1"></i> Ready to Start
-                     </span>`
-              }
+                  : savedDraft
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300 truncate">
+                         <i class="fa-solid fa-hourglass-half mr-0.5"></i> In Progress
+                       </span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-indigo-700 border border-indigo-200 truncate">
+                         <i class="fa-solid fa-circle-play mr-0.5"></i> Ready
+                       </span>`
+                }
+              </div>
+
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug line-clamp-2">
+                ${escapeHtml(exam.title)}
+              </h4>
             </div>
 
-            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-              ${escapeHtml(exam.title)}
-            </h4>
-
-            <div class="flex flex-wrap items-center gap-4 mt-3 text-xs font-semibold text-slate-500">
-              <span><i class="fa-regular fa-circle-question text-indigo-500 mr-1"></i> ${exam.question_count} Questions</span>
-              <span><i class="fa-regular fa-clock text-indigo-500 mr-1"></i> ${exam.duration_mins} Minutes</span>
+            <div class="flex items-center gap-3 mt-2 text-[11px] font-semibold text-slate-600">
+              <span><i class="fa-regular fa-circle-question text-indigo-600 mr-1"></i>${exam.question_count} Qs</span>
+              <span><i class="fa-regular fa-clock text-indigo-600 mr-1"></i>${exam.duration_mins} Mins</span>
             </div>
           </div>
 
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div class="shrink-0 flex">
             ${isDone
               ? `<button
                    type="button"
                    onclick="viewSavedSummary('${escapeHtml(exam.exam_id)}')"
-                   class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm"
+                   class="w-20 sm:w-24 h-full px-2 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] transition flex flex-col items-center justify-center gap-1.5 text-center leading-tight"
                  >
-                   <i class="fa-solid fa-chart-pie"></i>
-                   <span>View Sector Breakdown & Review</span>
+                   <i class="fa-solid fa-chart-pie text-sm"></i>
+                   <span>Review<br/>Score</span>
                  </button>`
-              : `<button
-                   type="button"
-                   onclick="startOrResumeExam('${escapeHtml(exam.exam_id)}')"
-                   class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-100 transition flex items-center justify-center gap-2"
-                 >
-                   <i class="fa-solid ${savedDraft ? "fa-play" : "fa-pen-to-square"}"></i>
-                   <span>${savedDraft ? "Resume Exam Now" : "Start Exam Now"}</span>
-                 </button>`
+              : savedDraft
+                ? `<button
+                     type="button"
+                     onclick="startOrResumeExam('${escapeHtml(exam.exam_id)}')"
+                     class="w-20 sm:w-24 h-full px-2 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[11px] transition flex flex-col items-center justify-center gap-1.5 text-center leading-tight"
+                   >
+                     <i class="fa-solid fa-play text-sm"></i>
+                     <span>Resume<br/>Exam</span>
+                   </button>`
+                : `<button
+                     type="button"
+                     onclick="startOrResumeExam('${escapeHtml(exam.exam_id)}')"
+                     class="w-20 sm:w-24 h-full px-2 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-[11px] transition flex flex-col items-center justify-center gap-1.5 text-center leading-tight"
+                   >
+                     <i class="fa-solid fa-pen-to-square text-sm"></i>
+                     <span>Start<br/>Exam</span>
+                   </button>`
             }
           </div>
         `;
@@ -1037,147 +1447,136 @@
       });
     }
 
+    function setDashboardExamFilter(filterMode) {
+      state.dashboardFilter = filterMode;
+      renderDashboard();
+    }
+
+    function updateDashboardFilterTabStyles() {
+      const modes = ["pending", "completed", "all"];
+      modes.forEach(m => {
+        const btn = document.getElementById(`exam-tab-${m}`);
+        const badge = document.getElementById(`tab-count-${m}`);
+        if (!btn) return;
+        const active = state.dashboardFilter === m;
+        btn.className = active
+          ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-white text-indigo-700 shadow-xs transition flex items-center gap-1.5"
+          : "px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5";
+        if (badge) {
+          badge.className = active
+            ? "px-1.5 py-0.2 rounded-full text-[10px] bg-indigo-100 text-indigo-700"
+            : "px-1.5 py-0.2 rounded-full text-[10px] bg-slate-300/70 text-slate-700";
+        }
+      });
+    }
+
     function renderDashboardHistoryChart(attendedExams) {
       const ctx = document.getElementById("dashboard-history-chart");
       if (!ctx) return;
-
       if (dashboardChartInstance) {
         dashboardChartInstance.destroy();
       }
-
       const labels = attendedExams.map(ex => ex.exam_id);
-      const percentages = attendedExams.map(ex =>
-        ex.result.total > 0 ? Math.round((ex.result.score / ex.result.total) * 100) : 0
+      const dataVals = attendedExams.map(ex =>
+        ex.result && ex.result.total > 0 ? Math.round((ex.result.score / ex.result.total) * 100) : 0
       );
-      const barColors = percentages.map(p =>
-        p >= 75 ? "#10b981" : p >= 50 ? "#4f46e5" : "#f59e0b"
-      );
-
       dashboardChartInstance = new Chart(ctx, {
         type: "bar",
         data: {
           labels,
           datasets: [{
             label: "Score (%)",
-            data: percentages,
-            backgroundColor: barColors,
+            data: dataVals,
+            backgroundColor: "#4f46e5",
             borderRadius: 10,
-            maxBarThickness: 48
+            maxBarThickness: 44
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                afterLabel: (context) => {
-                  const ex = attendedExams[context.dataIndex];
-                  return `Marks: ${ex.result.score} / ${ex.result.total} (${ex.title})`;
-                }
-              }
-            }
-          },
+          plugins: { legend: { display: false } },
           scales: {
-            y: {
-              beginAtZero: true,
-              max: 100,
-              ticks: { callback: val => val + "%", font: { family: "Inter", size: 11 } },
-              grid: { color: "#f1f5f9" }
-            },
-            x: {
-              ticks: { font: { family: "Inter", weight: "bold", size: 11 } },
-              grid: { display: false }
-            }
+            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } },
+            x: { grid: { display: false } }
           }
         }
       });
     }
 
-    /**
-     * ============================================================================
-     * EXAM LAUNCH, SHUFFLE PERSISTENCE & TIMED RUNNER
-     * ============================================================================
-     */
     function getStorageKey(examId) {
-      return `lss_uss_attempt_${state.student.adnumber}_${examId}`;
+      const ad = state.student ? state.student.adnumber : "guest";
+      return `lss_uss_draft_${ad}_${examId}`;
     }
 
     function getCachedReviewKey(examId) {
-      return `lss_uss_review_${state.student.adnumber}_${examId}`;
+      const ad = state.student ? state.student.adnumber : "guest";
+      return `lss_uss_review_${ad}_${examId}`;
     }
 
     function saveExamProgressToLocal() {
-      if (!state.activeExam || !state.student) return;
-      const payload = {
-        exam: state.activeExam,
-        answers: state.answers,
-        markedReview: state.markedReview,
-        endTimeMs: state.endTimeMs,
-        currentIndex: state.currentIndex
-      };
-      localStorage.setItem(getStorageKey(state.activeExam.exam_id), JSON.stringify(payload));
+      if (!state.activeExam || state.activeExam.isPractice) return;
+      try {
+        localStorage.setItem(
+          getStorageKey(state.activeExam.exam_id),
+          JSON.stringify({
+            exam: state.activeExam,
+            answers: state.answers,
+            markedReview: state.markedReview,
+            currentIndex: state.currentIndex,
+            endTimeMs: state.endTimeMs
+          })
+        );
+      } catch {}
     }
 
     async function startOrResumeExam(examId) {
-      const storageKey = getStorageKey(examId);
-      const savedRaw = localStorage.getItem(storageKey);
-
-      // Resume existing shuffled attempt if available
-      if (savedRaw) {
+      const draftRaw = localStorage.getItem(getStorageKey(examId));
+      if (draftRaw) {
         try {
-          const saved = JSON.parse(savedRaw);
-          if (saved && saved.exam && saved.endTimeMs) {
-            state.activeExam = saved.exam;
-            state.answers = saved.answers || {};
-            state.markedReview = saved.markedReview || {};
-            state.endTimeMs = saved.endTimeMs;
-            state.currentIndex = saved.currentIndex || 0;
+          const draft = JSON.parse(draftRaw);
+          if (draft && draft.exam && Array.isArray(draft.exam.questions) && draft.endTimeMs > Date.now()) {
+            state.activeExam = draft.exam;
+            state.answers = draft.answers || {};
+            state.markedReview = draft.markedReview || {};
+            state.currentIndex = Math.min(draft.currentIndex || 0, draft.exam.questions.length - 1);
+            state.endTimeMs = draft.endTimeMs;
+            reshuffleUnansweredAndOptions(state.activeExam, state.answers);
+            saveExamProgressToLocal();
             launchExamScreen();
-            showToast("Resumed your active test session.", "info");
+            showToast("Resumed exam — unanswered questions & options reshuffled.", "info");
             return;
           }
         } catch {
-          localStorage.removeItem(storageKey);
+          localStorage.removeItem(getStorageKey(examId));
         }
       }
 
-      const examMeta = state.exams.find(e => e.exam_id === examId);
-      const ok = await showConfirmDialog(
-        "Start Timed Exam?",
-        `You are about to start "${examMeta ? examMeta.title : examId}" (${examMeta ? examMeta.duration_mins : ""} mins). Once started, the countdown timer cannot be paused.`,
-        "Begin Exam Now",
-        false
-      );
-      if (!ok) return;
-
-      setLoading(true, "Preparing Exam Paper...");
+      setLoading(true, "Loading Shuffled Exam Paper...");
       try {
         const data = await apiGet({
-          action: "getExamPaper",
+          action: "startExam",
           exam_id: examId,
           adnumber: state.student.adnumber,
           password: state.password
         });
 
-        const shuffledQuestions = buildShuffledExamQuestions(data.exam.questions || []);
+        const shuffledQuestions = buildShuffledExamQuestions(data.questions || []);
         if (shuffledQuestions.length === 0) {
-          throw new Error("This exam has no questions configured yet.");
+          throw new Error("No questions found in this exam.");
         }
 
         state.activeExam = {
           exam_id: data.exam.exam_id,
           title: data.exam.title,
           course: data.exam.course,
-          duration_mins: data.exam.duration_mins,
+          duration_mins: Number(data.exam.duration_mins || 20),
           questions: shuffledQuestions
         };
         state.answers = {};
         state.markedReview = {};
         state.currentIndex = 0;
-        state.endTimeMs = Date.now() + data.exam.duration_mins * 60 * 1000;
-
+        state.endTimeMs = Date.now() + state.activeExam.duration_mins * 60 * 1000;
         saveExamProgressToLocal();
         launchExamScreen();
       } catch (err) {
@@ -1188,140 +1587,116 @@
     }
 
     function launchExamScreen() {
+      clearInterval(state.timerInterval);
       document.getElementById("exam-badge-id").textContent = state.activeExam.exam_id;
       document.getElementById("exam-active-title").textContent = state.activeExam.title;
       showView("view-exam");
       renderCurrentQuestion();
-      startCountdownTimer();
+      startExamTimer();
     }
 
-    function startCountdownTimer() {
-      clearInterval(state.timerInterval);
+    function startExamTimer() {
+      const updateTimerDisplay = () => {
+        if (!state.activeExam) return;
+        const remainingMs = Math.max(0, state.endTimeMs - Date.now());
+        const totalSecs = Math.floor(remainingMs / 1000);
+        const mins = String(Math.floor(totalSecs / 60)).padStart(2, "0");
+        const secs = String(totalSecs % 60).padStart(2, "0");
+        document.getElementById("exam-timer").textContent = `${mins}:${secs}`;
 
-      const tick = () => {
-        const remainingMs = state.endTimeMs - Date.now();
         if (remainingMs <= 0) {
           clearInterval(state.timerInterval);
-          document.getElementById("exam-timer").textContent = "00:00";
-          showToast("Time is up! Submitting your answers automatically...", "warning");
           submitExamFinal(true);
-          return;
-        }
-
-        const totalSec = Math.floor(remainingMs / 1000);
-        const mins = Math.floor(totalSec / 60);
-        const secs = totalSec % 60;
-        document.getElementById("exam-timer").textContent =
-          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-
-        const timerBox = document.getElementById("timer-box");
-        if (totalSec <= 60) {
-          timerBox.className = "px-4 py-2 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 flex items-center gap-2.5 animate-pulse";
-        } else {
-          timerBox.className = "px-4 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 flex items-center gap-2.5";
         }
       };
-
-      tick();
-      state.timerInterval = setInterval(tick, 1000);
+      updateTimerDisplay();
+      state.timerInterval = setInterval(updateTimerDisplay, 1000);
     }
 
     function renderCurrentQuestion() {
-      const qs = state.activeExam.questions;
-      const q = qs[state.currentIndex];
-      const total = qs.length;
+      const exam = state.activeExam;
+      if (!exam || !exam.questions.length) return;
 
+      const total = exam.questions.length;
+      const idx = state.currentIndex;
+      const q = exam.questions[idx];
       const answeredCount = Object.keys(state.answers).length;
-      document.getElementById("exam-progress-label").textContent = `Answered ${answeredCount} of ${total}`;
 
-      document.getElementById("q-number-badge").textContent = `Question ${state.currentIndex + 1} / ${total}`;
-      document.getElementById("q-sector-badge").textContent = q.sector;
+      document.getElementById("exam-progress-label").textContent = `${answeredCount} / ${total} Done`;
+      document.getElementById("q-number-badge").textContent = `Q${idx + 1} / ${total}`;
+      document.getElementById("q-sector-badge").textContent = q.sector || "General";
 
       const lvlBadge = document.getElementById("q-level-badge");
-      lvlBadge.textContent = q.level;
-      lvlBadge.className = `px-2.5 py-1 rounded-xl text-xs font-bold border ${getLevelBadgeClasses(q.level)}`;
+      lvlBadge.textContent = q.level || "Medium";
+      lvlBadge.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold border ${getLevelBadgeClasses(q.level)}`;
 
       const isMarked = Boolean(state.markedReview[q.id]);
       const markBtn = document.getElementById("mark-review-btn");
-      markBtn.innerHTML = isMarked
-        ? `<i class="fa-solid fa-bookmark"></i> <span>Marked for Review</span>`
-        : `<i class="fa-regular fa-bookmark"></i> <span>Mark for Review</span>`;
+      markBtn.className = isMarked
+        ? "px-2.5 py-1 rounded-lg text-[11px] font-bold border border-amber-400 bg-amber-400 text-slate-950 transition flex items-center gap-1"
+        : "px-2.5 py-1 rounded-lg text-[11px] font-bold border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1";
 
-      document.getElementById("q-text").textContent = q.question;
+      document.getElementById("q-text").textContent = formatReadableText(q.question);
 
-      // Render Shuffled Options
-      const optionsContainer = document.getElementById("q-options-list");
-      optionsContainer.innerHTML = "";
-      const selectedOrigKey = state.answers[q.id] || null;
+      // Render Palette
+      const palette = document.getElementById("question-palette");
+      palette.innerHTML = "";
+      exam.questions.forEach((item, i) => {
+        const isCurrent = i === idx;
+        const isAns = Boolean(state.answers[item.id]);
+        const isRev = Boolean(state.markedReview[item.id]);
+        let cls = "bg-slate-100 text-slate-700 border-slate-300";
+        if (isCurrent) cls = "bg-indigo-600 text-white border-indigo-600";
+        else if (isRev) cls = "bg-amber-400 text-slate-950 border-amber-500";
+        else if (isAns) cls = "bg-emerald-500 text-white border-emerald-600";
 
-      q.shuffledOptions.forEach(opt => {
-        const isSelected = selectedOrigKey === opt.origKey;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = isSelected
-          ? "w-full text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 shadow-xs transition flex items-center gap-3.5"
-          : "w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 transition flex items-center gap-3.5";
+        btn.textContent = i + 1;
+        btn.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-lg border text-[11px] font-extrabold transition ${cls}`;
+        btn.onclick = () => {
+          state.currentIndex = i;
+          saveExamProgressToLocal();
+          renderCurrentQuestion();
+        };
+        palette.appendChild(btn);
+      });
 
+      // Render Options
+      const optsWrap = document.getElementById("q-options-list");
+      optsWrap.innerHTML = "";
+      const selectedOrig = state.answers[q.id];
+
+      (q.shuffledOptions || []).forEach(opt => {
+        const isSelected = selectedOrig === opt.origKey;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left px-3.5 py-2.5 sm:py-3 rounded-xl border transition flex items-center gap-3 ${
+          isSelected
+            ? "bg-indigo-50 border-indigo-600 text-indigo-950 shadow-xs"
+            : "bg-white hover:bg-slate-50 border-slate-200 text-slate-800"
+        }`;
         btn.innerHTML = `
-          <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
             isSelected ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700"
           }">
             ${escapeHtml(opt.displayLabel)}
           </span>
-          <span class="text-sm sm:text-base font-semibold ${isSelected ? "text-indigo-950" : "text-slate-800"}">
-            ${escapeHtml(opt.text)}
-          </span>
+          <span class="text-xs sm:text-sm font-semibold leading-snug">${escapeHtml(formatReadableText(opt.text))}</span>
         `;
-
         btn.onclick = () => {
           state.answers[q.id] = opt.origKey;
           saveExamProgressToLocal();
           renderCurrentQuestion();
         };
-
-        optionsContainer.appendChild(btn);
+        optsWrap.appendChild(btn);
       });
 
-      document.getElementById("prev-q-btn").disabled = state.currentIndex === 0;
-      const nextBtn = document.getElementById("next-q-btn");
-      if (state.currentIndex === total - 1) {
-        nextBtn.innerHTML = `<span>Review & Finish</span> <i class="fa-solid fa-check"></i>`;
-      } else {
-        nextBtn.innerHTML = `<span>Save & Next</span> <i class="fa-solid fa-chevron-right"></i>`;
-      }
-
-      renderQuestionPalette();
-    }
-
-    function renderQuestionPalette() {
-      const palette = document.getElementById("question-palette");
-      palette.innerHTML = "";
-
-      state.activeExam.questions.forEach((q, idx) => {
-        const isCurrent = idx === state.currentIndex;
-        const isAnswered = Boolean(state.answers[q.id]);
-        const isMarked = Boolean(state.markedReview[q.id]);
-
-        let cls = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
-        if (isCurrent) {
-          cls = "bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300";
-        } else if (isMarked) {
-          cls = "bg-amber-400 text-slate-950 border-amber-500";
-        } else if (isAnswered) {
-          cls = "bg-emerald-500 text-white border-emerald-600";
-        }
-
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.textContent = idx + 1;
-        pill.className = `h-10 rounded-xl border text-xs font-extrabold transition ${cls}`;
-        pill.onclick = () => {
-          state.currentIndex = idx;
-          saveExamProgressToLocal();
-          renderCurrentQuestion();
-        };
-        palette.appendChild(pill);
-      });
+      document.getElementById("prev-q-btn").disabled = idx === 0;
+      document.getElementById("next-q-btn").innerHTML =
+        idx === total - 1
+          ? `<span>Finish & Submit</span><i class="fa-solid fa-check"></i>`
+          : `<span>Save & Next</span><i class="fa-solid fa-chevron-right"></i>`;
     }
 
     document.getElementById("prev-q-btn").addEventListener("click", () => {
@@ -1329,6 +1704,122 @@
         state.currentIndex -= 1;
         saveExamProgressToLocal();
         renderCurrentQuestion();
+      }
+    });
+
+    async function openDashboardSection(section) {
+      state.dashboardSection = section;
+
+      const subnav = document.getElementById("dash-subnav-bar");
+      const labelEl = document.getElementById("dash-active-section-label");
+      const sections = ["dash-sec-home", "dash-sec-exams", "dash-sec-performance", "dash-sec-profile", "dash-sec-practice"];
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+
+      if (section === "home") {
+        if (subnav) subnav.classList.add("hidden");
+        document.getElementById("dash-sec-home").classList.remove("hidden");
+        return;
+      }
+
+      if (subnav) subnav.classList.remove("hidden");
+
+      const titles = {
+        pending: "Pending Exams",
+        completed: "Completed Exams",
+        performance: "Performance Analytics",
+        profile: "Student Profile",
+        practice: "Practice Questions"
+      };
+      if (labelEl) labelEl.textContent = titles[section] || "Dashboard";
+
+      if (section === "pending" || section === "completed") {
+        state.dashboardFilter = section;
+        renderDashboard();
+        document.getElementById("dash-sec-exams").classList.remove("hidden");
+      } else if (section === "performance") {
+        renderDashboard();
+        document.getElementById("dash-sec-performance").classList.remove("hidden");
+      } else if (section === "profile") {
+        document.getElementById("dash-sec-profile").classList.remove("hidden");
+      } else if (section === "practice") {
+        document.getElementById("dash-sec-practice").classList.remove("hidden");
+        await loadPracticeSectorsIfNeeded();
+      }
+    }
+
+    async function loadPracticeSectorsIfNeeded() {
+      if (state.practiceSectorsLoaded || !state.student) return;
+      try {
+        const data = await apiGet({
+          action: "getPracticeQuestions",
+          course: state.student.course,
+          sector: "ALL",
+          level: "ALL",
+          count: 1
+        });
+        const sel = document.getElementById("prac-sector");
+        if (sel && Array.isArray(data.sectors)) {
+          sel.innerHTML = `<option value="ALL">All Sectors (Mixed)</option>`;
+          data.sectors.forEach(s => {
+            sel.innerHTML += `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`;
+          });
+          state.practiceSectorsLoaded = true;
+        }
+      } catch {
+        // Keep default All Sectors option if backend action not yet deployed
+      }
+    }
+
+    document.getElementById("practice-setup-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!state.student) return;
+
+      const count = parseInt(document.getElementById("prac-count").value, 10) || 10;
+      const sector = document.getElementById("prac-sector").value;
+      const level = document.getElementById("prac-level").value;
+
+      setLoading(true, "Fetching & Shuffling Practice Questions...");
+      try {
+        const data = await apiGet({
+          action: "getPracticeQuestions",
+          course: state.student.course,
+          sector,
+          level,
+          count
+        });
+
+        const rawQs = data.questions || [];
+        if (rawQs.length === 0) {
+          throw new Error("No practice questions found matching this Sector & Difficulty filter.");
+        }
+
+        const shuffledQuestions = buildShuffledExamQuestions(rawQs);
+        const practiceId = `PRAC-${Date.now().toString().slice(-5)}`;
+
+        state.activeExam = {
+          exam_id: practiceId,
+          title: `Self Practice (${sector === "ALL" ? "All Sectors" : sector} • ${level})`,
+          course: state.student.course,
+          duration_mins: Math.max(shuffledQuestions.length * 2, 10),
+          isPractice: true,
+          practiceMeta: { sector, level },
+          questions: shuffledQuestions
+        };
+        state.answers = {};
+        state.markedReview = {};
+        state.currentIndex = 0;
+        state.endTimeMs = Date.now() + state.activeExam.duration_mins * 60 * 1000;
+
+        launchExamScreen();
+        showToast(`Loaded ${shuffledQuestions.length} shuffled practice question(s)!`, "success");
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        setLoading(false);
       }
     });
 
@@ -1384,6 +1875,97 @@
       if (state.isSubmitting || !state.activeExam) return;
       state.isSubmitting = true;
       clearInterval(state.timerInterval);
+
+      // Handle Self-Practice Session Evaluation & Save to practice_registry
+      if (state.activeExam.isPractice) {
+        setLoading(true, "Evaluating Practice & Saving to Practice Registry...");
+        try {
+          const qs = state.activeExam.questions;
+          const total = qs.length;
+          let score = 0;
+          const sectorMap = {};
+          const levelStats = {
+            Easy: { correct: 0, total: 0 },
+            Medium: { correct: 0, total: 0 },
+            Hard: { correct: 0, total: 0 }
+          };
+          const evalTokens = [];
+          const reviewItems = [];
+
+          qs.forEach(q => {
+            const sel = state.answers[q.id] || "-";
+            const ans = String(q.answer || "").trim().toUpperCase();
+            const isCorrect = sel !== "-" && sel === ans;
+            if (isCorrect) score += 1;
+
+            const sec = q.sector || "General";
+            if (!sectorMap[sec]) sectorMap[sec] = { correct: 0, total: 0 };
+            sectorMap[sec].total += 1;
+            if (isCorrect) sectorMap[sec].correct += 1;
+
+            const lvl = ["Easy", "Medium", "Hard"].includes(q.level) ? q.level : "Medium";
+            levelStats[lvl].total += 1;
+            if (isCorrect) levelStats[lvl].correct += 1;
+
+            evalTokens.push(`${q.id}:${isCorrect ? "T" : "F"}`);
+            reviewItems.push({
+              id: q.id,
+              sector: sec,
+              level: lvl,
+              question: q.question,
+              selected: sel,
+              correct_answer: ans,
+              is_correct: isCorrect,
+              explanation: q.explanation || ""
+            });
+          });
+
+          const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+          const sectorSummary = Object.entries(sectorMap)
+            .map(([s, v]) => `${s}:${v.correct}/${v.total}`)
+            .join(",");
+          const evalMap = evalTokens.join(",");
+
+          const saveRes = await apiPost({
+            action: "savePracticeResult",
+            adnumber: state.student.adnumber,
+            student_name: state.student.name,
+            course: state.student.course,
+            sector_filter: state.activeExam.practiceMeta?.sector || "ALL",
+            level_filter: state.activeExam.practiceMeta?.level || "ALL",
+            score,
+            total,
+            percentage,
+            sector_summary: sectorSummary,
+            eval_map: evalMap
+          });
+
+          const practiceResult = {
+            response_id: saveRes.practice_id || state.activeExam.exam_id,
+            exam_id: state.activeExam.exam_id,
+            adnumber: state.student.adnumber,
+            score,
+            total,
+            percentage,
+            sector_summary: sectorSummary,
+            eval_map: evalMap,
+            level_stats: levelStats,
+            review: reviewItems
+          };
+
+          const title = state.activeExam.title;
+          state.activeExam = null;
+          renderResultScreen(practiceResult, title);
+          showView("view-result");
+          showToast("Practice completed and saved to Practice Registry!", "success");
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          state.isSubmitting = false;
+          setLoading(false);
+        }
+        return;
+      }
 
       setLoading(true, isAutoTimeUp ? "Time Over — Auto-Submitting..." : "Evaluating Your Responses...");
       try {
@@ -1524,15 +2106,15 @@
             </span>
           </div>
 
-          <p class="text-sm font-bold text-slate-900 mb-3">${escapeHtml(item.question)}</p>
+          <p class="text-sm font-bold text-slate-900 mb-3">${escapeHtml(formatReadableText(item.question))}</p>
 
           <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
             <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200">
-              Your Choice: <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(item.selected)}</strong>
+              Your Choice: <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(formatReadableText(item.selected))}</strong>
             </span>
             ${item.correct_answer && item.correct_answer !== "-"
               ? `<span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200">
-                   Right Answer: <strong class="text-emerald-700">${escapeHtml(item.correct_answer)}</strong>
+                   Right Answer: <strong class="text-emerald-700">${escapeHtml(formatReadableText(item.correct_answer))}</strong>
                  </span>`
               : ""
             }
@@ -1541,7 +2123,7 @@
           ${item.explanation
             ? `<div class="mt-3 p-3 rounded-xl bg-white/80 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
                  <strong class="text-slate-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Explanation:</strong>
-                 ${escapeHtml(item.explanation)}
+                 ${escapeHtml(formatReadableText(item.explanation))}
                </div>`
             : ""
           }
@@ -1745,14 +2327,21 @@
       } finally {
         setLoading(false);
         renderDashboard();
+        openDashboardSection("home");
         showView("view-dashboard");
       }
     }
 
-    // Subtle tab-switch warning during active test
+    // Security guard: reshuffle unanswered questions & options if tab is hidden/closed
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && state.activeExam && !state.isSubmitting) {
-        showToast("Warning: Please stay on the exam tab until you submit.", "warning");
+      if (state.activeExam && !state.isSubmitting) {
+        if (document.hidden) {
+          reshuffleUnansweredAndOptions(state.activeExam, state.answers);
+          saveExamProgressToLocal();
+        } else {
+          renderCurrentQuestion();
+          showToast("Tab switch detected: Unanswered questions & options have been reshuffled.", "warning");
+        }
       }
     });
 
