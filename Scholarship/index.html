@@ -668,14 +668,37 @@
             type="button"
             class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1"
           >
-            <i class="fa-regular fa-bookmark"></i>
-            <span>Review</span>
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Mark Review</span>
           </button>
         </div>
 
-        <!-- Question Stem -->
-        <div id="q-text" class="text-sm sm:text-base font-bold text-slate-900 leading-snug sm:leading-relaxed mb-3.5">
-          Question text loads here...
+        <!-- Question Stem & Side/Near Diagram -->
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3.5">
+          <div id="q-text" class="flex-1 text-sm sm:text-base font-bold text-slate-900 leading-snug sm:leading-relaxed">
+            Question text loads here...
+          </div>
+
+          <!-- Optional Question Diagram / Figure Near Question with Enlarge Icon -->
+          <div id="q-image-wrap" class="hidden relative shrink-0 sm:w-44 md:w-52 p-2 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center group">
+            <img
+              id="q-image-el"
+              src=""
+              alt="Question Figure"
+              onclick="openImageLightbox(this.src)"
+              class="max-h-36 sm:max-h-40 w-auto rounded-xl object-contain cursor-zoom-in"
+              onerror="document.getElementById('q-image-wrap').classList.add('hidden')"
+            />
+            <button
+              type="button"
+              onclick="openImageLightbox(document.getElementById('q-image-el').src)"
+              title="Enlarge Image"
+              class="mt-1.5 w-full py-1 px-2.5 rounded-lg bg-white hover:bg-indigo-600 text-slate-700 hover:text-white border border-slate-200 hover:border-indigo-600 text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 shadow-xs"
+            >
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+              <span>Enlarge</span>
+            </button>
+          </div>
         </div>
 
         <!-- Compact Shuffled Options Container -->
@@ -801,6 +824,36 @@
     </section>
 
   </main>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN IMAGE LIGHTBOX MODAL (ENLARGE DIAGRAM)                    -->
+  <!-- ===================================================================== -->
+  <div id="image-lightbox-modal" onclick="if (event.target === this) closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-3 sm:p-5 shadow-2xl border border-slate-200 flex flex-col items-center relative">
+      <div class="w-full flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
+        <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-magnifying-glass-plus text-indigo-600"></i>
+          <span>Question Diagram Preview</span>
+        </span>
+        <button
+          type="button"
+          onclick="closeImageLightbox()"
+          class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-600 text-slate-700 hover:text-white text-xs font-extrabold transition flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-xmark"></i>
+          <span>Close</span>
+        </button>
+      </div>
+      <div class="w-full flex items-center justify-center bg-slate-50 rounded-2xl p-2 sm:p-4 overflow-auto" style="max-height: 76vh;">
+        <img
+          id="lightbox-img-el"
+          src=""
+          alt="Enlarged Question Diagram"
+          class="max-w-full max-h-[70vh] w-auto h-auto rounded-xl object-contain"
+        />
+      </div>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- APPLICATION LOGIC                                                     -->
@@ -990,6 +1043,30 @@
       if (l === "easy") return "bg-emerald-50 text-emerald-700 border-emerald-200";
       if (l === "hard") return "bg-rose-50 text-rose-700 border-rose-200";
       return "bg-amber-50 text-amber-700 border-amber-200";
+    }
+
+    function getDriveImageUrl(fileId) {
+      const val = String(fileId || "").trim();
+      if (!val) return "";
+      const m1 = val.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+      const m2 = val.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+      const cleanId = m1 ? m1[1] : (m2 ? m2[1] : val);
+      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(cleanId)}&sz=w1200`;
+    }
+
+    function openImageLightbox(src) {
+      if (!src) return;
+      const modal = document.getElementById("image-lightbox-modal");
+      const img = document.getElementById("lightbox-img-el");
+      if (modal && img) {
+        img.src = src;
+        modal.classList.remove("hidden");
+      }
+    }
+
+    function closeImageLightbox() {
+      const modal = document.getElementById("image-lightbox-modal");
+      if (modal) modal.classList.add("hidden");
     }
 
     function shuffleArray(items) {
@@ -1552,25 +1629,56 @@
         }
       }
 
+      const examMeta = state.exams.find(e => String(e.exam_id) === String(examId));
+      if (examMeta && Array.isArray(examMeta.questions) && examMeta.questions.length > 0) {
+        const shuffledQuestions = buildShuffledExamQuestions(examMeta.questions);
+        state.activeExam = {
+          exam_id: examMeta.exam_id,
+          title: examMeta.title,
+          course: examMeta.course,
+          duration_mins: Number(examMeta.duration_mins || 20),
+          questions: shuffledQuestions
+        };
+        state.answers = {};
+        state.markedReview = {};
+        state.currentIndex = 0;
+        state.endTimeMs = Date.now() + state.activeExam.duration_mins * 60 * 1000;
+        saveExamProgressToLocal();
+        launchExamScreen();
+        return;
+      }
+
       setLoading(true, "Loading Shuffled Exam Paper...");
       try {
-        const data = await apiGet({
-          action: "startExam",
-          exam_id: examId,
-          adnumber: state.student.adnumber,
-          password: state.password
-        });
+        let data;
+        try {
+          data = await apiGet({
+            action: "getExamQuestions",
+            exam_id: examId,
+            adnumber: state.student.adnumber,
+            password: state.password
+          });
+        } catch {
+          data = await apiGet({
+            action: "getExamPaper",
+            exam_id: examId,
+            adnumber: state.student.adnumber,
+            password: state.password
+          });
+        }
 
-        const shuffledQuestions = buildShuffledExamQuestions(data.questions || []);
+        const rawQs = data.questions || (data.exam && data.exam.questions) || [];
+        const shuffledQuestions = buildShuffledExamQuestions(rawQs);
         if (shuffledQuestions.length === 0) {
           throw new Error("No questions found in this exam.");
         }
 
+        const info = data.exam || examMeta || { exam_id: examId, title: examId, course: state.student.course, duration_mins: 20 };
         state.activeExam = {
-          exam_id: data.exam.exam_id,
-          title: data.exam.title,
-          course: data.exam.course,
-          duration_mins: Number(data.exam.duration_mins || 20),
+          exam_id: info.exam_id,
+          title: info.title,
+          course: info.course,
+          duration_mins: Number(info.duration_mins || 20),
           questions: shuffledQuestions
         };
         state.answers = {};
@@ -1637,6 +1745,16 @@
         : "px-2.5 py-1 rounded-lg text-[11px] font-bold border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1";
 
       document.getElementById("q-text").textContent = formatReadableText(q.question);
+
+      const imgWrap = document.getElementById("q-image-wrap");
+      const imgEl = document.getElementById("q-image-el");
+      const imgUrl = getDriveImageUrl(q.image_id);
+      if (imgUrl && imgWrap && imgEl) {
+        imgEl.src = imgUrl;
+        imgWrap.classList.remove("hidden");
+      } else if (imgWrap) {
+        imgWrap.classList.add("hidden");
+      }
 
       // Render Palette
       const palette = document.getElementById("question-palette");
@@ -2090,23 +2208,30 @@
         }`;
 
         card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-extrabold text-slate-800">Q${idx + 1}. (${escapeHtml(item.id)})</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">${escapeHtml(item.sector)}</span>
-              <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold border ${getLevelBadgeClasses(item.level)}">${escapeHtml(item.level)}</span>
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${
-              isCorrect
-                ? "bg-emerald-100 text-emerald-800"
-                : "bg-rose-100 text-rose-800"
-            }">
-              <i class="fa-solid ${isCorrect ? "fa-check" : "fa-xmark"} mr-1"></i>
-              ${isCorrect ? "TRUE (Passed)" : "FAIL (Incorrect)"}
-            </span>
-          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+            <p class="flex-1 text-sm font-bold text-slate-900">${escapeHtml(formatReadableText(item.question))}</p>
 
-          <p class="text-sm font-bold text-slate-900 mb-3">${escapeHtml(formatReadableText(item.question))}</p>
+            ${item.image_id
+              ? `<div class="shrink-0 sm:w-40 p-2 rounded-xl bg-white border border-slate-200 flex flex-col items-center">
+                   <img
+                     src="${getDriveImageUrl(item.image_id)}"
+                     alt="Question Figure"
+                     onclick="openImageLightbox(this.src)"
+                     class="max-h-28 rounded-lg object-contain cursor-zoom-in"
+                     onerror="this.parentElement.style.display='none'"
+                   />
+                   <button
+                     type="button"
+                     onclick="openImageLightbox('${getDriveImageUrl(item.image_id)}')"
+                     class="mt-1.5 w-full py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-[10px] font-extrabold transition flex items-center justify-center gap-1"
+                   >
+                     <i class="fa-solid fa-magnifying-glass-plus"></i>
+                     <span>Enlarge</span>
+                   </button>
+                 </div>`
+              : ""
+            }
+          </div>
 
           <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
             <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200">
