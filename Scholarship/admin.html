@@ -19,37 +19,125 @@
   <!-- SheetJS (xlsx) for Excel/CSV Parsing & Report Exports -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Tailwind CSS (Static CDN for reliable loading in all environments) -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.75); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-950\/50 { background-color: rgba(2, 6, 23, 0.55); }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-950 { color: #020617; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-600 { background-color: #e11d48; }
+    .hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+    .hover\:bg-rose-600:hover { background-color: #e11d48; }
+    .text-rose-500 { color: #f43f5e; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-600 { background-color: #059669; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-emerald-600 { color: #059669; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-800 { color: #065f46; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-300 { border-color: #6ee7b7; }
+    .border-emerald-400 { border-color: #34d399; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-50\/30 { background-color: rgba(255, 251, 235, 0.4); }
+    .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.85); }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-amber-500 { color: #f59e0b; }
+    .text-amber-600 { color: #d97706; }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-800 { color: #92400e; }
+    .text-amber-900 { color: #78350f; }
+    .text-amber-950 { color: #451a03; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .bg-indigo-50\/70 { background-color: rgba(238, 242, 255, 0.75); }
+    .bg-indigo-50\/80 { background-color: rgba(238, 242, 255, 0.85); }
+    .text-indigo-950 { color: #1e1b4b; }
+    .from-slate-900 { --tw-gradient-from: #0f172a; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(15, 23, 42, 0)); }
+    .via-slate-800 { --tw-gradient-stops: var(--tw-gradient-from), #1e293b, var(--tw-gradient-to, rgba(30, 41, 59, 0)); }
+    .to-indigo-950 { --tw-gradient-to: #1e1b4b; }
+    .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.2); }
+    .border-indigo-400\/30 { border-color: rgba(129, 140, 248, 0.3); }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .shrink-0 { flex-shrink: 0; }
+    .w-64 { width: 16rem; }
+    .lg\:pl-64 { padding-left: 0; }
+    @media (min-width: 1024px) {
+      .lg\:pl-64 { padding-left: 16rem; }
+    }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
 
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION BAR                                                    -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+  <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-md lg:pl-64 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
+        <!-- Mobile Sidebar Hamburger Button (Visible after login on mobile/tablet) -->
+        <button
+          id="mobile-sidebar-open-btn"
+          type="button"
+          onclick="toggleMobileSidebar(true)"
+          class="hidden lg:hidden w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center border border-slate-700 shrink-0"
+          aria-label="Open menu"
+        >
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+
+        <div id="topbar-brand-icon" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md shrink-0 lg:hidden">
           <i class="fa-solid fa-shield-halved text-lg"></i>
         </div>
+
         <div class="truncate">
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
-            LSS & USS Admin Command Center
+          <h1 id="topbar-page-title" class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">
+            LSS & USS Admin Portal
           </h1>
-          <p class="text-[11px] font-medium text-slate-400 hidden sm:block">
-            KYHSS Scholarship Question Bank, Exam Builder & Response Diagnostics
+          <p id="topbar-page-subtitle" class="text-[11px] font-medium text-slate-400 hidden sm:block">
+            KYHSS Scholarship Question Bank, Exam Builder & Diagnostics
           </p>
         </div>
       </div>
@@ -78,6 +166,103 @@
       </div>
     </div>
   </header>
+
+  <!-- ===================================================================== -->
+  <!-- SIDEBAR NAVIGATION DRAWER (Desktop Fixed + Mobile Slide-Over)         -->
+  <!-- ===================================================================== -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-xs lg:hidden"></div>
+
+  <aside id="admin-sidebar" class="hidden fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white border-r border-slate-800 flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+    <div class="p-4 space-y-6 overflow-y-auto">
+      <!-- Sidebar Brand Header -->
+      <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+          </div>
+          <div class="truncate">
+            <div class="text-sm font-extrabold tracking-tight text-white truncate">KYHSS Exam Hub</div>
+            <div class="text-[11px] text-slate-400 font-medium">LSS & USS Admin</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="toggleMobileSidebar(false)"
+          class="lg:hidden w-8 h-8 rounded-lg bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Menu Links -->
+      <nav class="space-y-1.5" aria-label="Sidebar Navigation">
+        <div class="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Main Menu</div>
+
+        <button
+          type="button"
+          data-tab="tab-dashboard"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition text-left"
+        >
+          <i class="fa-solid fa-gauge-high w-4 text-center text-sm"></i>
+          <span>Dashboard</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="tab-reports"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+        >
+          <i class="fa-solid fa-chart-pie w-4 text-center text-sm"></i>
+          <span>Responses & Reports</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="tab-exam-builder"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+        >
+          <i class="fa-solid fa-file-circle-plus w-4 text-center text-sm"></i>
+          <span>Exam Builder</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="tab-upload-q"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+        >
+          <i class="fa-solid fa-cloud-arrow-up w-4 text-center text-sm"></i>
+          <span>Upload Questions</span>
+        </button>
+
+        <button
+          type="button"
+          data-tab="tab-students"
+          class="sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition text-left"
+        >
+          <i class="fa-solid fa-users w-4 text-center text-sm"></i>
+          <span>Student Directory</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer Info -->
+    <div class="p-4 border-t border-slate-800 space-y-3">
+      <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80">
+        <div class="text-[11px] font-bold text-slate-300 truncate" id="sidebar-admin-email">admin@kyhss.com</div>
+        <div class="text-[10px] text-emerald-400 font-semibold mt-0.5 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Connected to Sheets
+        </div>
+      </div>
+      <button
+        type="button"
+        onclick="document.getElementById('admin-logout-btn').click()"
+        class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-bold transition flex items-center justify-center gap-2"
+      >
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
 
   <!-- ===================================================================== -->
   <!-- TOAST CONTAINER & GLOBAL LOADER                                       -->
@@ -118,7 +303,7 @@
   <!-- ===================================================================== -->
   <!-- MAIN CONTENT AREA                                                     -->
   <!-- ===================================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main id="admin-main-container" class="flex-1 w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
 
     <!-- ------------------------------------------------------------------- -->
     <!-- VIEW 1: ADMIN LOGIN SCREEN                                          -->
@@ -207,156 +392,229 @@
     </section>
 
     <!-- ------------------------------------------------------------------- -->
-    <!-- VIEW 2: ADMIN WORKSPACE (TABS + OVERVIEW KPIs)                      -->
+    <!-- VIEW 2: ADMIN WORKSPACE (SIDEBAR VIEWS)                             -->
     <!-- ------------------------------------------------------------------- -->
-    <section id="view-admin-workspace" class="hidden space-y-6">
+    <section id="view-admin-workspace" class="hidden max-w-7xl mx-auto space-y-5 sm:space-y-6">
 
-      <!-- Top KPI Summary Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Students</div>
-          <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          <div id="kpi-students-split" class="text-[11px] font-semibold text-slate-500 mt-0.5">LSS: 0 • USS: 0</div>
+      <!-- =================================================================== -->
+      <!-- TAB 0: DASHBOARD OVERVIEW                                           -->
+      <!-- =================================================================== -->
+      <div id="tab-dashboard" class="admin-tab-panel space-y-5 sm:space-y-6">
+        <!-- Welcome & Quick Actions Banner -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
+              <i class="fa-solid fa-sparkles"></i> ADMINISTRATION OVERVIEW
+            </span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">Welcome back, Administrator</h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Monitor your LSS & USS question banks, active exams, and student performance at a glance.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="switchAdminTab('tab-upload-q')"
+              class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-plus"></i> Add Questions
+            </button>
+            <button
+              type="button"
+              onclick="switchAdminTab('tab-exam-builder')"
+              class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-file-circle-plus"></i> Create Exam
+            </button>
+          </div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">LSS Question Bank</div>
-          <div id="kpi-lss-q" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
-          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Class 4 Scholarship</div>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">USS Question Bank</div>
-          <div id="kpi-uss-q" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
-          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Class 7 Scholarship</div>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Published Exams</div>
-          <div id="kpi-exams" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          <div id="kpi-active-exams" class="text-[11px] font-semibold text-slate-500 mt-0.5">0 Active Now</div>
-        </div>
-        <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Question Reuse Guard</div>
-          <div id="kpi-used-q" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Questions assigned in tests</div>
-        </div>
-      </div>
 
-      <!-- Navigation Tabs -->
-      <div class="bg-white rounded-2xl p-1.5 border border-slate-200 shadow-xs flex flex-wrap gap-1.5">
-        <button
-          type="button"
-          data-tab="tab-reports"
-          class="admin-tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-xs"
-        >
-          <i class="fa-solid fa-chart-pie"></i>
-          <span>Response Reports & Weak Students</span>
-        </button>
-        <button
-          type="button"
-          data-tab="tab-exam-builder"
-          class="admin-tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100"
-        >
-          <i class="fa-solid fa-file-circle-plus"></i>
-          <span>Exam Builder & Random Picker</span>
-        </button>
-        <button
-          type="button"
-          data-tab="tab-upload-q"
-          class="admin-tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100"
-        >
-          <i class="fa-solid fa-cloud-arrow-up"></i>
-          <span>Upload Questions (Excel / JSON)</span>
-        </button>
-        <button
-          type="button"
-          data-tab="tab-students"
-          class="admin-tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100"
-        >
-          <i class="fa-solid fa-users"></i>
-          <span>Students Directory</span>
-        </button>
+        <!-- 5 KPI Summary Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div onclick="switchAdminTab('tab-students')" class="cursor-pointer bg-white hover:border-indigo-300 rounded-2xl p-4 border border-slate-200 shadow-xs transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Students</span>
+              <i class="fa-solid fa-users text-slate-400 text-xs"></i>
+            </div>
+            <div id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+            <div id="kpi-students-split" class="text-[11px] font-semibold text-slate-500 mt-0.5">LSS: 0 • USS: 0</div>
+          </div>
+
+          <div onclick="switchAdminTab('tab-exam-builder')" class="cursor-pointer bg-white hover:border-indigo-300 rounded-2xl p-4 border border-slate-200 shadow-xs transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-500">LSS Question Bank</span>
+              <i class="fa-solid fa-book-open text-indigo-400 text-xs"></i>
+            </div>
+            <div id="kpi-lss-q" class="text-2xl font-extrabold text-indigo-700 mt-1.5">0</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Class 4 Scholarship</div>
+          </div>
+
+          <div onclick="switchAdminTab('tab-exam-builder')" class="cursor-pointer bg-white hover:border-emerald-300 rounded-2xl p-4 border border-slate-200 shadow-xs transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">USS Question Bank</span>
+              <i class="fa-solid fa-graduation-cap text-emerald-500 text-xs"></i>
+            </div>
+            <div id="kpi-uss-q" class="text-2xl font-extrabold text-emerald-700 mt-1.5">0</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Class 7 Scholarship</div>
+          </div>
+
+          <div onclick="switchAdminTab('tab-exam-builder')" class="cursor-pointer bg-white hover:border-amber-300 rounded-2xl p-4 border border-slate-200 shadow-xs transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Published Exams</span>
+              <i class="fa-solid fa-file-lines text-amber-500 text-xs"></i>
+            </div>
+            <div id="kpi-exams" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+            <div id="kpi-active-exams" class="text-[11px] font-semibold text-slate-500 mt-0.5">0 Active Now</div>
+          </div>
+
+          <div onclick="switchAdminTab('tab-reports')" class="col-span-2 sm:col-span-1 cursor-pointer bg-white hover:border-rose-300 rounded-2xl p-4 border border-slate-200 shadow-xs transition">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-500">Question Reuse Guard</span>
+              <i class="fa-solid fa-shield-check text-rose-400 text-xs"></i>
+            </div>
+            <div id="kpi-used-q" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Questions assigned in tests</div>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Cards + Recent Published Exams -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Published Test Papers</h3>
+              <button type="button" onclick="switchAdminTab('tab-reports')" class="text-xs font-bold text-indigo-600 hover:underline">
+                View All Reports →
+              </button>
+            </div>
+            <div id="dash-recent-exams" class="space-y-2.5"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Quick Shortcuts</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              <button
+                type="button"
+                onclick="switchAdminTab('tab-reports')"
+                class="p-3.5 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/70 transition flex items-center gap-3 text-left"
+              >
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">Response Reports & Weak Students</div>
+                  <div class="text-[11px] text-slate-500">Analyze sector accuracy & export Excel reports</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onclick="switchAdminTab('tab-upload-q')"
+                class="p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 transition flex items-center gap-3 text-left"
+              >
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">Gemini AI / Excel Question Importer</div>
+                  <div class="text-[11px] text-slate-500">Extract MCQs from PDF/images or upload Excel</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onclick="switchAdminTab('tab-students')"
+                class="p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50 transition flex items-center gap-3 text-left"
+              >
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-slate-900">Student Directory & Credentials</div>
+                  <div class="text-[11px] text-slate-500">Look up admission numbers, DOB passwords & mobiles</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- =================================================================== -->
       <!-- TAB 1: RESPONSE REPORTS, SECTOR ANALYTICS & WEAK STUDENTS           -->
       <!-- =================================================================== -->
-      <div id="tab-reports" class="admin-tab-panel space-y-6">
-        <!-- Filter Toolbar -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+      <div id="tab-reports" class="hidden admin-tab-panel space-y-4 sm:space-y-6">
+        <!-- Report Filter Controls Card -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-magnifying-glass-chart text-indigo-600"></i>
-                Response Analytics & Weak-Area Student Finder
-              </h2>
-              <p class="text-xs text-slate-500">
-                Filter responses by Course (LSS/USS), Exam, Class/Div, or specific Sector (e.g., Tax & Budget) to pinpoint students needing coaching support.
-              </p>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Response Analytics & Weak-Area Finder</h2>
+              <p class="text-xs text-slate-500">Filter by Course, Exam, Class/Div, or Sector to identify weak students</p>
             </div>
-            <button
-              type="button"
-              onclick="exportCurrentReportExcel()"
-              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-2"
-            >
-              <i class="fa-solid fa-file-excel"></i>
-              <span>Export Report (.xlsx)</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="window.print()"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-print"></i>
+                <span>Print Report</span>
+              </button>
+              <button
+                type="button"
+                onclick="exportReportToExcel()"
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-file-excel"></i>
+                <span>Export Excel</span>
+              </button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-            <!-- Course Filter -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
             <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">1. Filter by Course</label>
-              <select id="rep-filter-course" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
+              <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">1. Course Filter</label>
+              <select id="rep-filter-course" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-extrabold text-indigo-700">
                 <option value="ALL">All Courses (LSS & USS)</option>
-                <option value="LSS">LSS (Class 4)</option>
-                <option value="USS">USS (Class 7)</option>
+                <option value="LSS">LSS Only</option>
+                <option value="USS">USS Only</option>
               </select>
             </div>
 
-            <!-- Exam Selector -->
             <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">2. Select Test Paper</label>
-              <select id="rep-filter-exam" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
-                <option value="">Loading exams...</option>
+              <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">2. Select Exam</label>
+              <select id="rep-filter-exam" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800"></select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">3. Target Sector</label>
+              <select id="rep-filter-sector" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800">
+                <option value="ALL">All Sectors</option>
               </select>
             </div>
 
-            <!-- Sector Focus Filter -->
             <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">3. Weak Sector Focus</label>
-              <select id="rep-filter-sector" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
-                <option value="ALL">All Sectors Combined</option>
+              <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">4. Performance Filter</label>
+              <select id="rep-filter-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800">
+                <option value="ALL">All Attended Students</option>
+                <option value="WEAK_ANY">Weak in Any Sector (&lt;60%)</option>
+                <option value="WEAK_SELECTED_SECTOR">Weak in Selected Sector (&lt;60%)</option>
+                <option value="FAIL_OVERALL">Overall Below 50%</option>
+                <option value="TOP_SCORERS">Top Scorers (&ge;75%)</option>
               </select>
             </div>
 
-            <!-- Student Status / Threshold Filter -->
             <div>
-              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">4. Performance Filter</label>
-              <select id="rep-filter-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-indigo-500">
-                <option value="ALL">Show All Attended Students</option>
-                <option value="WEAK_ANY">Weak in Any Sector (&lt; 60%)</option>
-                <option value="WEAK_SELECTED_SECTOR">Weak in Selected Sector (&lt; 60%)</option>
-                <option value="FAIL_OVERALL">Overall Score &lt; 50% (Needs Remedial)</option>
-                <option value="TOP_SCORERS">Top Performers (&ge; 75%)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Secondary Row: Class/Div Filter & Search -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <select id="rep-filter-classdiv" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700">
-                <option value="ALL">All Classes & Divisions</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2 relative">
-              <i class="fa-solid fa-search absolute left-3.5 top-2.5 text-slate-400 text-xs"></i>
-              <input
-                id="rep-search-student"
-                type="text"
-                placeholder="Search student by Name, Admission No, or Mobile..."
-                class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500"
-              />
+              <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">5. Class / Search</label>
+              <div class="flex gap-1.5">
+                <select id="rep-filter-classdiv" class="w-24 px-2 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800">
+                  <option value="ALL">All Div</option>
+                </select>
+                <input
+                  id="rep-search-student"
+                  type="text"
+                  placeholder="Name/Ad#"
+                  class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -495,6 +753,7 @@
               <div>
                 <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Course Bank</label>
                 <select id="eb-course" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-extrabold text-indigo-700">
+                  <option value="" selected>Select Course</option>
                   <option value="USS">USS (Class 7)</option>
                   <option value="LSS">LSS (Class 4)</option>
                 </select>
@@ -1005,6 +1264,46 @@
   </main>
 
   <!-- ===================================================================== -->
+  <!-- MOBILE FIXED BOTTOM APP NAVIGATION BAR (Only visible on mobile)       -->
+  <!-- ===================================================================== -->
+  <nav id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-2 py-1.5">
+    <div class="grid grid-cols-4 gap-1">
+      <button
+        type="button"
+        data-tab="tab-reports"
+        class="mobile-tab-btn py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-indigo-600 bg-indigo-50 font-extrabold transition"
+      >
+        <i class="fa-solid fa-chart-pie text-sm"></i>
+        <span class="text-[10px] leading-none">Reports</span>
+      </button>
+      <button
+        type="button"
+        data-tab="tab-exam-builder"
+        class="mobile-tab-btn py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-100 font-bold transition"
+      >
+        <i class="fa-solid fa-file-circle-plus text-sm"></i>
+        <span class="text-[10px] leading-none">Builder</span>
+      </button>
+      <button
+        type="button"
+        data-tab="tab-upload-q"
+        class="mobile-tab-btn py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-100 font-bold transition"
+      >
+        <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+        <span class="text-[10px] leading-none">Add Qs</span>
+      </button>
+      <button
+        type="button"
+        data-tab="tab-students"
+        class="mobile-tab-btn py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:bg-slate-100 font-bold transition"
+      >
+        <i class="fa-solid fa-users text-sm"></i>
+        <span class="text-[10px] leading-none">Students</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
   <!-- APPLICATION LOGIC                                                     -->
   <!-- ===================================================================== -->
   <script>
@@ -1177,6 +1476,11 @@
           localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ ...parsed, auto: false }));
         } catch {}
       }
+      toggleMobileSidebar(false);
+      document.getElementById("admin-sidebar").classList.add("hidden");
+      document.getElementById("admin-sidebar").classList.remove("flex");
+      document.getElementById("mobile-sidebar-open-btn").classList.add("hidden");
+      document.getElementById("admin-main-container").classList.remove("lg:pl-64");
       document.getElementById("admin-nav-controls").classList.add("hidden");
       document.getElementById("admin-nav-controls").classList.remove("flex");
       document.getElementById("view-admin-workspace").classList.add("hidden");
@@ -1208,6 +1512,7 @@
 
         buildQuestionUsageMap();
         updateTopKPIs();
+        renderDashboardRecentExams();
         populateExamBuilderFilters();
         renderExamBuilderQuestionList();
         renderExistingExamsList();
@@ -1215,8 +1520,13 @@
         populateReportExamDropdown();
 
         document.getElementById("nav-admin-email").innerHTML = `<i class="fa-solid fa-user-check text-emerald-400"></i> ${escapeHtml(adminState.username)}`;
+        document.getElementById("sidebar-admin-email").textContent = adminState.username;
         document.getElementById("admin-nav-controls").classList.remove("hidden");
         document.getElementById("admin-nav-controls").classList.add("flex");
+        document.getElementById("admin-sidebar").classList.remove("hidden");
+        document.getElementById("admin-sidebar").classList.add("flex");
+        document.getElementById("mobile-sidebar-open-btn").classList.remove("hidden");
+        document.getElementById("admin-main-container").classList.add("lg:pl-64");
         document.getElementById("view-admin-login").classList.add("hidden");
         document.getElementById("view-admin-workspace").classList.remove("hidden");
       } catch (err) {
@@ -1226,229 +1536,36 @@
       }
     }
 
-    /**
-     * Maps every question ID (e.g., "uss-1") to the list of Exam IDs where it was already used.
-     */
-    function buildQuestionUsageMap() {
-      const map = {};
-      adminState.exams.forEach(ex => {
-        const exId = String(ex.exam_id || "").trim();
-        String(ex.question_ids || "")
-          .split(",")
-          .map(id => id.trim())
-          .filter(Boolean)
-          .forEach(qId => {
-            if (!map[qId]) map[qId] = [];
-            if (!map[qId].includes(exId)) map[qId].push(exId);
-          });
-      });
-      adminState.questionUsageMap = map;
-    }
+    function renderDashboardRecentExams() {
+      const container = document.getElementById("dash-recent-exams");
+      if (!container) return;
+      container.innerHTML = "";
 
-    function updateTopKPIs() {
-      const lssStudents = adminState.students.filter(s => String(s.course).toUpperCase() === "LSS").length;
-      const ussStudents = adminState.students.filter(s => String(s.course).toUpperCase() === "USS").length;
-      const activeExams = adminState.exams.filter(e => String(e.status) === "Active").length;
-
-      document.getElementById("kpi-students").textContent = adminState.students.length;
-      document.getElementById("kpi-students-split").textContent = `LSS: ${lssStudents} • USS: ${ussStudents}`;
-      document.getElementById("kpi-lss-q").textContent = adminState.lss_questions.length;
-      document.getElementById("kpi-uss-q").textContent = adminState.uss_questions.length;
-      document.getElementById("kpi-exams").textContent = adminState.exams.length;
-      document.getElementById("kpi-active-exams").textContent = `${activeExams} Active Now`;
-      document.getElementById("kpi-used-q").textContent = Object.keys(adminState.questionUsageMap).length;
-    }
-
-    // Tab Navigation Switching
-    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.dataset.tab;
-        document.querySelectorAll(".admin-tab-btn").forEach(b => {
-          b.className = "admin-tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100";
-        });
-        btn.className = "admin-tab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-indigo-600 text-white shadow-xs";
-
-        document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.add("hidden"));
-        document.getElementById(targetId).classList.remove("hidden");
-      });
-    });
-
-    /**
-     * ============================================================================
-     * TAB 1: RESPONSE REPORTS, SECTOR ANALYTICS & WEAK STUDENTS DIAGNOSTICS
-     * ============================================================================
-     */
-    function populateReportExamDropdown() {
-      const courseFilter = document.getElementById("rep-filter-course").value;
-      const examSelect = document.getElementById("rep-filter-exam");
-
-      const matchingExams = adminState.exams.filter(ex =>
-        courseFilter === "ALL" || String(ex.course).toUpperCase() === courseFilter
-      );
-
-      examSelect.innerHTML = "";
-      if (matchingExams.length === 0) {
-        examSelect.innerHTML = `<option value="">No exams found for ${courseFilter}</option>`;
+      if (adminState.exams.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">No exams published yet.</p>`;
         return;
       }
 
-      matchingExams.forEach(ex => {
-        const opt = document.createElement("option");
-        opt.value = ex.exam_id;
-        opt.textContent = `[${ex.course}] ${ex.exam_id} — ${ex.title}`;
-        examSelect.appendChild(opt);
-      });
-
-      fetchAndRenderExamReport(matchingExams[0].exam_id);
-    }
-
-    document.getElementById("rep-filter-course").addEventListener("change", populateReportExamDropdown);
-    document.getElementById("rep-filter-exam").addEventListener("change", e => {
-      if (e.target.value) fetchAndRenderExamReport(e.target.value);
-    });
-    document.getElementById("rep-filter-sector").addEventListener("change", renderFilteredStudentReportTable);
-    document.getElementById("rep-filter-status").addEventListener("change", renderFilteredStudentReportTable);
-    document.getElementById("rep-filter-classdiv").addEventListener("change", renderFilteredStudentReportTable);
-    document.getElementById("rep-search-student").addEventListener("input", renderFilteredStudentReportTable);
-
-    async function fetchAndRenderExamReport(examId) {
-      setLoading(true, `Analyzing Responses for ${examId}...`);
-      try {
-        const data = await apiGet({
-          action: "getExamReport",
-          exam_id: examId,
-          username: adminState.username,
-          passcode: adminState.passcode
-        });
-
-        // Enrich each student report with per-sector breakdown computed from eval_map + item_analysis
-        const itemMap = {};
-        (data.item_analysis || []).forEach(it => { itemMap[it.id] = it; });
-
-        const enrichedStudents = (data.student_reports || []).map(st => {
-          const perSector = {};
-          String(st.eval_map || "")
-            .split(",")
-            .filter(Boolean)
-            .forEach(tok => {
-              const [qId, flag] = tok.split(":");
-              const sec = itemMap[qId] ? itemMap[qId].sector : "General";
-              if (!perSector[sec]) perSector[sec] = { correct: 0, total: 0 };
-              perSector[sec].total += 1;
-              if (flag === "T") perSector[sec].correct += 1;
-            });
-
-          Object.keys(perSector).forEach(sec => {
-            perSector[sec].pct = perSector[sec].total > 0
-              ? Math.round((perSector[sec].correct / perSector[sec].total) * 100)
-              : 0;
-          });
-
-          return { ...st, per_sector: perSector };
-        });
-
-        adminState.currentReport = {
-          ...data,
-          student_reports: enrichedStudents
-        };
-
-        // Populate Sector & Class/Div filter options for this exam
-        const sectorSelect = document.getElementById("rep-filter-sector");
-        sectorSelect.innerHTML = `<option value="ALL">All Sectors Combined</option>`;
-        (data.sector_chart || []).forEach(s => {
-          sectorSelect.innerHTML += `<option value="${escapeHtml(s.sector)}">${escapeHtml(s.sector)} (Batch Avg: ${s.accuracy_pct}%)</option>`;
-        });
-
-        const classDivSet = new Set(enrichedStudents.map(s => s.class_div).filter(Boolean));
-        const classSelect = document.getElementById("rep-filter-classdiv");
-        classSelect.innerHTML = `<option value="ALL">All Classes & Divisions</option>`;
-        Array.from(classDivSet).sort().forEach(cd => {
-          classSelect.innerHTML += `<option value="${escapeHtml(cd)}">Class ${escapeHtml(cd)}</option>`;
-        });
-
-        renderReportKPIsAndCharts();
-        renderFilteredStudentReportTable();
-        renderItemAnalysisTable();
-      } catch (err) {
-        showToast(err.message, "error");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    function renderReportKPIsAndCharts() {
-      const rep = adminState.currentReport;
-      if (!rep) return;
-
-      const students = rep.student_reports || [];
-      const attempts = students.length;
-      const avgPct = attempts > 0
-        ? Math.round(students.reduce((sum, s) => sum + s.percentage, 0) / attempts)
-        : 0;
-      const weakStudentsCount = students.filter(s => (s.weak_areas_to_improve || []).length > 0).length;
-
-      const sectorsSorted = [...(rep.sector_chart || [])].sort((a, b) => a.accuracy_pct - b.accuracy_pct);
-      const weakestSec = sectorsSorted.length > 0
-        ? `${sectorsSorted[0].sector} (${sectorsSorted[0].accuracy_pct}%)`
-        : "N/A";
-
-      document.getElementById("rep-kpi-attempts").textContent = attempts;
-      document.getElementById("rep-kpi-avg").textContent = `${avgPct}%`;
-      document.getElementById("rep-kpi-weak-count").textContent = weakStudentsCount;
-      document.getElementById("rep-kpi-weakest-sector").textContent = weakestSec;
-
-      // Sector Bar Chart
-      const sCtx = document.getElementById("admin-sector-chart");
-      if (adminSectorChart) adminSectorChart.destroy();
-      const sData = rep.sector_chart || [];
-      adminSectorChart = new Chart(sCtx, {
-        type: "bar",
-        data: {
-          labels: sData.map(s => s.sector),
-          datasets: [{
-            label: "Batch Accuracy (%)",
-            data: sData.map(s => s.accuracy_pct),
-            backgroundColor: sData.map(s => s.accuracy_pct >= 60 ? "#10b981" : "#f59e0b"),
-            borderRadius: 10,
-            maxBarThickness: 46
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } },
-            x: { grid: { display: false } }
-          }
-        }
-      });
-
-      // Difficulty Level Bar Chart
-      const lCtx = document.getElementById("admin-level-chart");
-      if (adminLevelChart) adminLevelChart.destroy();
-      const lData = rep.level_chart || [];
-      adminLevelChart = new Chart(lCtx, {
-        type: "bar",
-        data: {
-          labels: lData.map(l => l.level),
-          datasets: [{
-            label: "Accuracy (%)",
-            data: lData.map(l => l.accuracy_pct),
-            backgroundColor: ["#10b981", "#6366f1", "#f43f5e"],
-            borderRadius: 10,
-            maxBarThickness: 46
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } },
-            x: { grid: { display: false } }
-          }
-        }
+      adminState.exams.slice(0, 5).forEach(ex => {
+        const isActive = String(ex.status) === "Active";
+        const qCount = String(ex.question_ids || "").split(",").filter(Boolean).length;
+        const row = document.createElement("div");
+        row.className = "p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3";
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-bold">${escapeHtml(ex.exam_id)}</span>
+              <span class="text-[11px] font-bold text-indigo-700">${escapeHtml(ex.course)} • ${qCount} Qs • ${ex.duration_mins}m</span>
+            </div>
+            <div class="text-xs font-extrabold text-slate-900 truncate mt-1">${escapeHtml(ex.title)}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0 ${
+            isActive ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+          }">
+            ${isActive ? "Active" : "Closed"}
+          </span>
+        `;
+        container.appendChild(row);
       });
     }
 
@@ -1562,28 +1679,204 @@
       });
     }
 
-    function renderItemAnalysisTable() {
-      const rep = adminState.currentReport;
+    function buildQuestionUsageMap() {
+      adminState.questionUsageMap = {};
+      (adminState.exams || []).forEach(ex => {
+        const exId = String(ex.exam_id || "").trim();
+        String(ex.question_ids || "")
+          .split(",")
+          .map(id => id.trim())
+          .filter(Boolean)
+          .forEach(qId => {
+            if (!adminState.questionUsageMap[qId]) adminState.questionUsageMap[qId] = [];
+            if (!adminState.questionUsageMap[qId].includes(exId)) {
+              adminState.questionUsageMap[qId].push(exId);
+            }
+          });
+      });
+    }
+
+    function populateReportExamDropdown() {
+      const courseFilter = document.getElementById("rep-filter-course").value;
+      const examSelect = document.getElementById("rep-filter-exam");
+      const filteredExams = (adminState.exams || []).filter(ex =>
+        courseFilter === "ALL" ? true : String(ex.course).toUpperCase() === courseFilter
+      );
+
+      examSelect.innerHTML = "";
+      if (filteredExams.length === 0) {
+        examSelect.innerHTML = `<option value="">No exams found</option>`;
+        return;
+      }
+
+      filteredExams.forEach(ex => {
+        examSelect.innerHTML += `<option value="${escapeHtml(ex.exam_id)}">${escapeHtml(ex.exam_id)} — ${escapeHtml(ex.title)}</option>`;
+      });
+
+      loadExamReport(examSelect.value);
+    }
+
+    document.getElementById("rep-filter-course").addEventListener("change", populateReportExamDropdown);
+    document.getElementById("rep-filter-exam").addEventListener("change", e => {
+      if (e.target.value) loadExamReport(e.target.value);
+    });
+    document.getElementById("rep-filter-sector").addEventListener("change", renderFilteredStudentReportTable);
+    document.getElementById("rep-filter-status").addEventListener("change", renderFilteredStudentReportTable);
+    document.getElementById("rep-filter-classdiv").addEventListener("change", renderFilteredStudentReportTable);
+    document.getElementById("rep-search-student").addEventListener("input", renderFilteredStudentReportTable);
+
+    async function loadExamReport(examId) {
+      if (!examId) return;
+      setLoading(true, `Analyzing Responses for ${examId}...`);
+      try {
+        const data = await apiGet({
+          action: "getExamReport",
+          username: adminState.username,
+          passcode: adminState.passcode,
+          exam_id: examId
+        });
+
+        const course = String(data.exam?.course || "USS").toUpperCase();
+        const bank = course === "LSS" ? adminState.lss_questions : adminState.uss_questions;
+        const bankMap = {};
+        bank.forEach(q => { bankMap[String(q.id).trim()] = q; });
+
+        (data.student_reports || []).forEach(st => {
+          const perSector = {};
+          String(st.eval_map || "").split(",").filter(Boolean).forEach(tok => {
+            const [qId, status] = tok.split(":");
+            const qObj = bankMap[qId];
+            const sec = qObj ? String(qObj.sector || "General").trim() : "General";
+            if (!perSector[sec]) perSector[sec] = { correct: 0, total: 0, pct: 0 };
+            perSector[sec].total += 1;
+            if (status === "T") perSector[sec].correct += 1;
+          });
+          Object.values(perSector).forEach(v => {
+            v.pct = v.total > 0 ? Math.round((v.correct / v.total) * 100) : 0;
+          });
+          st.per_sector = perSector;
+        });
+
+        adminState.currentReport = data;
+
+        const reports = data.student_reports || [];
+        const attempts = reports.length;
+        const avgPct = attempts > 0
+          ? Math.round(reports.reduce((acc, r) => acc + Number(r.percentage || 0), 0) / attempts)
+          : 0;
+        const weakStudentsCount = reports.filter(r => (r.weak_areas_to_improve || []).length > 0).length;
+
+        const sortedSectors = [...(data.sector_chart || [])].sort((a, b) => a.accuracy_pct - b.accuracy_pct);
+        const weakestSector = sortedSectors.length > 0 && attempts > 0
+          ? `${sortedSectors[0].sector} (${sortedSectors[0].accuracy_pct}%)`
+          : "-";
+
+        document.getElementById("rep-kpi-attempts").textContent = attempts;
+        document.getElementById("rep-kpi-avg").textContent = `${avgPct}%`;
+        document.getElementById("rep-kpi-weak-count").textContent = weakStudentsCount;
+        document.getElementById("rep-kpi-weakest-sector").textContent = weakestSector;
+
+        const secSelect = document.getElementById("rep-filter-sector");
+        secSelect.innerHTML = `<option value="ALL">All Sectors</option>`;
+        (data.sector_chart || []).forEach(s => {
+          secSelect.innerHTML += `<option value="${escapeHtml(s.sector)}">${escapeHtml(s.sector)} (${s.accuracy_pct}%)</option>`;
+        });
+
+        const classDivs = Array.from(new Set(reports.map(r => r.class_div).filter(Boolean))).sort();
+        const cdSelect = document.getElementById("rep-filter-classdiv");
+        cdSelect.innerHTML = `<option value="ALL">All Div</option>`;
+        classDivs.forEach(cd => {
+          cdSelect.innerHTML += `<option value="${escapeHtml(cd)}">${escapeHtml(cd)}</option>`;
+        });
+
+        renderAdminCharts(data);
+        renderFilteredStudentReportTable();
+        renderQuestionItemAnalysisTable(data.item_analysis || []);
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderAdminCharts(rep) {
+      const secCtx = document.getElementById("admin-sector-chart");
+      if (secCtx) {
+        if (adminSectorChart) adminSectorChart.destroy();
+        const sectors = rep.sector_chart || [];
+        adminSectorChart = new Chart(secCtx, {
+          type: "bar",
+          data: {
+            labels: sectors.map(s => s.sector),
+            datasets: [{
+              label: "Batch Accuracy (%)",
+              data: sectors.map(s => s.accuracy_pct),
+              backgroundColor: sectors.map(s => s.accuracy_pct >= 60 ? "#10b981" : "#f59e0b"),
+              borderRadius: 10,
+              maxBarThickness: 44
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      const lvlCtx = document.getElementById("admin-level-chart");
+      if (lvlCtx) {
+        if (adminLevelChart) adminLevelChart.destroy();
+        const levels = rep.level_chart || [];
+        adminLevelChart = new Chart(lvlCtx, {
+          type: "doughnut",
+          data: {
+            labels: levels.map(l => `${l.level} (${l.accuracy_pct}%)`),
+            datasets: [{
+              data: levels.map(l => l.accuracy_pct),
+              backgroundColor: ["#10b981", "#f59e0b", "#e11d48"],
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } }
+          }
+        });
+      }
+    }
+
+    function renderQuestionItemAnalysisTable(items) {
       const tbody = document.getElementById("rep-items-tbody");
       tbody.innerHTML = "";
 
-      const items = [...(rep.item_analysis || [])].sort((a, b) => a.accuracy_pct - b.accuracy_pct);
-      items.forEach(it => {
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500">No item data available.</td></tr>`;
+        return;
+      }
+
+      const sorted = [...items].sort((a, b) => a.accuracy_pct - b.accuracy_pct);
+      sorted.forEach(item => {
         const tr = document.createElement("tr");
-        tr.className = "hover:bg-slate-50";
+        tr.className = "hover:bg-slate-50 transition";
         tr.innerHTML = `
-          <td class="py-3 px-4 font-mono font-bold text-slate-800">${escapeHtml(it.id)}</td>
+          <td class="py-3 px-4 font-mono font-bold text-slate-900">${escapeHtml(item.id)}</td>
           <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold">${escapeHtml(it.sector)}</span>
-            <span class="ml-1 px-2 py-0.5 rounded-md border text-[11px] font-bold ${levelBadgeClass(it.level)}">${escapeHtml(it.level)}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[11px]">${escapeHtml(item.sector)}</span>
+            <span class="ml-1 px-2 py-0.5 rounded border text-[11px] font-bold ${levelBadgeClass(item.level)}">${escapeHtml(item.level)}</span>
           </td>
-          <td class="py-3 px-4 font-semibold text-slate-800 max-w-md">${escapeHtml(it.question)}</td>
-          <td class="py-3 px-4 font-bold text-slate-700">${it.correct_count} / ${it.attempts}</td>
+          <td class="py-3 px-4 font-semibold text-slate-800 max-w-md">${escapeHtml(item.question)}</td>
+          <td class="py-3 px-4 font-mono text-slate-600">${item.correct_count} / ${item.attempts}</td>
           <td class="py-3 px-4">
             <span class="px-2.5 py-1 rounded-lg font-extrabold ${
-              it.accuracy_pct >= 60 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"
+              item.accuracy_pct >= 60 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
             }">
-              ${it.accuracy_pct}%
+              ${item.accuracy_pct}%
             </span>
           </td>
         `;
@@ -1591,34 +1884,94 @@
       });
     }
 
-    function exportCurrentReportExcel() {
+    function exportReportToExcel() {
       const rep = adminState.currentReport;
-      if (!rep || !rep.student_reports || rep.student_reports.length === 0) {
-        showToast("No report data available to export.", "warning");
+      if (!rep || !(rep.student_reports || []).length) {
+        showToast("No report rows available to export.", "warning");
         return;
       }
-
-      const rows = rep.student_reports.map((st, idx) => ({
+      const rows = rep.student_reports.map((r, idx) => ({
         Rank: idx + 1,
-        Exam_ID: rep.exam.exam_id,
-        Admission_No: st.adnumber,
-        Student_Name: st.name,
-        Class_Div: st.class_div,
-        Mobile: st.mobile,
-        Score: st.score,
-        Total: st.total,
-        Percentage: st.percentage + "%",
-        Status: st.status,
-        Weak_Sectors_To_Improve: (st.weak_areas_to_improve || []).join(", ") || "None",
-        Detailed_Eval_Map: st.eval_map
+        Admission_No: r.adnumber,
+        Student_Name: r.name,
+        Class_Div: r.class_div,
+        Mobile: r.mobile,
+        Score: r.score,
+        Total: r.total,
+        Percentage: r.percentage + "%",
+        Status: r.status,
+        Weak_Areas: (r.weak_areas_to_improve || []).join(", ") || "None",
+        Answers: r.answers,
+        Evaluation_Map: r.eval_map
       }));
-
       const ws = XLSX.utils.json_to_sheet(rows);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Student_Report");
-      XLSX.writeFile(wb, `${rep.exam.exam_id}_Diagnostic_Report.xlsx`);
-      showToast("Excel report downloaded!", "success");
+      XLSX.utils.book_append_sheet(wb, ws, "Exam_Report");
+      XLSX.writeFile(wb, `${rep.exam.exam_id}_Student_Diagnostic_Report.xlsx`);
     }
+
+    function updateTopKPIs() {
+      const lssStudents = adminState.students.filter(s => String(s.course).toUpperCase() === "LSS").length;
+      const ussStudents = adminState.students.filter(s => String(s.course).toUpperCase() === "USS").length;
+      const activeExams = adminState.exams.filter(e => String(e.status) === "Active").length;
+      const usedQuestionsCount = Object.keys(adminState.questionUsageMap).length;
+
+      document.getElementById("kpi-students").textContent = adminState.students.length;
+      document.getElementById("kpi-students-split").textContent = `LSS: ${lssStudents} • USS: ${ussStudents}`;
+      document.getElementById("kpi-lss-q").textContent = adminState.lss_questions.length;
+      document.getElementById("kpi-uss-q").textContent = adminState.uss_questions.length;
+      document.getElementById("kpi-exams").textContent = adminState.exams.length;
+      document.getElementById("kpi-active-exams").textContent = `${activeExams} Active Now`;
+      document.getElementById("kpi-used-q").textContent = usedQuestionsCount;
+    }
+
+    // Mobile Sidebar Drawer Open/Close
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById("admin-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      if (open) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    const TAB_HEADERS = {
+      "tab-dashboard": { title: "Dashboard", subtitle: "Overview of LSS & USS Students, Banks & Active Tests" },
+      "tab-reports": { title: "Responses & Reports", subtitle: "Sector Analytics, Weak-Student Diagnostics & Excel Exports" },
+      "tab-exam-builder": { title: "Exam Builder", subtitle: "Create Test Papers, Random Question Picker & Reuse Guard" },
+      "tab-upload-q": { title: "Upload Questions", subtitle: "Gemini AI Extractor, Excel/CSV Importer & JSON Editor" },
+      "tab-students": { title: "Student Directory", subtitle: "Enrolled LSS & USS Students, DOB Passwords & Contacts" }
+    };
+
+    // Sidebar Navigation Switching
+    function switchAdminTab(targetId) {
+      document.querySelectorAll(".sidebar-nav-btn").forEach(b => {
+        const isActive = b.dataset.tab === targetId;
+        b.className = isActive
+          ? "sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition text-left"
+          : "sidebar-nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 hover:text-white transition text-left";
+      });
+
+      document.querySelectorAll(".admin-tab-panel").forEach(p => p.classList.add("hidden"));
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) targetEl.classList.remove("hidden");
+
+      const meta = TAB_HEADERS[targetId];
+      if (meta) {
+        document.getElementById("topbar-page-title").textContent = meta.title;
+        document.getElementById("topbar-page-subtitle").textContent = meta.subtitle;
+      }
+
+      toggleMobileSidebar(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".sidebar-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab));
+    });
 
     /**
      * ============================================================================
@@ -1627,13 +1980,19 @@
      */
     function getActiveBuilderBank() {
       const course = document.getElementById("eb-course").value;
+      if (!course) return [];
       return course === "LSS" ? adminState.lss_questions : adminState.uss_questions;
     }
 
     function populateExamBuilderFilters() {
+      const course = document.getElementById("eb-course").value;
+      const secSelect = document.getElementById("eb-sector");
+      if (!course) {
+        secSelect.innerHTML = `<option value="ALL">Select Course First</option>`;
+        return;
+      }
       const bank = getActiveBuilderBank();
       const sectors = Array.from(new Set(bank.map(q => String(q.sector || "General").trim()))).sort();
-      const secSelect = document.getElementById("eb-sector");
       secSelect.innerHTML = `<option value="ALL">All Sectors (${sectors.length})</option>`;
       sectors.forEach(s => {
         secSelect.innerHTML += `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`;
@@ -1674,8 +2033,20 @@
 
     function renderExamBuilderQuestionList() {
       const listEl = document.getElementById("eb-question-list");
-      const filtered = getFilteredBuilderQuestions();
+      const course = document.getElementById("eb-course").value;
       listEl.innerHTML = "";
+
+      if (!course) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center rounded-2xl border border-dashed border-indigo-300 bg-indigo-50/70 text-xs font-bold text-indigo-800">
+            <i class="fa-solid fa-graduation-cap text-xl mb-2 block text-indigo-600"></i>
+            Please select a course (<strong>LSS</strong> or <strong>USS</strong>) in the Course Bank dropdown above to load questions.
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = getFilteredBuilderQuestions();
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
@@ -1766,6 +2137,12 @@
      * Random Question Picker with Count (supports preferring unused questions first)
      */
     function pickRandomQuestionsByCount() {
+      const course = document.getElementById("eb-course").value;
+      if (!course) {
+        showToast("Please select a course (LSS or USS) first.", "warning");
+        return;
+      }
+
       const count = parseInt(document.getElementById("eb-random-count").value, 10);
       if (isNaN(count) || count < 1) {
         showToast("Enter a valid number of questions to pick.", "warning");
@@ -1866,13 +2243,18 @@
 
     document.getElementById("create-exam-form").addEventListener("submit", async e => {
       e.preventDefault();
+      const course = document.getElementById("eb-course").value;
+      if (!course) {
+        showToast("Please select a course (LSS or USS) first.", "warning");
+        return;
+      }
+
       const selectedIds = Array.from(adminState.selectedBuilderIds);
       if (selectedIds.length === 0) {
         showToast("Please select at least 1 question for the test paper.", "warning");
         return;
       }
 
-      const course = document.getElementById("eb-course").value;
       const title = document.getElementById("eb-title").value.trim();
       const exam_id = document.getElementById("eb-exam-id").value.trim().toUpperCase();
       const duration_mins = Number(document.getElementById("eb-duration").value || 20);
