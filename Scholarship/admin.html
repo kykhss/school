@@ -947,6 +947,7 @@
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Target Question Bank *</label>
               <select id="up-target-course" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-extrabold text-indigo-700">
+                <option value="" selected>Select Course</option>
                 <option value="USS">USS Question Bank (Class 7 — Prefix: uss-)</option>
                 <option value="LSS">LSS Question Bank (Class 4 — Prefix: lss-)</option>
               </select>
@@ -2467,22 +2468,32 @@
 
     async function runAiQuestionExtraction() {
       const course = document.getElementById("up-target-course").value;
+      if (!course) {
+        showToast("Please select a Target Question Bank (LSS or USS) first.", "warning");
+        return;
+      }
       const sector = document.getElementById("ai-sector-input").value.trim();
       const level = document.getElementById("ai-level-select").value;
       const count = parseInt(document.getElementById("ai-count-input").value, 10) || 5;
       const prompt = document.getElementById("ai-prompt-input").value.trim();
 
       if (!adminState.aiFileBase64 && !prompt && !sector) {
-        showToast("Upload a source file or enter a sector/topic prompt for Gemini AI.", "warning");
+        showToast("Attach a file or enter a Sector / Topic instruction for Gemini AI.", "warning");
         return;
       }
 
-      setLoading(true, "Gemini AI is extracting & formatting questions...");
+      setLoading(true, "Extracting & Generating Questions with Gemini AI...");
       try {
-        const questions = await callGeminiQuestionsApi({ course, sector, level, count, prompt });
-        document.getElementById("json-paste-area").value = JSON.stringify(questions, null, 2);
-        normalizeAndPreviewQuestions(questions);
-        showToast(`Extracted ${questions.length} question(s)! Review & edit below before uploading.`, "success");
+        const questions = await callGeminiQuestionsApi({
+          course,
+          sector,
+          level,
+          count,
+          prompt
+        });
+
+        validateAndShowUploadPreview(questions);
+        showToast(`Gemini AI prepared ${adminState.parsedUploadRows.length} question(s) for review below.`, "success");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
@@ -2499,53 +2510,26 @@
       if (adminState.parsedUploadRows.length === 0) return;
 
       const course = document.getElementById("up-target-course").value;
+      if (!course) {
+        showToast("Please select a Target Question Bank (LSS or USS) first.", "warning");
+        return;
+      }
       setLoading(true, "Applying your suggestion with Gemini AI...");
       try {
-        const updated = await callGeminiQuestionsApi({
+        const updatedQuestions = await callGeminiQuestionsApi({
           course,
           prompt: suggestion,
           existingQuestions: adminState.parsedUploadRows
         });
-        document.getElementById("json-paste-area").value = JSON.stringify(updated, null, 2);
+
         document.getElementById("ai-refine-instruction").value = "";
-        normalizeAndPreviewQuestions(updated);
-        showToast("Questions updated based on your suggestion!", "success");
+        validateAndShowUploadPreview(updatedQuestions);
+        showToast("Updated preview questions based on your suggestion!", "success");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
         setLoading(false);
       }
-    }
-
-    function downloadSampleExcelTemplate() {
-      const sampleRows = [
-        {
-          sector: "Tax & Budget",
-          level: "Easy",
-          question: "Which tax was replaced by GST in India in 2017?",
-          opt_a: "Income Tax",
-          opt_b: "VAT & Service Tax",
-          opt_c: "Property Tax",
-          opt_d: "Wealth Tax",
-          answer: "B",
-          explanation: "GST subsumed indirect taxes like VAT, Service Tax, and Central Excise."
-        },
-        {
-          sector: "Mental Ability",
-          level: "Hard",
-          question: "If 3 + 5 = 16, 4 + 7 = 30, then 5 + 8 = ?",
-          opt_a: "40",
-          opt_b: "42",
-          opt_c: "45",
-          opt_d: "48",
-          answer: "B",
-          explanation: "Pattern: (a × b) + 1 => (5 × 8) + 2 = 42."
-        }
-      ];
-      const ws = XLSX.utils.json_to_sheet(sampleRows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Questions_Template");
-      XLSX.writeFile(wb, "LSS_USS_Question_Upload_Template.xlsx");
     }
 
     document.getElementById("excel-file-input").addEventListener("change", e => {
@@ -2555,164 +2539,177 @@
       const reader = new FileReader();
       reader.onload = evt => {
         try {
-          const data = new Uint8Array(evt.target.result);
-          const workbook = XLSX.read(data, { type: "array" });
-          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-          normalizeAndPreviewQuestions(rows);
+          const wb = XLSX.read(evt.target.result, { type: "binary" });
+          const sheetName = wb.SheetNames[0];
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: "" });
+          validateAndShowUploadPreview(rows);
         } catch (err) {
-          showToast("Failed to read Excel/CSV file: " + err.message, "error");
+          showToast("Failed to parse Excel/CSV file: " + err.message, "error");
         }
       };
-      reader.readAsArrayBuffer(file);
+      reader.readAsBinaryString(file);
     });
+
+    function parseJsonInput() {
+      const raw = document.getElementById("json-paste-area").value.trim();
+      if (!raw) {
+        showToast("Paste a JSON array of questions first.", "warning");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error("JSON root must be an array [ ... ].");
+        validateAndShowUploadPreview(parsed);
+      } catch (err) {
+        showToast("Invalid JSON: " + err.message, "error");
+      }
+    }
 
     function loadSampleJsonIntoBox() {
       const sample = [
         {
           sector: "Tax & Budget",
           level: "Medium",
-          question: "Who presents the Annual Union Budget in the Indian Parliament?",
-          opt_a: "Prime Minister",
-          opt_b: "Union Finance Minister",
-          opt_c: "RBI Governor",
-          opt_d: "President of India",
+          question: "Which constitutional amendment introduced Goods and Services Tax (GST) in India?",
+          opt_a: "100th Amendment",
+          opt_b: "101st Amendment",
+          opt_c: "102nd Amendment",
+          opt_d: "105th Amendment",
           answer: "B",
-          explanation: "The Union Finance Minister presents the Annual Financial Statement (Budget) in Parliament."
+          explanation: "The 101st Constitutional Amendment Act, 2016 introduced GST across India from 1 July 2017."
         }
       ];
       document.getElementById("json-paste-area").value = JSON.stringify(sample, null, 2);
     }
 
-    function parseJsonInput() {
-      const raw = document.getElementById("json-paste-area").value.trim();
-      if (!raw) {
-        showToast("Please paste a JSON array first.", "warning");
-        return;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error("JSON root must be an array [ ... ].");
-        normalizeAndPreviewQuestions(parsed);
-      } catch (err) {
-        showToast("Invalid JSON: " + err.message, "error");
-      }
+    function downloadSampleExcelTemplate() {
+      const sampleRows = [
+        {
+          sector: "Tax & Budget",
+          level: "Easy",
+          question: "Who presents the Union Budget in the Indian Parliament?",
+          opt_a: "Prime Minister",
+          opt_b: "Union Finance Minister",
+          opt_c: "RBI Governor",
+          opt_d: "President of India",
+          answer: "B",
+          explanation: "The Union Finance Minister presents the Annual Financial Statement (Union Budget)."
+        }
+      ];
+      const ws = XLSX.utils.json_to_sheet(sampleRows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Questions_Template");
+      XLSX.writeFile(wb, "LSS_USS_Question_Upload_Template.xlsx");
     }
 
-    function normalizeAndPreviewQuestions(rawRows) {
-      if (!Array.isArray(rawRows) || rawRows.length === 0) {
-        showToast("No question rows found in the uploaded data.", "warning");
-        return;
-      }
-
+    function validateAndShowUploadPreview(rawRows) {
       const cleaned = [];
-      for (let i = 0; i < rawRows.length; i++) {
-        const r = rawRows[i];
+      (rawRows || []).forEach(r => {
         const qText = String(r.question || r.Question || "").trim();
         const ans = String(r.answer || r.Answer || "").trim().toUpperCase();
-        if (!qText || !["A", "B", "C", "D"].includes(ans)) {
-          showToast(`Row ${i + 1} skipped or invalid: requires 'question' and 'answer' (A/B/C/D).`, "warning");
-          continue;
-        }
-        const rawLvl = String(r.level || r.Level || "Medium").trim().toLowerCase();
-        const level = rawLvl.startsWith("e") ? "Easy" : rawLvl.startsWith("h") ? "Hard" : "Medium";
+        if (!qText || !["A", "B", "C", "D"].includes(ans)) return;
+
+        const rawLvl = String(r.level || r.Level || "Medium").trim();
+        const normLvl = ["Easy", "Medium", "Hard"].includes(rawLvl) ? rawLvl : "Medium";
 
         cleaned.push({
           sector: String(r.sector || r.Sector || "General").trim(),
-          level,
+          level: normLvl,
           question: qText,
-          opt_a: String(r.opt_a || r.A || r.Opt_A || "").trim(),
-          opt_b: String(r.opt_b || r.B || r.Opt_B || "").trim(),
-          opt_c: String(r.opt_c || r.C || r.Opt_C || "").trim(),
-          opt_d: String(r.opt_d || r.D || r.Opt_D || "").trim(),
+          opt_a: String(r.opt_a || r.Opt_A || r.option_a || "").trim(),
+          opt_b: String(r.opt_b || r.Opt_B || r.option_b || "").trim(),
+          opt_c: String(r.opt_c || r.Opt_C || r.option_c || "").trim(),
+          opt_d: String(r.opt_d || r.Opt_D || r.option_d || "").trim(),
           answer: ans,
           explanation: String(r.explanation || r.Explanation || "").trim()
         });
-      }
+      });
 
-      if (cleaned.length === 0) return;
-
-      adminState.parsedUploadRows = cleaned;
-      renderInteractivePreviewCards();
-      showToast(`Loaded ${cleaned.length} question(s) for review. Click "Confirm & Upload All to Sheet" when ready.`, "success");
-    }
-
-    function renderInteractivePreviewCards() {
-      const list = adminState.parsedUploadRows;
-      document.getElementById("preview-q-count").textContent = list.length;
-      document.getElementById("json-paste-area").value = JSON.stringify(list, null, 2);
-
-      if (list.length === 0) {
-        document.getElementById("upload-preview-section").classList.add("hidden");
+      if (cleaned.length === 0) {
+        showToast("No valid questions found. Ensure 'question' and 'answer' (A/B/C/D) are present.", "error");
         return;
       }
 
-      document.getElementById("upload-preview-section").classList.remove("hidden");
+      adminState.parsedUploadRows = cleaned;
+      renderEditableUploadPreview();
+    }
 
-      // Smart Quality Suggestions & Checks
-      const badgesWrap = document.getElementById("ai-quality-badges");
-      const missingExp = list.filter(q => !q.explanation).length;
-      const easyCnt = list.filter(q => q.level === "Easy").length;
-      const medCnt = list.filter(q => q.level === "Medium").length;
-      const hardCnt = list.filter(q => q.level === "Hard").length;
+    function renderEditableUploadPreview() {
+      const rows = adminState.parsedUploadRows;
+      document.getElementById("json-paste-area").value = JSON.stringify(rows, null, 2);
+      document.getElementById("preview-q-count").textContent = rows.length;
 
-      badgesWrap.innerHTML = `
-        <span class="px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-[11px] font-bold text-slate-700">
+      const section = document.getElementById("upload-preview-section");
+      if (rows.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+      section.classList.remove("hidden");
+
+      // Smart Quality Badges
+      const missingExp = rows.filter(r => !r.explanation).length;
+      const easyCnt = rows.filter(r => r.level === "Easy").length;
+      const medCnt = rows.filter(r => r.level === "Medium").length;
+      const hardCnt = rows.filter(r => r.level === "Hard").length;
+
+      const badgesEl = document.getElementById("ai-quality-badges");
+      badgesEl.innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white border border-amber-300 text-slate-700">
           Mix: ${easyCnt} Easy • ${medCnt} Med • ${hardCnt} Hard
         </span>
         ${missingExp > 0
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">
-               Suggestion: ${missingExp} missing explanation(s)
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">
+               ${missingExp} missing explanation
              </span>`
-          : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-               All explanations complete ✓
+          : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
+               All explanations complete
              </span>`
         }
       `;
 
-      const container = document.getElementById("upload-preview-cards");
-      container.innerHTML = "";
+      const cardsContainer = document.getElementById("upload-preview-cards");
+      cardsContainer.innerHTML = "";
 
-      list.forEach((q, idx) => {
+      rows.forEach((row, idx) => {
         const card = document.createElement("div");
-        card.className = "p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3";
+        card.className = "p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3";
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs font-extrabold">#${idx + 1}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs font-extrabold">Q${idx + 1}</span>
               <input
                 type="text"
-                value="${escapeHtml(q.sector)}"
+                value="${escapeHtml(row.sector)}"
                 onchange="updateDraftQuestionField(${idx}, 'sector', this.value)"
                 placeholder="Sector"
-                class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 w-40"
+                class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 w-36"
               />
               <select
                 onchange="updateDraftQuestionField(${idx}, 'level', this.value)"
                 class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800"
               >
-                <option value="Easy" ${q.level === "Easy" ? "selected" : ""}>Easy</option>
-                <option value="Medium" ${q.level === "Medium" ? "selected" : ""}>Medium</option>
-                <option value="Hard" ${q.level === "Hard" ? "selected" : ""}>Hard</option>
+                <option value="Easy" ${row.level === "Easy" ? "selected" : ""}>Easy</option>
+                <option value="Medium" ${row.level === "Medium" ? "selected" : ""}>Medium</option>
+                <option value="Hard" ${row.level === "Hard" ? "selected" : ""}>Hard</option>
               </select>
-              <div class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-emerald-300">
+              <div class="flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-slate-300">
                 <span class="text-[11px] font-bold text-slate-500">Right Ans:</span>
                 <select
                   onchange="updateDraftQuestionField(${idx}, 'answer', this.value)"
                   class="text-xs font-extrabold text-emerald-700 bg-transparent focus:outline-none"
                 >
-                  <option value="A" ${q.answer === "A" ? "selected" : ""}>A</option>
-                  <option value="B" ${q.answer === "B" ? "selected" : ""}>B</option>
-                  <option value="C" ${q.answer === "C" ? "selected" : ""}>C</option>
-                  <option value="D" ${q.answer === "D" ? "selected" : ""}>D</option>
+                  <option value="A" ${row.answer === "A" ? "selected" : ""}>A</option>
+                  <option value="B" ${row.answer === "B" ? "selected" : ""}>B</option>
+                  <option value="C" ${row.answer === "C" ? "selected" : ""}>C</option>
+                  <option value="D" ${row.answer === "D" ? "selected" : ""}>D</option>
                 </select>
               </div>
             </div>
+
             <button
               type="button"
               onclick="removeDraftQuestion(${idx})"
               class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
-              title="Remove this question"
             >
               <i class="fa-solid fa-trash-can mr-1"></i> Remove
             </button>
@@ -2722,20 +2719,20 @@
             rows="2"
             onchange="updateDraftQuestionField(${idx}, 'question', this.value)"
             class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-900"
-          >${escapeHtml(q.question)}</textarea>
+          >${escapeHtml(row.question)}</textarea>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${["A", "B", "C", "D"].map(letter => {
               const key = "opt_" + letter.toLowerCase();
-              const isRight = q.answer === letter;
+              const isRight = row.answer === letter;
               return `
-                <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border ${isRight ? "bg-emerald-50 border-emerald-400" : "bg-white border-slate-200"}">
-                  <span class="text-xs font-extrabold ${isRight ? "text-emerald-700" : "text-slate-500"}">${letter}:</span>
+                <div class="flex items-center gap-2 p-2 rounded-xl border ${isRight ? "bg-emerald-50 border-emerald-400" : "bg-white border-slate-200"}">
+                  <span class="w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0 ${isRight ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"}">${letter}</span>
                   <input
                     type="text"
-                    value="${escapeHtml(q[key])}"
+                    value="${escapeHtml(row[key])}"
                     onchange="updateDraftQuestionField(${idx}, '${key}', this.value)"
-                    class="w-full text-xs font-semibold bg-transparent focus:outline-none text-slate-800"
+                    class="w-full text-xs font-semibold text-slate-800 bg-transparent focus:outline-none"
                   />
                 </div>
               `;
@@ -2744,32 +2741,36 @@
 
           <input
             type="text"
-            value="${escapeHtml(q.explanation)}"
+            value="${escapeHtml(row.explanation)}"
             onchange="updateDraftQuestionField(${idx}, 'explanation', this.value)"
-            placeholder="Explanation (optional — shown to students after exam)"
-            class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-600"
+            placeholder="Explanation (shown to student after exam)..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-600"
           />
         `;
-        container.appendChild(card);
+        cardsContainer.appendChild(card);
       });
     }
 
     function updateDraftQuestionField(index, field, value) {
       if (!adminState.parsedUploadRows[index]) return;
       adminState.parsedUploadRows[index][field] = String(value || "").trim();
-      renderInteractivePreviewCards();
+      document.getElementById("json-paste-area").value = JSON.stringify(adminState.parsedUploadRows, null, 2);
+      if (field === "answer" || field === "level") {
+        renderEditableUploadPreview();
+      }
     }
 
     function removeDraftQuestion(index) {
       adminState.parsedUploadRows.splice(index, 1);
-      renderInteractivePreviewCards();
+      renderEditableUploadPreview();
     }
 
     function addBlankDraftQuestion() {
+      const defaultSector = document.getElementById("ai-sector-input").value.trim() || "General";
       adminState.parsedUploadRows.push({
-        sector: "General",
+        sector: defaultSector,
         level: "Medium",
-        question: "Enter question text here...",
+        question: "Enter your question text here...",
         opt_a: "Option A",
         opt_b: "Option B",
         opt_c: "Option C",
@@ -2777,23 +2778,27 @@
         answer: "A",
         explanation: ""
       });
-      renderInteractivePreviewCards();
+      renderEditableUploadPreview();
     }
 
     function clearUploadPreview() {
       adminState.parsedUploadRows = [];
-      document.getElementById("upload-preview-section").classList.add("hidden");
-      document.getElementById("upload-preview-cards").innerHTML = "";
       document.getElementById("excel-file-input").value = "";
+      document.getElementById("json-paste-area").value = "";
+      document.getElementById("upload-preview-section").classList.add("hidden");
     }
 
     async function commitBulkQuestionsUpload() {
       if (adminState.parsedUploadRows.length === 0) return;
       const course = document.getElementById("up-target-course").value;
+      if (!course) {
+        showToast("Please select a Target Question Bank (LSS or USS) before uploading.", "warning");
+        return;
+      }
 
       const ok = await showConfirm(
         `Upload ${adminState.parsedUploadRows.length} Questions to ${course}?`,
-        `Sequential IDs (${course.toLowerCase()}-X) will be generated automatically in your Google Sheet.`,
+        `This will append ${adminState.parsedUploadRows.length} new question(s) into the ${course} Google Sheet with automatic sequential IDs.`,
         "Upload Now"
       );
       if (!ok) return;
@@ -2801,16 +2806,15 @@
       setLoading(true, `Uploading ${adminState.parsedUploadRows.length} Questions to ${course}...`);
       try {
         const res = await apiPost({
-          action: "bulkAddQuestions",
+          action: "uploadQuestions",
           username: adminState.username,
           passcode: adminState.passcode,
           course,
           questions: adminState.parsedUploadRows
         });
 
-        showToast(`Uploaded ${res.inserted_count} questions (${res.created_ids[0]} to ${res.created_ids[res.created_ids.length - 1]})!`, "success");
+        showToast(`Uploaded ${res.inserted_count} question(s) to ${course}!`, "success");
         clearUploadPreview();
-        document.getElementById("json-paste-area").value = "";
         await loadAdminDashboardData();
       } catch (err) {
         showToast(err.message, "error");
@@ -2828,49 +2832,67 @@
     document.getElementById("st-search-input").addEventListener("input", renderStudentsDirectory);
 
     function renderStudentsDirectory() {
-      const course = document.getElementById("st-filter-course").value;
+      const courseFilter = document.getElementById("st-filter-course").value;
       const q = document.getElementById("st-search-input").value.trim().toLowerCase();
 
-      const filtered = adminState.students.filter(st => {
-        if (course !== "ALL" && String(st.course).toUpperCase() !== course) return false;
-        if (q && !`${st.adnumber} ${st.name} ${st.mobile}`.toLowerCase().includes(q)) return false;
+      const filtered = (adminState.students || []).filter(st => {
+        if (courseFilter !== "ALL" && String(st.course).toUpperCase() !== courseFilter) return false;
+        if (q) {
+          const hay = `${st.adnumber} ${st.name} ${st.class} ${st.div} ${st.mobile}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
 
       const tbody = document.getElementById("students-dir-tbody");
       tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 px-4 text-center text-slate-500">No matching students found.</td></tr>`;
+        return;
+      }
+
       filtered.forEach(st => {
         const tr = document.createElement("tr");
-        tr.className = "hover:bg-slate-50";
+        tr.className = "hover:bg-slate-50 transition";
         tr.innerHTML = `
-          <td class="py-3 px-4 font-mono font-bold text-slate-900">${escapeHtml(st.adnumber)}</td>
-          <td class="py-3 px-4 font-extrabold text-slate-800">${escapeHtml(st.name)}</td>
-          <td class="py-3 px-4 font-semibold text-slate-600">${escapeHtml(st.class)}-${escapeHtml(st.div)}</td>
-          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-50 text-indigo-700">${escapeHtml(st.course)}</span></td>
-          <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(st.dob)}</td>
+          <td class="py-3 px-4 font-mono font-extrabold text-slate-900">${escapeHtml(st.adnumber)}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${escapeHtml(st.name)}</td>
+          <td class="py-3 px-4 font-semibold text-slate-600">Class ${escapeHtml(st.class)}-${escapeHtml(st.div)}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${
+              String(st.course).toUpperCase() === "LSS"
+                ? "bg-indigo-50 text-indigo-700"
+                : "bg-emerald-50 text-emerald-700"
+            }">
+              ${escapeHtml(st.course)}
+            </span>
+          </td>
+          <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(st.dob_password)}</td>
           <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(st.mobile || "-")}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    // Auto-restore admin session if saved locally
+    /**
+     * ============================================================================
+     * AUTO-RESTORE ADMIN SESSION ON LOAD
+     * ============================================================================
+     */
     window.addEventListener("DOMContentLoaded", () => {
-      const raw = localStorage.getItem(ADMIN_SESSION_KEY);
-      if (raw) {
-        try {
-          const saved = JSON.parse(raw);
-          if (saved.username && saved.passcode) {
-            document.getElementById("admin-username").value = saved.username;
-            document.getElementById("admin-password").value = saved.passcode;
-            if (saved.auto) {
-              adminState.username = saved.username;
-              adminState.passcode = saved.passcode;
-              loadAdminDashboardData();
-            }
+      try {
+        const saved = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (saved && saved.username && saved.passcode) {
+          document.getElementById("admin-username").value = saved.username;
+          document.getElementById("admin-password").value = saved.passcode;
+          if (saved.auto) {
+            adminState.username = saved.username;
+            adminState.passcode = saved.passcode;
+            loadAdminDashboardData();
           }
-        } catch {}
-      }
+        }
+      } catch {}
     });
   </script>
 </body>
