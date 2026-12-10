@@ -590,6 +590,14 @@
             <div class="flex items-center gap-2">
               <button
                 type="button"
+                onclick="const exId = document.getElementById('rep-filter-exam').value; if (exId) loadExamReport(exId);"
+                class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs transition flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-rotate"></i>
+                <span>Refresh</span>
+              </button>
+              <button
+                type="button"
                 onclick="window.print()"
                 class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center gap-1.5"
               >
@@ -696,20 +704,43 @@
           </div>
         </div>
 
+        <!-- Clickable Sector-Wise Report Cards Grid -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Sector-Wise Report (Click Any Sector)</h3>
+              <p class="text-xs text-slate-500">Tap a sector card to filter the table and view students below 60% or passed in that sector</p>
+            </div>
+            <button
+              type="button"
+              onclick="document.getElementById('rep-filter-sector').value='ALL'; renderFilteredStudentReportTable(); renderSectorCardsGrid();"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition"
+            >
+              Show All Sectors
+            </button>
+          </div>
+          <div id="rep-sector-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
         <!-- Weak & Detailed Student Response Table -->
         <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900">
-                Student Response & Sector Weakness Diagnostic Table
-              </h3>
-              <p class="text-xs text-slate-500">
-                Displays each student's overall score, sector-specific accuracy, weak areas to improve, and contact mobile.
-              </p>
+          <div class="p-5 sm:p-6 border-b border-slate-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">
+                  Student Response & Below-Threshold Diagnostic Table
+                </h3>
+                <p class="text-xs text-slate-500">
+                  Filter students below pass/sector marks or inspect not-attended students using quick tag pills.
+                </p>
+              </div>
+              <span id="rep-filtered-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                Showing 0 Students
+              </span>
             </div>
-            <span id="rep-filtered-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
-              Showing 0 Students
-            </span>
+
+            <!-- Quick Tag Pills for Students Below Threshold / Absent -->
+            <div id="rep-quick-tags" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
           </div>
 
           <div class="overflow-x-auto">
@@ -732,9 +763,14 @@
 
         <!-- Question-Level Item Difficulty Analysis -->
         <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="p-5 sm:p-6 border-b border-slate-100">
-            <h3 class="text-base font-extrabold text-slate-900">Question-Wise Item Analysis</h3>
-            <p class="text-xs text-slate-500">Questions with lowest pass percentage highlight concepts most students missed</p>
+          <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Question-Wise Item Analysis</h3>
+              <p class="text-xs text-slate-500">Click any question row to view which students answered it Wrong, Right, or Skipped</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-100 text-slate-700">
+              <i class="fa-solid fa-hand-pointer text-indigo-600 mr-1"></i> Click Question for Student List
+            </span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -745,6 +781,7 @@
                   <th class="py-3.5 px-4">Question Stem</th>
                   <th class="py-3.5 px-4">Correct / Attempts</th>
                   <th class="py-3.5 px-4">Pass Rate</th>
+                  <th class="py-3.5 px-4 text-right">Students</th>
                 </tr>
               </thead>
               <tbody id="rep-items-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
@@ -1021,28 +1058,18 @@
                   />
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Custom Exam ID</label>
-                    <input
-                      id="eb-exam-id"
-                      type="text"
-                      placeholder="Auto (e.g. USS-MOCK-04)"
-                      class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-mono font-bold uppercase"
-                    />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Duration (Mins) *</label>
-                    <input
-                      id="eb-duration"
-                      type="number"
-                      min="1"
-                      max="180"
-                      value="20"
-                      required
-                      class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-extrabold"
-                    />
-                  </div>
+                <div>
+                  <input id="eb-exam-id" type="hidden" value="" />
+                  <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Duration (Mins) *</label>
+                  <input
+                    id="eb-duration"
+                    type="number"
+                    min="1"
+                    max="180"
+                    value="20"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs font-extrabold"
+                  />
                 </div>
 
                 <button
@@ -1479,6 +1506,74 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- QUESTION-WISE STUDENTS BREAKDOWN MODAL (WRONG / RIGHT / SKIPPED TAGS) -->
+  <!-- ===================================================================== -->
+  <div id="question-students-modal" onclick="if (event.target === this) closeQuestionStudentsModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full flex flex-col shadow-2xl border border-slate-200 overflow-hidden" style="max-height: 85vh;">
+      <!-- Header -->
+      <div class="bg-slate-900 text-white px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="qsm-qid" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono text-[10px] font-extrabold">uss-1</span>
+            <span id="qsm-meta" class="text-[11px] font-bold text-slate-300 truncate">Sector • Level</span>
+          </div>
+          <h3 id="qsm-question-text" class="text-xs sm:text-sm font-extrabold text-white line-clamp-2 mt-1">Question stem</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeQuestionStudentsModal()"
+          class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white flex items-center justify-center transition shrink-0"
+        >
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Right Answer Banner + Filter Tag Pills -->
+      <div class="px-4 py-2.5 sm:px-5 bg-slate-50 border-b border-slate-200 space-y-2 shrink-0">
+        <div id="qsm-correct-ans-banner" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+          Correct Answer: -
+        </div>
+        <div id="qsm-tag-pills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Scrollable Student List -->
+      <div class="p-3.5 sm:p-5 overflow-y-auto flex-1 min-h-0">
+        <div id="qsm-students-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTOR-WISE REPORT MODAL (BELOW 60% / PASSED / ALL IN SECTOR)       -->
+  <!-- ===================================================================== -->
+  <div id="sector-report-modal" onclick="if (event.target === this) closeSectorReportModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+    <div class="bg-white rounded-2xl sm:rounded-3xl max-w-3xl w-full flex flex-col shadow-2xl border border-slate-200 overflow-hidden" style="max-height: 85vh;">
+      <div class="bg-slate-900 text-white px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono text-[10px] font-extrabold">SECTOR REPORT</span>
+          <h3 id="srm-title" class="text-sm sm:text-base font-extrabold truncate mt-0.5">Sector Breakdown</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeSectorReportModal()"
+          class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white flex items-center justify-center transition shrink-0"
+        >
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <div class="px-4 py-2.5 sm:px-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div id="srm-summary" class="text-xs font-extrabold text-slate-800">Batch Sector Accuracy: 0%</div>
+        <div id="srm-tag-pills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <div class="p-3.5 sm:p-5 overflow-y-auto flex-1 min-h-0">
+        <div id="srm-students-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- EDIT EXISTING QUESTION MODAL (LSS / USS QUESTION BANK)                -->
   <!-- ===================================================================== -->
   <div id="edit-question-modal" onclick="if (event.target === this) closeEditQuestionModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-hidden">
@@ -1579,23 +1674,17 @@
           ></textarea>
         </div>
 
-        <!-- Diagram Image ID / Local Replacement -->
+        <!-- Diagram Image Local Replacement (Auto Drive ID) -->
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <input id="eqm-image-id" type="hidden" />
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex-1 min-w-[180px]">
-              <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Drive Image ID / Link</label>
-              <input
-                id="eqm-image-id"
-                type="text"
-                oninput="updateEditModalImagePreview()"
-                placeholder="Optional Drive ID or upload local image..."
-                class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-mono"
-              />
-            </div>
-            <div class="flex items-center gap-1.5 self-end">
+            <span class="text-[11px] font-extrabold uppercase text-slate-500">
+              <i class="fa-regular fa-image text-indigo-600 mr-1"></i> Question Diagram Image
+            </span>
+            <div class="flex items-center gap-1.5">
               <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer transition flex items-center gap-1.5">
                 <i class="fa-solid fa-upload"></i>
-                <span>Upload New Image</span>
+                <span>Upload Local Image</span>
                 <input id="eqm-local-file" type="file" accept="image/*" onchange="handleEditModalLocalImageSelect(this)" class="hidden" />
               </label>
               <button
@@ -1966,10 +2055,62 @@
       const classDivFilter = document.getElementById("rep-filter-classdiv").value;
       const query = document.getElementById("rep-search-student").value.trim().toLowerCase();
 
+      const allAttended = rep.student_reports || [];
+      const examCourse = String(rep.exam?.course || "").toUpperCase();
+      const attendedAdSet = new Set(allAttended.map(r => String(r.adnumber).trim()));
+      const notAttendedStudents = (adminState.students || [])
+        .filter(s => (!examCourse || String(s.course).toUpperCase() === examCourse) && !attendedAdSet.has(String(s.adnumber).trim()))
+        .map(s => ({
+          adnumber: String(s.adnumber).trim(),
+          name: s.name,
+          class_div: `${s.class}-${s.div}`,
+          mobile: s.mobile || "-",
+          score: 0,
+          total: 0,
+          percentage: 0,
+          isAbsent: true,
+          per_sector: {},
+          weak_areas_to_improve: [],
+          eval_map: ""
+        }));
+
+      // Render Quick Filter Tag Pills with Live Counts
+      const quickTagsEl = document.getElementById("rep-quick-tags");
+      if (quickTagsEl) {
+        const below50Cnt = allAttended.filter(r => r.percentage < 50).length;
+        const weakAnyCnt = allAttended.filter(r => (r.weak_areas_to_improve || []).length > 0).length;
+        const weakSecCnt = selectedSector === "ALL"
+          ? weakAnyCnt
+          : allAttended.filter(r => r.per_sector[selectedSector] && r.per_sector[selectedSector].pct < 60).length;
+        const topCnt = allAttended.filter(r => r.percentage >= 75).length;
+
+        const tags = [
+          { id: "ALL", label: `All Attended (${allAttended.length})`, activeCls: "bg-slate-900 text-white border-slate-900", idleCls: "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200" },
+          { id: "FAIL_OVERALL", label: `Below 50% Overall (${below50Cnt})`, activeCls: "bg-rose-600 text-white border-rose-600", idleCls: "bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100" },
+          { id: "WEAK_ANY", label: `Below 60% Any Sector (${weakAnyCnt})`, activeCls: "bg-amber-400 text-slate-950 border-amber-500", idleCls: "bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100" },
+          { id: "WEAK_SELECTED_SECTOR", label: `${selectedSector === "ALL" ? "Weak Sector" : selectedSector + " <60%"} (${weakSecCnt})`, activeCls: "bg-amber-400 text-slate-950 border-amber-500", idleCls: "bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100" },
+          { id: "NOT_ATTENDED", label: `Not Attended (${notAttendedStudents.length})`, activeCls: "bg-slate-800 text-white border-slate-800", idleCls: "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200" },
+          { id: "TOP_SCORERS", label: `Top ≥75% (${topCnt})`, activeCls: "bg-emerald-600 text-white border-emerald-600", idleCls: "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100" }
+        ];
+
+        quickTagsEl.innerHTML = tags.map(t => {
+          const isAct = statusFilter === t.id;
+          return `
+            <button
+              type="button"
+              onclick="setReportStatusTag('${t.id}')"
+              class="px-3 py-1 rounded-full border text-[11px] font-extrabold transition ${isAct ? t.activeCls : t.idleCls}"
+            >
+              ${escapeHtml(t.label)}
+            </button>
+          `;
+        }).join("");
+      }
+
       document.getElementById("th-selected-sector").textContent =
         selectedSector === "ALL" ? "Sector Breakdown" : `${selectedSector} Score`;
 
-      let rows = [...(rep.student_reports || [])];
+      let rows = statusFilter === "NOT_ATTENDED" ? [...notAttendedStudents] : [...allAttended];
 
       if (classDivFilter !== "ALL") {
         rows = rows.filter(r => r.class_div === classDivFilter);
@@ -2013,6 +2154,27 @@
       }
 
       rows.forEach((st, idx) => {
+        if (st.isAbsent) {
+          const tr = document.createElement("tr");
+          tr.className = "bg-slate-50/60 hover:bg-slate-100/70 transition";
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 font-mono font-bold text-slate-500">— • ${escapeHtml(st.adnumber)}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-extrabold text-slate-900">${escapeHtml(st.name)}</div>
+              <div class="text-[11px] text-slate-500">Class ${escapeHtml(st.class_div)}</div>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-slate-600">${escapeHtml(st.mobile || "-")}</td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-lg font-extrabold bg-slate-200 text-slate-700">NOT ATTENDED</span>
+            </td>
+            <td class="py-3.5 px-4 text-slate-400">—</td>
+            <td class="py-3.5 px-4 text-slate-400">Exam pending</td>
+            <td class="py-3.5 px-4 text-slate-400">—</td>
+          `;
+          tbody.appendChild(tr);
+          return;
+        }
+
         // Render sector cell
         let sectorHtml = "";
         if (selectedSector === "ALL") {
@@ -2067,6 +2229,20 @@
       });
     }
 
+    function setReportStatusTag(tagId) {
+      const sel = document.getElementById("rep-filter-status");
+      if (sel) {
+        if (tagId === "NOT_ATTENDED" && !Array.from(sel.options).some(o => o.value === "NOT_ATTENDED")) {
+          const opt = document.createElement("option");
+          opt.value = "NOT_ATTENDED";
+          opt.textContent = "Not Attended Students";
+          sel.appendChild(opt);
+        }
+        sel.value = tagId;
+      }
+      renderFilteredStudentReportTable();
+    }
+
     function buildQuestionUsageMap() {
       adminState.questionUsageMap = {};
       (adminState.exams || []).forEach(ex => {
@@ -2108,7 +2284,10 @@
     document.getElementById("rep-filter-exam").addEventListener("change", e => {
       if (e.target.value) loadExamReport(e.target.value);
     });
-    document.getElementById("rep-filter-sector").addEventListener("change", renderFilteredStudentReportTable);
+    document.getElementById("rep-filter-sector").addEventListener("change", () => {
+      renderFilteredStudentReportTable();
+      renderSectorCardsGrid();
+    });
     document.getElementById("rep-filter-status").addEventListener("change", renderFilteredStudentReportTable);
     document.getElementById("rep-filter-classdiv").addEventListener("change", renderFilteredStudentReportTable);
     document.getElementById("rep-search-student").addEventListener("input", renderFilteredStudentReportTable);
@@ -2178,6 +2357,7 @@
         });
 
         renderAdminCharts(data);
+        renderSectorCardsGrid();
         renderFilteredStudentReportTable();
         renderQuestionItemAnalysisTable(data.item_analysis || []);
       } catch (err) {
@@ -2244,16 +2424,18 @@
       tbody.innerHTML = "";
 
       if (items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 px-4 text-center text-slate-500">No item data available.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-500">No item data available.</td></tr>`;
         return;
       }
 
       const sorted = [...items].sort((a, b) => a.accuracy_pct - b.accuracy_pct);
       sorted.forEach(item => {
+        const wrongCount = Math.max(0, Number(item.attempts || 0) - Number(item.correct_count || 0));
         const tr = document.createElement("tr");
-        tr.className = "hover:bg-slate-50 transition";
+        tr.className = "hover:bg-indigo-50/70 transition cursor-pointer";
+        tr.onclick = () => openQuestionStudentsModal(item.id, "WRONG");
         tr.innerHTML = `
-          <td class="py-3 px-4 font-mono font-bold text-slate-900">${escapeHtml(item.id)}</td>
+          <td class="py-3 px-4 font-mono font-bold text-indigo-700 underline">${escapeHtml(item.id)}</td>
           <td class="py-3 px-4">
             <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[11px]">${escapeHtml(item.sector)}</span>
             <span class="ml-1 px-2 py-0.5 rounded border text-[11px] font-bold ${levelBadgeClass(item.level)}">${escapeHtml(item.level)}</span>
@@ -2267,9 +2449,360 @@
               ${item.accuracy_pct}%
             </span>
           </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openQuestionStudentsModal('${escapeHtml(item.id)}', 'WRONG')"
+              class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-extrabold text-[11px] transition inline-flex items-center gap-1"
+            >
+              <span>${wrongCount} Wrong</span>
+              <i class="fa-solid fa-users text-[10px]"></i>
+            </button>
+          </td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    let activeQuestionModalId = "";
+    let activeQuestionModalTag = "WRONG";
+
+    function openQuestionStudentsModal(qId, defaultTag = "WRONG") {
+      const rep = adminState.currentReport;
+      if (!rep) return;
+
+      activeQuestionModalId = String(qId || "").trim();
+      activeQuestionModalTag = defaultTag;
+
+      const course = String(rep.exam?.course || "USS").toUpperCase();
+      const bank = course === "LSS" ? adminState.lss_questions : adminState.uss_questions;
+      const qObj = (bank || []).find(q => String(q.id).trim() === activeQuestionModalId);
+      const itemMeta = (rep.item_analysis || []).find(it => String(it.id).trim() === activeQuestionModalId);
+
+      document.getElementById("qsm-qid").textContent = activeQuestionModalId;
+      document.getElementById("qsm-meta").textContent = qObj
+        ? `${qObj.sector} • ${qObj.level}`
+        : `${itemMeta?.sector || "General"} • ${itemMeta?.level || "Medium"}`;
+      document.getElementById("qsm-question-text").textContent =
+        qObj ? qObj.question : (itemMeta?.question || activeQuestionModalId);
+
+      const ansBanner = document.getElementById("qsm-correct-ans-banner");
+      if (qObj && qObj.answer) {
+        const ansLetter = String(qObj.answer).toUpperCase();
+        const ansText = qObj["opt_" + ansLetter.toLowerCase()] || "";
+        ansBanner.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Right Answer: <strong>${escapeHtml(ansLetter)}${ansText ? " — " + escapeHtml(ansText) : ""}</strong>`;
+      } else {
+        ansBanner.textContent = "Right Answer: Stored in Question Bank";
+      }
+
+      renderQuestionStudentsModalBody(qObj);
+      document.getElementById("question-students-modal").classList.remove("hidden");
+    }
+
+    function setQuestionModalTag(tag) {
+      activeQuestionModalTag = tag;
+      const rep = adminState.currentReport;
+      const course = String(rep?.exam?.course || "USS").toUpperCase();
+      const bank = course === "LSS" ? adminState.lss_questions : adminState.uss_questions;
+      const qObj = (bank || []).find(q => String(q.id).trim() === activeQuestionModalId);
+      renderQuestionStudentsModalBody(qObj);
+    }
+
+    function renderQuestionStudentsModalBody(qObj) {
+      const rep = adminState.currentReport;
+      if (!rep) return;
+
+      const records = (rep.student_reports || []).map(st => {
+        const ansMap = {};
+        String(st.answers || "").split(",").filter(Boolean).forEach(pair => {
+          const [id, sel] = pair.split(":");
+          if (id) ansMap[id.trim()] = (sel || "-").trim().toUpperCase();
+        });
+
+        const evalMap = {};
+        String(st.eval_map || "").split(",").filter(Boolean).forEach(pair => {
+          const [id, flag] = pair.split(":");
+          if (id) evalMap[id.trim()] = (flag || "F").trim().toUpperCase();
+        });
+
+        const selected = ansMap[activeQuestionModalId] || "-";
+        const isCorrect = evalMap[activeQuestionModalId] === "T";
+        const isSkipped = !selected || selected === "-";
+        const statusTag = isCorrect ? "RIGHT" : (isSkipped ? "SKIPPED" : "WRONG");
+
+        return {
+          adnumber: st.adnumber,
+          name: st.name,
+          class_div: st.class_div,
+          mobile: st.mobile || "-",
+          selected,
+          isCorrect,
+          isSkipped,
+          statusTag
+        };
+      });
+
+      const wrongAll = records.filter(r => !r.isCorrect);
+      const wrongAnswered = records.filter(r => r.statusTag === "WRONG");
+      const skippedList = records.filter(r => r.statusTag === "SKIPPED");
+      const rightList = records.filter(r => r.statusTag === "RIGHT");
+
+      const pillsEl = document.getElementById("qsm-tag-pills");
+      const tagDefs = [
+        { id: "WRONG", label: `All Failed / Wrong (${wrongAll.length})`, activeCls: "bg-rose-600 text-white border-rose-600", idleCls: "bg-rose-50 text-rose-700 border-rose-200" },
+        { id: "WRONG_ONLY", label: `Wrong Choice (${wrongAnswered.length})`, activeCls: "bg-amber-400 text-slate-950 border-amber-500", idleCls: "bg-amber-50 text-amber-900 border-amber-200" },
+        { id: "SKIPPED", label: `Skipped (${skippedList.length})`, activeCls: "bg-slate-800 text-white border-slate-800", idleCls: "bg-slate-100 text-slate-700 border-slate-300" },
+        { id: "RIGHT", label: `Correct (${rightList.length})`, activeCls: "bg-emerald-600 text-white border-emerald-600", idleCls: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+        { id: "ALL", label: `All Students (${records.length})`, activeCls: "bg-indigo-600 text-white border-indigo-600", idleCls: "bg-indigo-50 text-indigo-700 border-indigo-200" }
+      ];
+
+      pillsEl.innerHTML = tagDefs.map(t => {
+        const active = activeQuestionModalTag === t.id;
+        return `
+          <button
+            type="button"
+            onclick="setQuestionModalTag('${t.id}')"
+            class="px-3 py-1 rounded-full border text-[11px] font-extrabold transition ${active ? t.activeCls : t.idleCls}"
+          >
+            ${escapeHtml(t.label)}
+          </button>
+        `;
+      }).join("");
+
+      let filtered = records;
+      if (activeQuestionModalTag === "WRONG") filtered = wrongAll;
+      else if (activeQuestionModalTag === "WRONG_ONLY") filtered = wrongAnswered;
+      else if (activeQuestionModalTag === "SKIPPED") filtered = skippedList;
+      else if (activeQuestionModalTag === "RIGHT") filtered = rightList;
+
+      const listEl = document.getElementById("qsm-students-list");
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs font-semibold text-slate-500">
+            No students under this tag for ${escapeHtml(activeQuestionModalId)}.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(st => {
+        const chosenText = qObj && ["A", "B", "C", "D"].includes(st.selected)
+          ? qObj["opt_" + st.selected.toLowerCase()]
+          : "";
+
+        const card = document.createElement("div");
+        card.className = `p-3 rounded-2xl border flex flex-wrap items-center justify-between gap-2 ${
+          st.isCorrect
+            ? "bg-emerald-50/60 border-emerald-200"
+            : st.isSkipped
+              ? "bg-slate-50 border-slate-200"
+              : "bg-rose-50/60 border-rose-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-bold">${escapeHtml(st.adnumber)}</span>
+              <span class="text-xs font-extrabold text-slate-900">${escapeHtml(st.name)}</span>
+              <span class="text-[11px] font-semibold text-slate-500">• Class ${escapeHtml(st.class_div)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5">
+              Mobile: <span class="font-mono font-semibold text-slate-700">${escapeHtml(st.mobile)}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold ${
+              st.isCorrect
+                ? "bg-emerald-100 text-emerald-800"
+                : st.isSkipped
+                  ? "bg-slate-200 text-slate-700"
+                  : "bg-rose-100 text-rose-800"
+            }">
+              ${st.isSkipped
+                ? "Skipped (-)"
+                : `Picked: ${escapeHtml(st.selected)}${chosenText ? " (" + escapeHtml(chosenText) + ")" : ""}`
+              }
+            </span>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function closeQuestionStudentsModal() {
+      document.getElementById("question-students-modal").classList.add("hidden");
+    }
+
+    let activeSectorModalName = "";
+    let activeSectorModalTag = "WEAK";
+
+    function renderSectorCardsGrid() {
+      const grid = document.getElementById("rep-sector-cards-grid");
+      const rep = adminState.currentReport;
+      if (!grid || !rep) return;
+
+      const selectedSector = document.getElementById("rep-filter-sector").value;
+      const sectors = rep.sector_chart || [];
+      const attended = rep.student_reports || [];
+
+      grid.innerHTML = "";
+      if (sectors.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-slate-500">No sector analytics available for this exam.</div>`;
+        return;
+      }
+
+      sectors.forEach(sec => {
+        const weakStudents = attended.filter(st => st.per_sector[sec.sector] && st.per_sector[sec.sector].pct < 60);
+        const isSelected = selectedSector === sec.sector;
+        const pct = Number(sec.accuracy_pct || 0);
+
+        const card = document.createElement("div");
+        card.className = `p-4 rounded-2xl border transition cursor-pointer flex flex-col justify-between gap-2.5 ${
+          isSelected
+            ? "bg-amber-50 border-amber-500 ring-2 ring-amber-200"
+            : "bg-slate-50/80 hover:bg-white border-slate-200 hover:border-indigo-400"
+        }`;
+        card.onclick = () => {
+          document.getElementById("rep-filter-sector").value = sec.sector;
+          renderFilteredStudentReportTable();
+          renderSectorCardsGrid();
+          openSectorReportModal(sec.sector, "WEAK");
+        };
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(sec.sector)}</div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">${sec.correct} / ${sec.total} answered right</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 ${
+              pct >= 60 ? "bg-emerald-100 text-emerald-800" : "bg-amber-400 text-slate-950"
+            }">
+              ${pct}%
+            </span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+            <div class="h-full rounded-full ${pct >= 60 ? "bg-emerald-500" : "bg-amber-500"}" style="width: ${Math.min(100, Math.max(0, pct))}%"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] font-bold pt-0.5">
+            <span class="${weakStudents.length > 0 ? "text-rose-700" : "text-emerald-700"}">
+              ${weakStudents.length} below 60%
+            </span>
+            <span class="text-indigo-700 font-extrabold">
+              View Sector <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openSectorReportModal(sectorName, tag = "WEAK") {
+      activeSectorModalName = sectorName;
+      activeSectorModalTag = tag;
+      renderSectorReportModalBody();
+      document.getElementById("sector-report-modal").classList.remove("hidden");
+    }
+
+    function setSectorModalTag(tag) {
+      activeSectorModalTag = tag;
+      renderSectorReportModalBody();
+    }
+
+    function renderSectorReportModalBody() {
+      const rep = adminState.currentReport;
+      if (!rep || !activeSectorModalName) return;
+
+      const secMeta = (rep.sector_chart || []).find(s => s.sector === activeSectorModalName) || {
+        sector: activeSectorModalName,
+        accuracy_pct: 0,
+        correct: 0,
+        total: 0
+      };
+
+      document.getElementById("srm-title").textContent = `Sector Report — ${activeSectorModalName}`;
+      document.getElementById("srm-summary").textContent =
+        `Batch Accuracy: ${secMeta.accuracy_pct}% (${secMeta.correct}/${secMeta.total} right)`;
+
+      const rows = (rep.student_reports || [])
+        .filter(st => Boolean(st.per_sector && st.per_sector[activeSectorModalName]))
+        .map(st => {
+          const sVal = st.per_sector[activeSectorModalName];
+          return {
+            adnumber: st.adnumber,
+            name: st.name,
+            class_div: st.class_div,
+            mobile: st.mobile || "-",
+            correct: sVal.correct,
+            total: sVal.total,
+            pct: sVal.pct
+          };
+        })
+        .sort((a, b) => a.pct - b.pct);
+
+      const weakRows = rows.filter(r => r.pct < 60);
+      const strongRows = rows.filter(r => r.pct >= 60);
+
+      document.getElementById("srm-tag-pills").innerHTML = [
+        { id: "WEAK", label: `Below 60% (${weakRows.length})`, active: "bg-amber-400 text-slate-950 border-amber-500", idle: "bg-amber-50 text-amber-900 border-amber-200" },
+        { id: "STRONG", label: `Passed ≥60% (${strongRows.length})`, active: "bg-emerald-600 text-white border-emerald-600", idle: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+        { id: "ALL", label: `All (${rows.length})`, active: "bg-indigo-600 text-white border-indigo-600", idle: "bg-indigo-50 text-indigo-700 border-indigo-200" }
+      ].map(t => `
+        <button
+          type="button"
+          onclick="setSectorModalTag('${t.id}')"
+          class="px-2.5 py-1 rounded-full border text-[11px] font-extrabold transition ${activeSectorModalTag === t.id ? t.active : t.idle}"
+        >
+          ${escapeHtml(t.label)}
+        </button>
+      `).join("");
+
+      const filtered = activeSectorModalTag === "WEAK"
+        ? weakRows
+        : activeSectorModalTag === "STRONG"
+          ? strongRows
+          : rows;
+
+      const listEl = document.getElementById("srm-students-list");
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs font-semibold text-slate-500">No students in this filter for ${escapeHtml(activeSectorModalName)}.</div>`;
+        return;
+      }
+
+      filtered.forEach(r => {
+        const isWeak = r.pct < 60;
+        const item = document.createElement("div");
+        item.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+          isWeak ? "bg-rose-50/60 border-rose-200" : "bg-emerald-50/60 border-emerald-200"
+        }`;
+        item.innerHTML = `
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-bold">${escapeHtml(r.adnumber)}</span>
+              <span class="text-xs font-extrabold text-slate-900">${escapeHtml(r.name)}</span>
+              <span class="text-[11px] text-slate-500">• Class ${escapeHtml(r.class_div)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Mobile: <span class="font-mono font-semibold text-slate-700">${escapeHtml(r.mobile)}</span></div>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${
+            isWeak ? "bg-amber-400 text-slate-950" : "bg-emerald-100 text-emerald-800"
+          }">
+            ${r.correct}/${r.total} (${r.pct}%)
+          </span>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function closeSectorReportModal() {
+      document.getElementById("sector-report-modal").classList.add("hidden");
     }
 
     function exportReportToExcel() {
@@ -2775,6 +3308,15 @@
         document.getElementById("topbar-page-subtitle").textContent = meta.subtitle;
       }
 
+      if (targetId === "tab-reports") {
+        const selectedExamId = document.getElementById("rep-filter-exam")?.value;
+        if (selectedExamId) {
+          loadExamReport(selectedExamId);
+        } else {
+          populateReportExamDropdown();
+        }
+      }
+
       toggleMobileSidebar(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2969,6 +3511,235 @@
         listEl.appendChild(row);
       });
     }
+
+    function toggleBuilderQuestion(qId) {
+      if (adminState.selectedBuilderIds.has(qId)) {
+        adminState.selectedBuilderIds.delete(qId);
+      } else {
+        adminState.selectedBuilderIds.add(qId);
+      }
+      renderExamBuilderQuestionList();
+      updateSelectedBuilderCart();
+    }
+
+    function selectAllFilteredQuestions() {
+      const course = document.getElementById("eb-course").value;
+      if (!course) {
+        showToast("Please select a Course Bank (LSS or USS) first.", "warning");
+        return;
+      }
+      const filtered = getFilteredBuilderQuestions();
+      filtered.forEach(q => adminState.selectedBuilderIds.add(q.id));
+      renderExamBuilderQuestionList();
+      updateSelectedBuilderCart();
+      showToast(`Selected ${filtered.length} filtered question(s).`, "info");
+    }
+
+    function clearBuilderSelection() {
+      adminState.selectedBuilderIds.clear();
+      renderExamBuilderQuestionList();
+      updateSelectedBuilderCart();
+    }
+
+    function pickRandomQuestionsByCount() {
+      const course = document.getElementById("eb-course").value;
+      if (!course) {
+        showToast("Please select a Course Bank (LSS or USS) first.", "warning");
+        return;
+      }
+      const count = Math.max(1, parseInt(document.getElementById("eb-random-count").value, 10) || 10);
+      const freshFirst = document.getElementById("eb-random-fresh-only").checked;
+      const pool = getFilteredBuilderQuestions();
+
+      if (pool.length === 0) {
+        showToast("No questions match the current filter to pick from.", "warning");
+        return;
+      }
+
+      const shuffle = arr => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      let orderedPool = [];
+      if (freshFirst) {
+        const unused = shuffle(pool.filter(q => !(adminState.questionUsageMap[q.id] || []).length));
+        const used = shuffle(pool.filter(q => (adminState.questionUsageMap[q.id] || []).length > 0));
+        orderedPool = [...unused, ...used];
+      } else {
+        orderedPool = shuffle(pool);
+      }
+
+      const picked = orderedPool.slice(0, count);
+      adminState.selectedBuilderIds.clear();
+      picked.forEach(q => adminState.selectedBuilderIds.add(q.id));
+      renderExamBuilderQuestionList();
+      updateSelectedBuilderCart();
+      showToast(`Randomly selected ${picked.length} question(s).`, "success");
+    }
+
+    function updateSelectedBuilderCart() {
+      const selectedArr = Array.from(adminState.selectedBuilderIds);
+      const badge = document.getElementById("eb-selected-count-badge");
+      if (badge) badge.textContent = `${selectedArr.length} Selected`;
+
+      const pillsEl = document.getElementById("eb-selected-pills");
+      const mixEl = document.getElementById("eb-sector-mix");
+      const warnEl = document.getElementById("eb-repeat-warning");
+      const warnTextEl = document.getElementById("eb-repeat-warning-text");
+
+      if (!pillsEl) return;
+
+      if (selectedArr.length === 0) {
+        pillsEl.innerHTML = `<span class="text-xs text-slate-400">Tick questions on the left or click "Pick Random"...</span>`;
+        if (mixEl) mixEl.textContent = "No questions yet";
+        if (warnEl) warnEl.classList.add("hidden");
+        return;
+      }
+
+      const bank = getActiveBuilderBank();
+      const bankMap = {};
+      bank.forEach(q => { bankMap[q.id] = q; });
+
+      const sectorCounts = {};
+      const repeatedIds = [];
+
+      pillsEl.innerHTML = selectedArr.map(id => {
+        const q = bankMap[id];
+        const sec = q ? (q.sector || "General") : "General";
+        sectorCounts[sec] = (sectorCounts[sec] || 0) + 1;
+        const isRepeated = (adminState.questionUsageMap[id] || []).length > 0;
+        if (isRepeated) repeatedIds.push(id);
+
+        return `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-mono font-bold ${
+            isRepeated ? "bg-amber-100 text-amber-900 border border-amber-300" : "bg-indigo-100 text-indigo-800"
+          }">
+            <span>${escapeHtml(id)}</span>
+            <button type="button" onclick="toggleBuilderQuestion('${escapeHtml(id)}')" class="hover:text-rose-600 ml-0.5">&times;</button>
+          </span>
+        `;
+      }).join("");
+
+      if (mixEl) {
+        const mixText = Object.entries(sectorCounts).map(([s, c]) => `${s}: ${c}`).join(" • ");
+        mixEl.textContent = `Sector Mix: ${mixText}`;
+      }
+
+      if (warnEl && warnTextEl) {
+        if (repeatedIds.length > 0) {
+          warnTextEl.textContent = `${repeatedIds.length} selected question(s) (${repeatedIds.join(", ")}) were already used in past exams.`;
+          warnEl.classList.remove("hidden");
+        } else {
+          warnEl.classList.add("hidden");
+        }
+      }
+    }
+
+    async function uploadExistingQuestionImageFromLocal(qId, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("Please select an image smaller than 5 MB.", "warning");
+        inputEl.value = "";
+        return;
+      }
+      const course = document.getElementById("eb-course").value;
+      if (!course) return;
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const res = String(reader.result || "");
+          const base64 = res.slice(res.indexOf(",") + 1);
+          setLoading(true, `Uploading image for ${qId} to Google Drive...`);
+
+          const uploadRes = await apiPost({
+            action: "uploadQuestionImage",
+            username: adminState.username,
+            passcode: adminState.passcode,
+            file_name: `${qId}_${file.name}`,
+            file_mime: file.type || "image/png",
+            file_base64: base64
+          });
+
+          const newImageId = extractDriveFileId(uploadRes.image_id);
+          await apiPost({
+            action: "updateQuestionImage",
+            username: adminState.username,
+            passcode: adminState.passcode,
+            course,
+            question_id: qId,
+            image_id: newImageId
+          });
+
+          const bank = course === "LSS" ? adminState.lss_questions : adminState.uss_questions;
+          const qObj = bank.find(item => String(item.id) === String(qId));
+          if (qObj) qObj.image_id = newImageId;
+
+          renderExamBuilderQuestionList();
+          showToast(`Updated image for ${qId}!`, "success");
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          setLoading(false);
+          inputEl.value = "";
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("create-exam-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const course = document.getElementById("eb-course").value;
+      const title = document.getElementById("eb-title").value.trim();
+      const examId = document.getElementById("eb-exam-id").value.trim().toUpperCase();
+      const duration = parseInt(document.getElementById("eb-duration").value, 10) || 20;
+      const selectedIds = Array.from(adminState.selectedBuilderIds);
+
+      if (!course) {
+        showToast("Please select a Course Bank (LSS or USS) first.", "warning");
+        return;
+      }
+      if (!title) {
+        showToast("Please enter an Exam Title.", "warning");
+        return;
+      }
+      if (selectedIds.length === 0) {
+        showToast("Please select at least one question for this exam.", "warning");
+        return;
+      }
+
+      setLoading(true, "Publishing Exam Paper to Google Sheets...");
+      try {
+        const res = await apiPost({
+          action: "createExam",
+          username: adminState.username,
+          passcode: adminState.passcode,
+          course,
+          title,
+          exam_id: examId,
+          duration_mins: duration,
+          question_ids: selectedIds.join(","),
+          status: "Active"
+        });
+
+        showToast(`Published Exam ${res.exam_id || title}!`, "success");
+        document.getElementById("eb-title").value = "";
+        document.getElementById("eb-exam-id").value = "";
+        adminState.selectedBuilderIds.clear();
+        updateSelectedBuilderCart();
+        await loadAdminDashboardData();
+      } catch (err) {
+        showToast(err.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    });
 
     let editModalPendingBase64 = "";
     let editModalPendingMime = "image/png";
@@ -3619,11 +4390,12 @@
                 <i class="fa-regular fa-image text-indigo-600 text-xs"></i>
                 <input
                   type="text"
-                  value="${escapeHtml(row.image_id || "")}"
-                  onchange="updateDraftQuestionField(${idx}, 'image_id', this.value)"
-                  placeholder="Optional: Paste Drive Image ID/Link or upload from device..."
-                  class="w-full text-xs font-mono font-semibold text-slate-800 bg-transparent focus:outline-none"
-                />
+          <!-- Local Image Upload + Live Temp Preview (Auto Drive ID on Save) -->
+          <div class="p-3 rounded-xl bg-white border border-indigo-200/80 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
+                <i class="fa-regular fa-image text-indigo-600"></i>
+                <span>Question Diagram (Optional)</span>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                 <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold cursor-pointer transition flex items-center gap-1.5 shadow-xs">
@@ -3658,11 +4430,10 @@
                        src="${getDriveImageUrl(row.image_id)}"
                        alt="Question Diagram Preview"
                        class="max-h-32 rounded-xl border border-slate-200 bg-slate-50 object-contain p-1"
-                       onerror="this.nextElementSibling.textContent='Could not load Drive image. Make sure file sharing is set to Anyone with link.'"
+                       onerror="this.nextElementSibling.textContent='Could not load image preview.'"
                      />
                      <div class="text-[11px] text-slate-500">
-                       <div class="font-bold text-slate-700">Drive Image Preview</div>
-                       <div class="font-mono text-[10px] text-indigo-700 break-all">ID: ${escapeHtml(row.image_id)}</div>
+                       <div class="font-bold text-slate-700">Attached Diagram Preview</div>
                      </div>
                    </div>`
                 : ""
