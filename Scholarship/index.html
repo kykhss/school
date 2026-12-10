@@ -679,15 +679,15 @@
             Question text loads here...
           </div>
 
-          <!-- Optional Question Diagram / Figure Near Question with Enlarge Icon -->
-          <div id="q-image-wrap" class="hidden relative shrink-0 sm:w-44 md:w-52 p-2 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-center group">
+          <!-- Optional Question Diagram / Figure Near Question (Only shown when image_id exists) -->
+          <div id="q-image-wrap" style="display: none;" class="hidden relative shrink-0 sm:w-44 md:w-52 p-2 rounded-2xl bg-slate-50 border border-slate-200 flex-col items-center justify-center group">
             <img
               id="q-image-el"
               src=""
               alt="Question Figure"
               onclick="openImageLightbox(this.src)"
               class="max-h-36 sm:max-h-40 w-auto rounded-xl object-contain cursor-zoom-in"
-              onerror="document.getElementById('q-image-wrap').classList.add('hidden')"
+              onerror="handleStudentImgFallback(this, true)"
             />
             <button
               type="button"
@@ -864,7 +864,7 @@
      * CONFIGURATION & GLOBAL STATE
      * ============================================================================
      */
-    const API_URL = "https://script.google.com/macros/s/AKfycbzObeIr59svEQcEZXoP5WeO2hZTycZ9erqnHcKPxP-l_EW42hK3ks13HMLj8Yy5wRNG/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzti-n4OL_IXmeiyezeBt1FCKi_-943jLStm_sm29S_GsaCFYknBfAvx2nGjidAfsvW/exec";
 
     const state = {
       student: null,
@@ -1014,25 +1014,17 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/'/g, "&#039;");
     }
 
-    /**
-     * Converts Google Sheets ISO date strings (e.g., "2017-07-01T18:30:00.000Z")
-     * into readable date text (e.g., "02 Jul 2017") while leaving normal text untouched.
-     */
     function formatReadableText(val) {
-      const str = String(val ?? "").trim();
-      if (!str) return "";
-      const isoMatch = str.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/);
+      if (val === null || val === undefined) return "";
+      const str = String(val).trim();
+      const isoMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/);
       if (isoMatch) {
-        const d = new Date(str);
-        if (!isNaN(d.getTime())) {
-          return d.toLocaleDateString("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-          });
+        const dt = new Date(str);
+        if (!isNaN(dt.getTime())) {
+          return dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
         }
       }
       return str;
@@ -1045,13 +1037,90 @@
       return "bg-amber-50 text-amber-700 border-amber-200";
     }
 
-    function getDriveImageUrl(fileId) {
-      const val = String(fileId || "").trim();
-      if (!val) return "";
+    function extractCleanDriveId(fileId) {
+      const val = String(fileId ?? "").trim();
+      if (!val || val.toLowerCase() === "null" || val.toLowerCase() === "undefined" || val === "-") return "";
       const m1 = val.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+      if (m1) return m1[1];
       const m2 = val.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
-      const cleanId = m1 ? m1[1] : (m2 ? m2[1] : val);
-      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(cleanId)}&sz=w1200`;
+      if (m2) return m2[1];
+      return val;
+    }
+
+    function getDriveImageUrl(fileId) {
+      const cleanId = extractCleanDriveId(fileId);
+      if (!cleanId) return "";
+      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(cleanId)}&sz=w1000`;
+    }
+
+    function handleStudentImgFallback(imgEl, isActiveExam = false) {
+      const cleanId = imgEl.dataset.driveId || "";
+      const step = Number(imgEl.dataset.fallbackStep || 0);
+      if (cleanId && step === 0) {
+        imgEl.dataset.fallbackStep = "1";
+        imgEl.src = `https://drive.google.com/uc?export=view&id=${encodeURIComponent(cleanId)}`;
+        return;
+      }
+      if (cleanId && step === 1) {
+        imgEl.dataset.fallbackStep = "2";
+        apiGet({ action: "getQuestionImage", image_id: cleanId })
+          .then(res => {
+            if (res && res.data_url) {
+              imgEl.src = res.data_url;
+              if (isActiveExam) {
+                const wrap = document.getElementById("q-image-wrap");
+                if (wrap) {
+                  wrap.classList.remove("hidden");
+                  wrap.classList.add("flex");
+                  wrap.style.display = "flex";
+                }
+              }
+            } else {
+              hideBrokenStudentImg(imgEl, isActiveExam);
+            }
+          })
+          .catch(() => hideBrokenStudentImg(imgEl, isActiveExam));
+        return;
+      }
+      hideBrokenStudentImg(imgEl, isActiveExam);
+    }
+
+    function hideBrokenStudentImg(imgEl, isActiveExam) {
+      if (isActiveExam) {
+        const wrap = document.getElementById("q-image-wrap");
+        if (wrap) {
+          wrap.classList.add("hidden");
+          wrap.style.display = "none";
+        }
+      } else if (imgEl.parentElement) {
+        imgEl.parentElement.style.display = "none";
+      }
+    }
+
+    async function hydrateMissingDraftImages(examObj) {
+      if (!examObj || !Array.isArray(examObj.questions)) return;
+      const missingAny = examObj.questions.some(q => q.image_id === undefined);
+      if (!missingAny) return;
+      try {
+        const bankRes = await apiGet({
+          action: "getPracticeQuestions",
+          course: examObj.course || state.student?.course || "USS",
+          sector: "ALL",
+          level: "ALL",
+          count: 500
+        });
+        const imgMap = {};
+        (bankRes.questions || []).forEach(bq => {
+          imgMap[String(bq.id).trim()] = extractCleanDriveId(bq.image_id);
+        });
+        examObj.questions.forEach(q => {
+          const cleanQId = String(q.id).trim();
+          if (imgMap[cleanQId] !== undefined) {
+            q.image_id = imgMap[cleanQId];
+          }
+        });
+        saveExamProgressToLocal();
+      } catch {}
     }
 
     function openImageLightbox(src) {
@@ -1618,6 +1687,7 @@
             state.markedReview = draft.markedReview || {};
             state.currentIndex = Math.min(draft.currentIndex || 0, draft.exam.questions.length - 1);
             state.endTimeMs = draft.endTimeMs;
+            await hydrateMissingDraftImages(state.activeExam);
             reshuffleUnansweredAndOptions(state.activeExam, state.answers);
             saveExamProgressToLocal();
             launchExamScreen();
@@ -1748,12 +1818,21 @@
 
       const imgWrap = document.getElementById("q-image-wrap");
       const imgEl = document.getElementById("q-image-el");
-      const imgUrl = getDriveImageUrl(q.image_id);
-      if (imgUrl && imgWrap && imgEl) {
+      const cleanImgId = extractCleanDriveId(q.image_id);
+      const imgUrl = getDriveImageUrl(cleanImgId);
+      if (cleanImgId && imgUrl && imgWrap && imgEl) {
+        imgEl.dataset.driveId = cleanImgId;
+        imgEl.dataset.fallbackStep = "0";
         imgEl.src = imgUrl;
         imgWrap.classList.remove("hidden");
-      } else if (imgWrap) {
+        imgWrap.classList.add("flex");
+        imgWrap.style.display = "flex";
+      } else if (imgWrap && imgEl) {
+        imgEl.removeAttribute("src");
+        imgEl.dataset.driveId = "";
         imgWrap.classList.add("hidden");
+        imgWrap.classList.remove("flex");
+        imgWrap.style.display = "none";
       }
 
       // Render Palette
@@ -2031,8 +2110,12 @@
               sector: sec,
               level: lvl,
               question: q.question,
+              image_id: extractCleanDriveId(q.image_id),
+              options: q.options || {},
               selected: sel,
+              selected_text: q.options && sel !== "-" ? formatReadableText(q.options[sel]) : "",
               correct_answer: ans,
+              correct_text: q.options && ans ? formatReadableText(q.options[ans]) : "",
               is_correct: isCorrect,
               explanation: q.explanation || ""
             });
@@ -2040,33 +2123,40 @@
 
           const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
           const sectorSummary = Object.entries(sectorMap)
-            .map(([s, v]) => `${s}:${v.correct}/${v.total}`)
+            .map(([sec, val]) => `${sec}:${val.correct}/${val.total}`)
             .join(",");
-          const evalMap = evalTokens.join(",");
 
-          const saveRes = await apiPost({
-            action: "savePracticeResult",
-            adnumber: state.student.adnumber,
-            student_name: state.student.name,
-            course: state.student.course,
-            sector_filter: state.activeExam.practiceMeta?.sector || "ALL",
-            level_filter: state.activeExam.practiceMeta?.level || "ALL",
-            score,
-            total,
-            percentage,
-            sector_summary: sectorSummary,
-            eval_map: evalMap
-          });
+          let practiceId = state.activeExam.exam_id;
+          try {
+            const saveRes = await apiPost({
+              action: "savePracticeResult",
+              adnumber: state.student.adnumber,
+              student_name: state.student.name,
+              course: state.student.course,
+              sector_filter: state.activeExam.practiceMeta?.sector || "ALL",
+              level_filter: state.activeExam.practiceMeta?.level || "ALL",
+              score,
+              total,
+              percentage,
+              sector_summary: sectorSummary,
+              eval_map: evalTokens.join(",")
+            });
+            if (saveRes && saveRes.practice_id) {
+              practiceId = saveRes.practice_id;
+            }
+          } catch {
+            // Still display full practice result even if offline
+          }
 
           const practiceResult = {
-            response_id: saveRes.practice_id || state.activeExam.exam_id,
-            exam_id: state.activeExam.exam_id,
+            response_id: practiceId,
+            exam_id: practiceId,
             adnumber: state.student.adnumber,
             score,
             total,
             percentage,
             sector_summary: sectorSummary,
-            eval_map: evalMap,
+            eval_map: evalTokens.join(","),
             level_stats: levelStats,
             review: reviewItems
           };
@@ -2075,7 +2165,12 @@
           state.activeExam = null;
           renderResultScreen(practiceResult, title);
           showView("view-result");
-          showToast("Practice completed and saved to Practice Registry!", "success");
+          showToast(
+            isAutoTimeUp
+              ? "Time's up! Practice session evaluated & saved."
+              : "Practice session saved to Practice Registry!",
+            "success"
+          );
         } catch (err) {
           showToast(err.message, "error");
         } finally {
@@ -2085,30 +2180,34 @@
         return;
       }
 
-      setLoading(true, isAutoTimeUp ? "Time Over — Auto-Submitting..." : "Evaluating Your Responses...");
+      setLoading(true, isAutoTimeUp ? "Time's up! Auto-submitting your answers..." : "Submitting & Evaluating Your Exam...");
       try {
-        const examId = state.activeExam.exam_id;
-        const examTitle = state.activeExam.title;
-
-        const data = await apiPost({
+        const res = await apiPost({
           action: "submitExam",
-          exam_id: examId,
+          exam_id: state.activeExam.exam_id,
           adnumber: state.student.adnumber,
           student_answers: state.answers
         });
 
-        // Clear active draft & cache full review locally so student can revisit anytime
-        localStorage.removeItem(getStorageKey(examId));
-        localStorage.setItem(getCachedReviewKey(examId), JSON.stringify({
-          title: examTitle,
-          result: data.result
+        const submittedExamId = state.activeExam.exam_id;
+        const submittedTitle = state.activeExam.title;
+
+        // Clear local draft & cache full evaluated review
+        localStorage.removeItem(getStorageKey(submittedExamId));
+        localStorage.setItem(getCachedReviewKey(submittedExamId), JSON.stringify({
+          title: submittedTitle,
+          result: res.result
         }));
 
         state.activeExam = null;
-
-        renderResultScreen(data.result, examTitle);
+        renderResultScreen(res.result, submittedTitle);
         showView("view-result");
-        showToast("Exam submitted and evaluated!", "success");
+        showToast(
+          isAutoTimeUp
+            ? "Time's up! Exam auto-submitted and graded."
+            : "Exam submitted and evaluated successfully!",
+          "success"
+        );
       } catch (err) {
         showToast(err.message, "error");
       } finally {
@@ -2118,111 +2217,153 @@
     }
 
     function renderResultScreen(result, examTitle) {
-      document.getElementById("res-exam-title").textContent = examTitle || result.exam_id;
-      document.getElementById("res-composite-id").textContent = `Response ID: ${result.response_id}`;
-      document.getElementById("res-score-fraction").textContent = `${result.score} / ${result.total}`;
-      document.getElementById("res-percentage").textContent = `${result.percentage}%`;
+      if (!result) return;
 
-      // Difficulty Level Breakdown
-      const levelWrap = document.getElementById("res-level-breakdown");
-      levelWrap.innerHTML = "";
-      const levels = result.level_stats || {
-        Easy: { correct: 0, total: 0 },
-        Medium: { correct: 0, total: 0 },
-        Hard: { correct: 0, total: 0 }
-      };
+      document.getElementById("res-exam-title").textContent = examTitle || result.exam_id || "Exam Result Summary";
+      document.getElementById("res-composite-id").textContent = `Response ID: ${result.response_id || "-"}`;
+      document.getElementById("res-score-fraction").textContent = `${result.score} / ${result.total}`;
+
+      const pct = result.percentage !== undefined
+        ? result.percentage
+        : (result.total > 0 ? Math.round((result.score / result.total) * 100) : 0);
+      document.getElementById("res-percentage").textContent = `${pct}%`;
+
+      // 1. Difficulty Level Breakdown Cards
+      const lvlContainer = document.getElementById("res-level-breakdown");
+      lvlContainer.innerHTML = "";
+      const lvlStats = result.level_stats || {};
       ["Easy", "Medium", "Hard"].forEach(lvl => {
-        const stat = levels[lvl] || { correct: 0, total: 0 };
-        const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
-        levelWrap.innerHTML += `
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <div>
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getLevelBadgeClasses(lvl)}">${lvl}</span>
-              <div class="text-xs font-bold text-slate-700 mt-1.5">${stat.correct} / ${stat.total} Correct</div>
-            </div>
-            <div class="text-base font-extrabold text-slate-900">${stat.total > 0 ? pct + "%" : "-"}</div>
+        const st = lvlStats[lvl] || { correct: 0, total: 0 };
+        const lPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const badgeCls = lvl === "Easy"
+          ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+          : lvl === "Hard"
+            ? "bg-rose-50 border-rose-200 text-rose-800"
+            : "bg-amber-50 border-amber-200 text-amber-800";
+
+        const div = document.createElement("div");
+        div.className = `p-3.5 rounded-2xl border ${badgeCls} flex items-center justify-between`;
+        div.innerHTML = `
+          <div>
+            <div class="text-[11px] font-extrabold uppercase">${lvl} Level</div>
+            <div class="text-xs font-semibold opacity-80">${st.correct} of ${st.total} correct</div>
           </div>
+          <div class="text-lg font-extrabold">${lPct}%</div>
         `;
+        lvlContainer.appendChild(div);
       });
 
-      // Parse Sector Breakdown (from sector_summary string or review items)
+      // 2. Sector Breakdown Graph & Improvement Suggestions
       const sectorStats = parseSectorBreakdown(result);
       renderResultSectorChart(sectorStats);
 
-      // Weak Sectors vs Strong Performance
       const weakList = document.getElementById("weak-sectors-list");
       weakList.innerHTML = "";
-      const weakSectors = (result.weak_sectors && result.weak_sectors.length > 0)
-        ? result.weak_sectors
-        : sectorStats.filter(s => s.percentage < 60);
+      const weakOnes = sectorStats.filter(s => s.percentage < 60);
 
-      if (weakSectors.length === 0) {
+      if (weakOnes.length === 0) {
         weakList.innerHTML = `
-          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
-            <div class="flex items-center gap-2 font-extrabold text-sm">
-              <i class="fa-solid fa-trophy text-emerald-600 text-lg"></i>
-              <span>Excellent All-Round Performance!</span>
-            </div>
-            <p class="text-xs text-emerald-800 mt-1.5 leading-relaxed">
-              You scored 60% or above in every sector of this test. Keep practicing higher-difficulty questions to stay ahead!
-            </p>
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2.5">
+            <i class="fa-solid fa-trophy text-emerald-600 text-base"></i>
+            <span>Great job! You scored 60% or above across all tested sectors.</span>
           </div>
         `;
       } else {
-        weakSectors.forEach(ws => {
-          weakList.innerHTML += `
-            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-sm font-extrabold text-slate-900">${escapeHtml(ws.sector)}</div>
-                <div class="text-xs text-slate-600 mt-0.5">
-                  Scored <strong>${ws.correct} out of ${ws.total}</strong> — Focus revision on this area
-                </div>
-              </div>
-              <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs shrink-0">
-                ${ws.percentage}%
-              </span>
+        weakOnes.forEach(w => {
+          const item = document.createElement("div");
+          item.className = "p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2";
+          item.innerHTML = `
+            <div>
+              <div class="text-xs font-extrabold text-amber-900">${escapeHtml(w.sector)}</div>
+              <div class="text-[11px] text-amber-700">Scored ${w.correct}/${w.total} — Focus on revising this sector</div>
             </div>
+            <span class="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0">
+              ${w.percentage}%
+            </span>
           `;
+          weakList.appendChild(item);
         });
       }
 
-      // Question-by-Question Review
+      // 3. Question-by-Question Answer Key & Review
       const reviewList = document.getElementById("res-review-list");
       reviewList.innerHTML = "";
       const reviewItems = result.review || [];
 
-      if (reviewItems.length === 0) {
-        reviewList.innerHTML = `
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-xs font-semibold text-slate-600">
-            Question details are unavailable for this archived attempt.
-          </div>
-        `;
-        return;
-      }
-
       reviewItems.forEach((item, idx) => {
         const isCorrect = Boolean(item.is_correct);
+        const cleanReviewImgId = extractCleanDriveId(item.image_id);
+        const reviewImgUrl = getDriveImageUrl(cleanReviewImgId);
+        const selKey = String(item.selected || "-").trim().toUpperCase();
+        const ansKey = String(item.correct_answer || "-").trim().toUpperCase();
+        const optsObj = item.options || {};
+
+        const selText = item.selected_text || (optsObj[selKey] ? formatReadableText(optsObj[selKey]) : "");
+        const ansText = item.correct_text || (optsObj[ansKey] ? formatReadableText(optsObj[ansKey]) : "");
+
+        const formattedSelected = selKey === "-" || !selKey
+          ? "Not Answered"
+          : `${formatReadableText(selKey)}${selText ? " — " + selText : ""}`;
+        const formattedRight = ansKey === "-" || !ansKey
+          ? ""
+          : `${formatReadableText(ansKey)}${ansText ? " — " + ansText : ""}`;
+
+        const allOptionsHtml = ["A", "B", "C", "D"]
+          .filter(k => String(optsObj[k] || "").trim() !== "")
+          .map(k => {
+            const isRightOpt = k === ansKey;
+            const isPickedOpt = k === selKey;
+            let optCls = "bg-white border-slate-200 text-slate-700";
+            if (isRightOpt) optCls = "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold";
+            else if (isPickedOpt && !isCorrect) optCls = "bg-rose-50 border-rose-400 text-rose-900 font-bold";
+
+            return `
+              <div class="px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 ${optCls}">
+                <span><strong>${k}.</strong> ${escapeHtml(formatReadableText(optsObj[k]))}</span>
+                <span class="text-[10px] font-extrabold shrink-0">
+                  ${isRightOpt ? '<i class="fa-solid fa-check text-emerald-600 mr-0.5"></i>Right' : (isPickedOpt ? '<i class="fa-solid fa-xmark text-rose-600 mr-0.5"></i>Your Choice' : '')}
+                </span>
+              </div>
+            `;
+          }).join("");
+
         const card = document.createElement("div");
         card.className = `p-5 rounded-2xl border ${
           isCorrect ? "bg-emerald-50/30 border-emerald-200" : "bg-rose-50/30 border-rose-200"
         }`;
 
         card.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
-            <p class="flex-1 text-sm font-bold text-slate-900">${escapeHtml(formatReadableText(item.question))}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200/70">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">Q${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[11px] font-bold">${escapeHtml(item.sector || "General")}</span>
+              <span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${getLevelBadgeClasses(item.level)}">${escapeHtml(item.level || "Medium")}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+              isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+            }">
+              <i class="fa-solid ${isCorrect ? "fa-circle-check" : "fa-circle-xmark"} mr-1"></i>
+              ${isCorrect ? "Correct" : (selKey === "-" ? "Unanswered" : "Incorrect")}
+            </span>
+          </div>
 
-            ${item.image_id
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+            <p class="flex-1 text-sm font-bold text-slate-900 leading-relaxed">${escapeHtml(formatReadableText(item.question))}</p>
+
+            ${cleanReviewImgId && reviewImgUrl
               ? `<div class="shrink-0 sm:w-40 p-2 rounded-xl bg-white border border-slate-200 flex flex-col items-center">
                    <img
-                     src="${getDriveImageUrl(item.image_id)}"
+                     src="${reviewImgUrl}"
+                     data-drive-id="${escapeHtml(cleanReviewImgId)}"
+                     data-fallback-step="0"
                      alt="Question Figure"
                      onclick="openImageLightbox(this.src)"
                      class="max-h-28 rounded-lg object-contain cursor-zoom-in"
-                     onerror="this.parentElement.style.display='none'"
+                     onerror="handleStudentImgFallback(this, false)"
                    />
                    <button
                      type="button"
-                     onclick="openImageLightbox('${getDriveImageUrl(item.image_id)}')"
+                     onclick="openImageLightbox(this.previousElementSibling.src)"
                      class="mt-1.5 w-full py-1 px-2 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-[10px] font-extrabold transition flex items-center justify-center gap-1"
                    >
                      <i class="fa-solid fa-magnifying-glass-plus"></i>
@@ -2233,21 +2374,23 @@
             }
           </div>
 
-          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+          ${allOptionsHtml ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">${allOptionsHtml}</div>` : ""}
+
+          <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
             <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200">
-              Your Choice: <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(formatReadableText(item.selected))}</strong>
+              Your Choice: <strong class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">${escapeHtml(formattedSelected)}</strong>
             </span>
-            ${item.correct_answer && item.correct_answer !== "-"
-              ? `<span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200">
-                   Right Answer: <strong class="text-emerald-700">${escapeHtml(formatReadableText(item.correct_answer))}</strong>
+            ${formattedRight
+              ? `<span class="px-3 py-1.5 rounded-xl bg-white border border-emerald-200">
+                   Right Answer: <strong class="text-emerald-700">${escapeHtml(formattedRight)}</strong>
                  </span>`
               : ""
             }
           </div>
 
           ${item.explanation
-            ? `<div class="mt-3 p-3 rounded-xl bg-white/80 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
-                 <strong class="text-slate-800"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Explanation:</strong>
+            ? `<div class="mt-3 p-3 rounded-xl bg-white/90 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                 <strong class="text-slate-900"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Explanation:</strong>
                  ${escapeHtml(formatReadableText(item.explanation))}
                </div>`
             : ""
@@ -2355,23 +2498,26 @@
       const exam = state.exams.find(e => e.exam_id === examId);
       if (!exam || !exam.result) return;
 
-      // 1. Check if full review is already cached on this device
+      // 1. Check if a complete, non-placeholder review is already cached on this device
       const cachedRaw = localStorage.getItem(getCachedReviewKey(examId));
       if (cachedRaw) {
         try {
           const cached = JSON.parse(cachedRaw);
-          if (cached && cached.result && Array.isArray(cached.result.review) && cached.result.review.length > 0) {
+          const rev = cached?.result?.review || [];
+          const hasRealDetails = rev.length > 0 && !String(rev[0].question || "").startsWith("Question ID:");
+          if (hasRealDetails) {
             renderResultScreen(cached.result, cached.title || exam.title);
             showView("view-result");
             return;
           }
+          localStorage.removeItem(getCachedReviewKey(examId));
         } catch {
           localStorage.removeItem(getCachedReviewKey(examId));
         }
       }
 
       // 2. Fetch full evaluated review from Google Apps Script API
-      setLoading(true, "Loading Detailed Sector Report & Answer Key...");
+      setLoading(true, "Loading Detailed Question Review, Right Answer & Explanation...");
       try {
         const data = await apiGet({
           action: "getStudentExamReview",
@@ -2388,33 +2534,64 @@
         renderResultScreen(data.result, data.title || exam.title);
         showView("view-result");
       } catch {
-        // 3. Graceful fallback using saved eval_map & sector_summary from login payload
+        // 3. Fallback: Resolve full questions & options directly from the course question bank
         const r = exam.result;
         const pct = r.total > 0 ? Math.round((r.score / r.total) * 100) : 0;
+
+        const bankMap = {};
+        try {
+          const bankRes = await apiGet({
+            action: "getPracticeQuestions",
+            course: exam.course || state.student.course,
+            sector: "ALL",
+            level: "ALL",
+            count: 500
+          });
+          (bankRes.questions || []).forEach(q => {
+            bankMap[String(q.id).trim()] = q;
+          });
+        } catch {}
 
         const ansMap = {};
         String(r.answers || "").split(",").filter(Boolean).forEach(pair => {
           const [qId, sel] = pair.split(":");
-          if (qId) ansMap[qId.trim()] = sel || "-";
+          if (qId) ansMap[qId.trim()] = (sel || "-").trim().toUpperCase();
         });
 
+        const levelStats = {
+          Easy: { correct: 0, total: 0 },
+          Medium: { correct: 0, total: 0 },
+          Hard: { correct: 0, total: 0 }
+        };
+
         const evalTokens = String(r.eval_map || "").split(",").filter(Boolean);
-        const fallbackReview = evalTokens.map(tok => {
+        const resolvedReview = evalTokens.map(tok => {
           const [qId, flag] = tok.split(":");
+          const cleanQId = String(qId || "").trim();
           const isT = flag === "T";
+          const qObj = bankMap[cleanQId];
+          const lvl = qObj && ["Easy", "Medium", "Hard"].includes(qObj.level) ? qObj.level : "Medium";
+          levelStats[lvl].total += 1;
+          if (isT) levelStats[lvl].correct += 1;
+
+          const pickedKey = ansMap[cleanQId] || "-";
+          const rightKey = qObj ? String(qObj.answer || "-").trim().toUpperCase() : "-";
+
           return {
-            id: qId,
-            sector: "Exam Item",
-            level: "Medium",
-            question: `Question ID: ${qId}`,
-            selected: ansMap[qId] || (isT ? "Correct Option" : "Incorrect Option"),
-            correct_answer: isT ? (ansMap[qId] || "Matched") : "-",
+            id: cleanQId,
+            sector: qObj ? qObj.sector : "General",
+            level: lvl,
+            question: qObj ? qObj.question : cleanQId,
+            image_id: qObj ? extractCleanDriveId(qObj.image_id) : "",
+            options: qObj ? (qObj.options || {}) : {},
+            selected: pickedKey,
+            correct_answer: rightKey,
             is_correct: isT,
-            explanation: ""
+            explanation: qObj ? (qObj.explanation || "") : ""
           };
         });
 
-        const fallbackResult = {
+        const resolvedResult = {
           response_id: r.response_id,
           exam_id: exam.exam_id,
           adnumber: state.student.adnumber,
@@ -2423,15 +2600,18 @@
           percentage: pct,
           sector_summary: r.sector_summary,
           eval_map: r.eval_map,
-          level_stats: {
-            Easy: { correct: 0, total: 0 },
-            Medium: { correct: r.score, total: r.total },
-            Hard: { correct: 0, total: 0 }
-          },
-          review: fallbackReview
+          level_stats: levelStats,
+          review: resolvedReview
         };
 
-        renderResultScreen(fallbackResult, exam.title);
+        if (Object.keys(bankMap).length > 0) {
+          localStorage.setItem(getCachedReviewKey(examId), JSON.stringify({
+            title: exam.title,
+            result: resolvedResult
+          }));
+        }
+
+        renderResultScreen(resolvedResult, exam.title);
         showView("view-result");
       } finally {
         setLoading(false);
