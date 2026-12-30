@@ -1,23 +1,779 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shameema Nasari K - Curriculum Vitae</title>
-  
+
   <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome 6 Icons -->
+  <!-- Font Awesome 6 Free Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
 
   <style>
     /* Dynamic Theme Variables */
     :root {
-      --primary-color: #1e3a8a;       /* Navy Blue default */
+      --primary-color: #1e3a8a;
       --primary-light: #eff6ff;
       --primary-border: #bfdbfe;
       --accent-color: #2563eb;
@@ -28,7 +784,6 @@
       --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
     }
 
-    /* Color Theme Profiles */
     [data-theme="navy"] {
       --primary-color: #1e3a8a;
       --primary-light: #eff6ff;
@@ -58,7 +813,6 @@
       --sidebar-bg: #fff5f5;
     }
 
-    /* General Styling */
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #e2e8f0;
@@ -78,20 +832,27 @@
       border-bottom: 1px solid #cbd5e1;
     }
 
+    .save-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: #16a34a;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     /* Screen Container for A4 Page */
     .page-container {
       display: flex;
       justify-content: center;
-      padding: 30px 15px;
+      padding: 28px 15px 90px;
       overflow-x: auto;
     }
 
     /* Exact A4 Sheet Specifications */
     .a4-page {
       width: 210mm;
-      height: 297mm;
       min-height: 297mm;
-      max-height: 297mm;
       background: #ffffff;
       box-shadow: var(--card-shadow);
       border-radius: 4px;
@@ -102,7 +863,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
     /* Header Styling */
@@ -118,7 +878,7 @@
       font-size: 24px;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      line-height: 1.1;
+      line-height: 1.15;
       margin-bottom: 6px;
     }
 
@@ -168,6 +928,7 @@
       overflow: hidden;
       transition: all 0.2s ease;
       box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      flex-shrink: 0;
     }
 
     .photo-frame:hover {
@@ -182,18 +943,52 @@
       display: none;
     }
 
+    .photo-frame.has-photo {
+      border-style: solid;
+      border-color: var(--primary-border);
+    }
+
+    .photo-frame.has-photo img {
+      display: block;
+    }
+
+    .photo-frame.has-photo .photo-placeholder-text {
+      display: none;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      font-size: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    body.edit-mode-active .photo-frame.has-photo:hover .remove-photo-btn {
+      display: inline-flex;
+    }
+
     .photo-placeholder-text {
       font-size: 10px;
       color: var(--text-muted);
       padding: 6px;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
-    /* Main Grid Layout (Asymmetric 2-Column) */
+    /* Main Grid Layout */
     .cv-body {
       display: flex;
-      flex: 1;
-      height: calc(297mm - 145mm); /* Balanced vertical height */
+      flex: 1 0 auto;
     }
 
     .cv-sidebar {
@@ -220,6 +1015,13 @@
       margin-bottom: 12px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-header .heading-label {
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
 
@@ -240,9 +1042,10 @@
       margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px dashed #cbd5e1;
+      break-inside: avoid;
     }
 
-    .experience-card:last-child, .education-card:last-child {
+    .experience-card:last-of-type, .education-card:last-of-type {
       border-bottom: none;
       padding-bottom: 0;
       margin-bottom: 0;
@@ -282,6 +1085,7 @@
       padding: 6px 10px;
       margin-bottom: 8px;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      break-inside: avoid;
     }
 
     .badge-title {
@@ -317,8 +1121,13 @@
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 3px;
+    }
+
+    .personal-detail-item:last-of-type {
+      border-bottom: none;
     }
 
     .personal-detail-label {
@@ -329,6 +1138,7 @@
     .personal-detail-val {
       font-weight: 700;
       color: #1e293b;
+      text-align: right;
     }
 
     /* Footer / Declaration Section */
@@ -336,6 +1146,8 @@
       background: #ffffff;
       border-top: 1px solid #e2e8f0;
       padding: 14px 28px 18px 28px;
+      margin-top: auto;
+      break-inside: avoid;
     }
 
     .declaration-text {
@@ -368,7 +1180,7 @@
     }
 
     body.edit-mode-active .editable {
-      background-color: rgba(254, 240, 138, 0.4); /* Subtle yellow edit highlight */
+      background-color: rgba(254, 240, 138, 0.35);
       border: 1px dashed #ca8a04;
       cursor: text;
     }
@@ -376,6 +1188,84 @@
     body.edit-mode-active .editable:focus {
       background-color: #fef08a;
       box-shadow: 0 0 0 2px #eab308;
+    }
+
+    /* Add/Remove Item Controls */
+    .add-item-btn, .remove-item-btn {
+      border: 0;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-color);
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .add-item-btn:hover { filter: brightness(1.15); transform: scale(1.06); }
+    .remove-item-btn { background: #dc2626; width: 19px; height: 19px; font-size: 9px; margin-left: 4px; }
+    .repeat-item { position: relative; }
+    .item-actions { display: none; position: absolute; right: 2px; top: 2px; z-index: 3; }
+    body.edit-mode-active .item-actions { display: block; }
+    body.edit-mode-active .add-item-btn { display: inline-flex; }
+    .add-item-btn { display: none; }
+
+    /* Gemini CV Assistant */
+    .gemini-launch {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2000;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: #4f46e5;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .gemini-launch:hover { transform: translateY(-2px); background: #4338ca; }
+    .gemini-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 80px;
+      width: min(410px, calc(100vw - 28px));
+      height: min(630px, calc(100vh - 110px));
+      background: #fff;
+      border: 1px solid #dbe2ea;
+      border-radius: 16px;
+      box-shadow: 0 18px 55px rgba(15, 23, 42, 0.22);
+      z-index: 2001;
+      display: none;
+      overflow: hidden;
+      flex-direction: column;
+    }
+    .gemini-panel.open { display: flex; }
+    .gemini-top { background: linear-gradient(120deg, #312e81, #6366f1); color: white; padding: 13px 16px; }
+    .gemini-top small { opacity: 0.85; }
+    .gemini-key { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+    .gemini-key input, .gemini-key select { font-size: 12px; }
+    .gemini-messages { flex: 1; overflow-y: auto; padding: 14px; background: #f8fafc; }
+    .gemini-msg { padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; max-width: 94%; font-size: 12.5px; white-space: pre-wrap; line-height: 1.45; }
+    .gemini-msg.user { background: #e0e7ff; margin-left: auto; }
+    .gemini-msg.bot { background: #fff; border: 1px solid #e2e8f0; }
+    .gemini-compose { padding: 12px; border-top: 1px solid #e2e8f0; background: #fff; }
+    .gemini-compose textarea { resize: vertical; min-height: 64px; font-size: 13px; }
+    .gemini-hint { font-size: 10px; color: #64748b; margin-top: 5px; }
+    .gemini-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .gemini-actions button { font-size: 12px; }
+    .gemini-status { font-size: 11px; color: #64748b; margin-top: 6px; min-height: 16px; }
+
+    /* Custom Notification Toast */
+    .toast-container-custom {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 3000;
     }
 
     /* High-Precision Print & PDF Settings */
@@ -395,7 +1285,7 @@
         print-color-adjust: exact !important;
       }
 
-      .control-toolbar, .no-print {
+      .control-toolbar, .no-print, .add-item-btn, .remove-item-btn, .item-actions, .remove-photo-btn, .gemini-panel, .gemini-launch, .toast-container-custom {
         display: none !important;
       }
 
@@ -409,16 +1299,14 @@
         box-shadow: none !important;
         border-radius: 0 !important;
         width: 210mm !important;
-        height: 297mm !important;
         min-height: 297mm !important;
-        max-height: 297mm !important;
-        page-break-after: avoid !important;
-        page-break-inside: avoid !important;
+        height: auto !important;
       }
 
       body.edit-mode-active .editable {
         background-color: transparent !important;
         border: none !important;
+        padding: 1px 0 !important;
       }
 
       .photo-frame {
@@ -431,54 +1319,54 @@
     }
   </style>
 </head>
-<body data-theme="navy">
+<body data-theme="navy" class="edit-mode-active">
 
   <!-- Top Control Toolbar (Hidden in Print) -->
   <header class="control-toolbar py-2 px-3 no-print">
     <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
-      <!-- Title / Status -->
       <div class="d-flex align-items-center gap-2">
-        <i class="fa-solid fa-file-user text-primary fs-4"></i>
+        <i class="fa-solid fa-file-lines text-primary fs-4"></i>
         <div>
           <h6 class="mb-0 fw-bold" style="font-size: 14px;">Shameema Nasari K — CV Builder</h6>
-          <small class="text-muted" style="font-size: 11px;">Interactive A4 Print & PDF Exporter</small>
+          <div class="d-flex align-items-center gap-2">
+            <small class="text-muted" style="font-size: 11px;">Click any highlighted text to edit</small>
+            <span id="saveStatus" class="save-status" style="color: rgb(22, 163, 74);"><i class="fa-solid fa-circle-check"></i> Saved</span>
+          </div>
         </div>
       </div>
 
-      <!-- Controls -->
       <div class="d-flex flex-wrap align-items-center gap-2">
-        <!-- Edit Mode Toggle -->
-        <button id="toggleEditBtn" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
+        <button id="toggleEditBtn" class="btn btn-sm btn-warning d-flex align-items-center gap-1" type="button">
           <i class="fa-solid fa-pen-to-square"></i>
-          <span id="editBtnText">Enable Edit Mode</span>
+          <span id="editBtnText">Preview Mode</span>
         </button>
 
-        <!-- Accent Theme Picker -->
         <div class="dropdown">
-          <button class="btn btn-sm btn-outline-dark dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown">
-            <i class="fa-solid fa-palette"></i> Theme Color
+          <button class="btn btn-sm btn-outline-dark dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-palette"></i> Theme
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-            <li><a class="dropdown-menu-item dropdown-item d-flex align-items-center gap-2" href="#" onclick="setTheme('navy')"><span class="rounded-circle" style="width:12px;height:12px;background:#1e3a8a;"></span> Navy Blue</a></li>
-            <li><a class="dropdown-menu-item dropdown-item d-flex align-items-center gap-2" href="#" onclick="setTheme('teal')"><span class="rounded-circle" style="width:12px;height:12px;background:#0f766e;"></span> Teal Slate</a></li>
-            <li><a class="dropdown-menu-item dropdown-item d-flex align-items-center gap-2" href="#" onclick="setTheme('emerald')"><span class="rounded-circle" style="width:12px;height:12px;background:#15803d;"></span> Emerald Green</a></li>
-            <li><a class="dropdown-menu-item dropdown-item d-flex align-items-center gap-2" href="#" onclick="setTheme('burgundy')"><span class="rounded-circle" style="width:12px;height:12px;background:#881337;"></span> Burgundy</a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-theme-choice="navy"><span class="rounded-circle" style="width:12px;height:12px;background:#1e3a8a;"></span> Navy Blue</a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-theme-choice="teal"><span class="rounded-circle" style="width:12px;height:12px;background:#0f766e;"></span> Teal Slate</a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-theme-choice="emerald"><span class="rounded-circle" style="width:12px;height:12px;background:#15803d;"></span> Emerald Green</a></li>
+            <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-theme-choice="burgundy"><span class="rounded-circle" style="width:12px;height:12px;background:#881337;"></span> Burgundy</a></li>
           </ul>
         </div>
 
-        <!-- Upload Photo Trigger -->
-        <button class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1" onclick="document.getElementById('photoInput').click()">
-          <i class="fa-solid fa-camera"></i> Upload Photo
+        <button id="uploadPhotoBtn" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1" type="button">
+          <i class="fa-solid fa-camera"></i> Photo
         </button>
-        <input type="file" id="photoInput" accept="image/*" class="d-none" onchange="loadPhoto(event)">
+        <input type="file" id="photoInput" accept="image/*" class="d-none">
 
-        <!-- Download HTML Document -->
-        <button class="btn btn-sm btn-outline-success d-flex align-items-center gap-1" onclick="downloadHTML()">
+        <button id="resetCvBtn" class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1" type="button" title="Restore original CV">
+          <i class="fa-solid fa-rotate-left"></i> Reset
+        </button>
+
+        <button id="saveHtmlBtn" class="btn btn-sm btn-outline-success d-flex align-items-center gap-1" type="button">
           <i class="fa-solid fa-code"></i> Save HTML
         </button>
 
-        <!-- Download PDF / Print -->
-        <button class="btn btn-sm btn-primary d-flex align-items-center gap-1 fw-semibold" onclick="printCV()">
+        <button id="printPdfBtn" class="btn btn-sm btn-primary d-flex align-items-center gap-1 fw-semibold" type="button">
           <i class="fa-solid fa-file-pdf"></i> Download PDF
         </button>
       </div>
@@ -487,35 +1375,34 @@
 
   <!-- Main Canvas Container -->
   <main class="page-container">
-    <!-- A4 Printable Sheet -->
     <article class="a4-page" id="cvContent">
-      
+
       <!-- Top Header Banner -->
-      <section class="cv-header d-flex justify-content-between align-items-center">
-        <!-- Candidate Overview -->
+      <section class="cv-header d-flex justify-content-between align-items-center gap-3">
         <div style="max-width: 75%;">
-          <h1 class="candidate-name editable" contenteditable="false" spellcheck="false">SHAMEEMA NASARI K</h1>
-          <div class="candidate-title mb-3 editable" contenteditable="false" spellcheck="false">Primary School Teacher (LP / UP)</div>
-          
+          <h1 class="candidate-name editable" contenteditable="true" spellcheck="false">SHAMEEMA NASARI K</h1>
+          <div class="candidate-title mb-3 editable" contenteditable="true" spellcheck="false">Primary School Teacher (LP / UP)</div>
+
           <div class="contact-details">
             <div class="contact-item">
               <i class="fa-solid fa-location-dot"></i>
-              <span class="editable" contenteditable="false" spellcheck="false">Kodasseri House, Karinirappu, Randarthani</span>
+              <span class="editable" contenteditable="true" spellcheck="false">Kodasseri House, Karinirappu, Randarthani</span>
             </div>
             <div class="contact-item">
               <i class="fa-solid fa-phone"></i>
-              <span class="editable" contenteditable="false" spellcheck="false">+91 98765 43210</span>
+              <span class="editable" contenteditable="true" spellcheck="false">+91 98765 43210</span>
             </div>
             <div class="contact-item">
               <i class="fa-solid fa-envelope"></i>
-              <span class="editable" contenteditable="false" spellcheck="false">shameema.nasari@email.com</span>
+              <span class="editable" contenteditable="true" spellcheck="false">shameema.nasari@email.com</span>
             </div>
           </div>
         </div>
 
         <!-- Passport Photo Slot -->
-        <div class="photo-frame" onclick="document.getElementById('photoInput').click()" title="Click to upload passport photo">
+        <div class="photo-frame" id="photoFrame" title="Click to upload passport photo">
           <img id="passportImg" alt="Passport Photo">
+          <button type="button" class="remove-photo-btn no-print" id="removePhotoBtn" title="Remove photo" aria-label="Remove photo"><i class="fa-solid fa-xmark"></i></button>
           <div id="photoPrompt" class="photo-placeholder-text">
             <i class="fa-solid fa-user-plus fs-5 text-secondary mb-1"></i><br>
             <span>Click to upload Photo</span>
@@ -523,179 +1410,290 @@
         </div>
       </section>
 
-      <!-- Asymmetric Two-Column Body -->
+      <!-- Two-Column Body -->
       <div class="cv-body">
-        
-        <!-- Left Sidebar (33% Width) -->
+        <!-- Left Sidebar -->
         <aside class="cv-sidebar">
-          
-          <!-- Teacher Eligibility Section -->
           <div class="mb-4">
-            <div class="section-header">
-              <i class="fa-solid fa-certificate"></i>
-              <span>Teacher Eligibility</span>
-            </div>
-            
-            <div class="badge-eligibility">
-              <span class="badge-title editable" contenteditable="false">KTET Category I</span>
-              <span class="text-muted d-block" style="font-size:10px;">Lower Primary (LP)</span>
-              <span class="badge-status editable" contenteditable="false"><i class="fa-solid fa-circle-check"></i> Qualified</span>
+            <div class="section-header" data-add-type="eligibility">
+              <span class="heading-label"><i class="fa-solid fa-certificate"></i><span>Teacher Eligibility</span></span>
+              <button class="add-item-btn no-print" type="button" title="Add eligibility" aria-label="Add eligibility"><i class="fa-solid fa-plus"></i></button>
             </div>
 
-            <div class="badge-eligibility">
-              <span class="badge-title editable" contenteditable="false">KTET Category II</span>
-              <span class="text-muted d-block" style="font-size:10px;">Upper Primary (UP)</span>
-              <span class="badge-status editable" contenteditable="false"><i class="fa-solid fa-circle-check"></i> Qualified</span>
-            </div>
+            <div class="badge-eligibility repeat-item">
+              <span class="badge-title editable" contenteditable="true">KTET Category I</span>
+              <span class="text-muted d-block editable" style="font-size:10px;" contenteditable="true">Lower Primary (LP)</span>
+              <span class="badge-status editable" contenteditable="true"><i class="fa-solid fa-circle-check"></i> Qualified</span>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+
+            <div class="badge-eligibility repeat-item">
+              <span class="badge-title editable" contenteditable="true">KTET Category II</span>
+              <span class="text-muted d-block editable" style="font-size:10px;" contenteditable="true">Upper Primary (UP)</span>
+              <span class="badge-status editable" contenteditable="true"><i class="fa-solid fa-circle-check"></i> Qualified</span>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
           </div>
 
-          <!-- Key Skills Section -->
           <div class="mb-4">
-            <div class="section-header">
-              <i class="fa-solid fa-lightbulb"></i>
-              <span>Key Skills</span>
+            <div class="section-header" data-add-type="skill">
+              <span class="heading-label"><i class="fa-solid fa-lightbulb"></i><span>Key Skills</span></span>
+              <button class="add-item-btn no-print" type="button" title="Add skill" aria-label="Add skill"><i class="fa-solid fa-plus"></i></button>
             </div>
-            <div class="skill-tag editable" contenteditable="false">• Lesson Planning & Activity-Based Teaching</div>
-            <div class="skill-tag editable" contenteditable="false">• Classroom Management & Student Engagement</div>
-            <div class="skill-tag editable" contenteditable="false">• Strong Science Subject Knowledge (Zoology)</div>
-            <div class="skill-tag editable" contenteditable="false">• Effective Communication (Malayalam & English)</div>
-            <div class="skill-tag editable" contenteditable="false">• Basic Computer Proficiency (MS Word, Internet)</div>
+            <div class="skill-tag editable repeat-item" contenteditable="true">• Lesson Planning &amp; Activity-Based Teaching<span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+            <div class="skill-tag editable repeat-item" contenteditable="true">• Classroom Management &amp; Student Engagement<span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+            <div class="skill-tag editable repeat-item" contenteditable="true">• Strong Science Subject Knowledge (Zoology)<span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+            <div class="skill-tag editable repeat-item" contenteditable="true">• Effective Communication (Malayalam &amp; English)<span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+            <div class="skill-tag editable repeat-item" contenteditable="true">• Basic Computer Proficiency (MS Word, Internet)<span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
           </div>
 
-          <!-- Personal Details Section -->
           <div>
-            <div class="section-header">
-              <i class="fa-solid fa-user"></i>
-              <span>Personal Details</span>
+            <div class="section-header" data-add-type="personal">
+              <span class="heading-label"><i class="fa-solid fa-user"></i><span>Personal Details</span></span>
+              <button class="add-item-btn no-print" type="button" title="Add personal detail" aria-label="Add personal detail"><i class="fa-solid fa-plus"></i></button>
             </div>
-            
-            <div class="personal-detail-item">
-              <span class="personal-detail-label">Date of Birth:</span>
-              <span class="personal-detail-val editable" contenteditable="false">15/05/1996</span>
-            </div>
-            <div class="personal-detail-item">
-              <span class="personal-detail-label">Gender:</span>
-              <span class="personal-detail-val editable" contenteditable="false">Female</span>
-            </div>
-            <div class="personal-detail-item">
-              <span class="personal-detail-label">Nationality:</span>
-              <span class="personal-detail-val editable" contenteditable="false">Indian</span>
-            </div>
-            <div class="personal-detail-item" style="border-bottom:none;">
-              <span class="personal-detail-label">Languages:</span>
-              <span class="personal-detail-val editable" contenteditable="false">Malayalam, English</span>
-            </div>
-          </div>
 
+            <div class="personal-detail-item repeat-item">
+              <span class="personal-detail-label editable" contenteditable="true">Date of Birth:</span>
+              <span class="personal-detail-val editable" contenteditable="true">15/05/1996</span>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+            <div class="personal-detail-item repeat-item">
+              <span class="personal-detail-label editable" contenteditable="true">Gender:</span>
+              <span class="personal-detail-val editable" contenteditable="true">Female</span>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+            <div class="personal-detail-item repeat-item">
+              <span class="personal-detail-label editable" contenteditable="true">Nationality:</span>
+              <span class="personal-detail-val editable" contenteditable="true">Indian</span>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+            <div class="personal-detail-item repeat-item">
+              <span class="personal-detail-label editable" contenteditable="true">Languages:</span>
+              <span class="personal-detail-val editable" contenteditable="true">Malayalam, English</span>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
+          </div>
         </aside>
 
-        <!-- Right Main Content Area (67% Width) -->
+        <!-- Right Main Content Area -->
         <section class="cv-main">
-          
-          <!-- Career Objective -->
           <div class="mb-4">
-            <div class="section-header">
-              <i class="fa-solid fa-bullseye"></i>
-              <span>Career Objective</span>
+            <div class="section-header" data-add-type="objective">
+              <span class="heading-label"><i class="fa-solid fa-bullseye"></i><span>Career Objective</span></span>
+              <button class="add-item-btn no-print" type="button" title="Add objective paragraph" aria-label="Add objective paragraph"><i class="fa-solid fa-plus"></i></button>
             </div>
-            <p class="objective-text editable" contenteditable="false" spellcheck="false">
+            <p class="objective-text editable" contenteditable="true" spellcheck="false">
               Dedicated and qualified primary school teacher with a B.Sc. in Zoology, D.El.Ed., and KTET Category I and II eligibility, seeking an LP/UP teacher position. Experienced in teaching Upper Primary students, with a caring, patient, and student-centred approach to learning.
             </p>
           </div>
 
-          <!-- Work Experience -->
           <div class="mb-4">
-            <div class="section-header">
-              <i class="fa-solid fa-briefcase"></i>
-              <span>Work Experience</span>
+            <div class="section-header" data-add-type="experience">
+              <span class="heading-label"><i class="fa-solid fa-briefcase"></i><span>Work Experience</span></span>
+              <button class="add-item-btn no-print" type="button" title="Add work experience" aria-label="Add work experience"><i class="fa-solid fa-plus"></i></button>
             </div>
-            
-            <div class="experience-card">
-              <div class="d-flex justify-content-between align-items-start">
-                <div class="job-title editable" contenteditable="false">Teacher, Upper Primary (UP)</div>
-                <span class="badge bg-light text-dark border font-monospace" style="font-size:10px;">1 Year</span>
+
+            <div class="experience-card repeat-item">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div class="job-title editable" contenteditable="true">Teacher</div>
+                <span class="badge bg-light text-dark border font-monospace editable" style="font-size:10px;" contenteditable="true">LP &amp; UP</span>
               </div>
-              <div class="job-meta editable" contenteditable="false">St. Joseph Higher Secondary School, Malappuram | 2023 – 2024</div>
+
+              <div class="mt-2">
+                <div class="job-meta editable mb-0" contenteditable="true">Upper Primary (UP) — AMMLPS Parakkallu, Malappuram | 2025 (3 Month)</div>
+                <div class="job-meta editable" contenteditable="true">Lower Primary (LP) —GLPS Kalpakanchery, Malappuram | 2025 (3Month)</div>
+              </div>
+
+              <div class="fw-semibold text-dark mt-2 mb-1" style="font-size:11px;">Common Skills &amp; Responsibilities:</div>
               <ul class="cv-list">
-                <li class="editable" contenteditable="false">Taught core Science and General subjects to Upper Primary students and prepared structured lesson plans.</li>
-                <li class="editable" contenteditable="false">Maintained classroom discipline and fostered an interactive, positive learning environment.</li>
-                <li class="editable" contenteditable="false">Assessed student academic progress, conducted periodic tests, and regularly communicated with parents.</li>
+                <li class="editable" contenteditable="true">Taught core Science and General subjects and prepared structured, activity-based lesson plans.</li>
+                <li class="editable" contenteditable="true">Maintained classroom discipline and fostered an interactive, positive learning environment.</li>
+                <li class="editable" contenteditable="true">Assessed student academic progress, conducted periodic tests, and regularly communicated with parents.</li>
               </ul>
-            </div>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
           </div>
 
-          <!-- Educational Qualifications -->
           <div>
-            <div class="section-header">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <span>Educational Qualifications</span>
+            <div class="section-header" data-add-type="education">
+              <span class="heading-label"><i class="fa-solid fa-graduation-cap"></i><span>Educational Qualifications</span></span>
+              <button class="add-item-btn no-print" type="button" title="Add qualification" aria-label="Add qualification"><i class="fa-solid fa-plus"></i></button>
             </div>
 
-            <!-- D.El.Ed -->
-            <div class="education-card">
-              <div class="d-flex justify-content-between">
-                <div class="job-title editable" contenteditable="false">D.El.Ed. (Diploma in Elementary Education)</div>
-                <span class="job-meta editable" contenteditable="false">2021 – 2023</span>
+            <div class="education-card repeat-item">
+              <div class="d-flex justify-content-between gap-2">
+                <div class="job-title editable" contenteditable="true">D.El.Ed. (Diploma in Elementary Education)</div>
+                <span class="job-meta editable" contenteditable="true">2024 – 2026</span>
               </div>
-              <div class="text-muted editable" style="font-size:11px;" contenteditable="false">Government Teacher Training Institute (TTI), Kerala</div>
-            </div>
+              <div class="text-muted editable" style="font-size:11px;" contenteditable="true">Government Teacher Training Institute (TTI), Kerala</div>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
 
-            <!-- B.Sc Zoology -->
-            <div class="education-card">
-              <div class="d-flex justify-content-between">
-                <div class="job-title editable" contenteditable="false">B.Sc. Zoology</div>
-                <span class="job-meta editable" contenteditable="false">2017 – 2020</span>
+            <div class="education-card repeat-item">
+              <div class="d-flex justify-content-between gap-2">
+                <div class="job-title editable" contenteditable="true">B.Sc. Zoology</div>
+                <span class="job-meta editable" contenteditable="true">2021 – 2024</span>
               </div>
-              <div class="text-muted editable" style="font-size:11px;" contenteditable="false">Calicut University, Kerala</div>
-            </div>
+              <div class="text-muted editable" style="font-size:11px;" contenteditable="true">Calicut University, Kerala</div>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
 
-            <!-- Higher Secondary / SSLC -->
-            <div class="education-card">
-              <div class="d-flex justify-content-between">
-                <div class="job-title editable" contenteditable="false">Higher Secondary (Plus Two) & SSLC</div>
-                <span class="job-meta editable" contenteditable="false">2015 & 2017</span>
+            <div class="education-card repeat-item">
+              <div class="d-flex justify-content-between gap-2">
+                <div class="job-title editable" contenteditable="true">Higher Secondary (Plus Two) &amp; SSLC</div>
+                <span class="job-meta editable" contenteditable="true">2019 &amp; 2021</span>
               </div>
-              <div class="text-muted editable" style="font-size:11px;" contenteditable="false">Board of Higher Secondary Education, Kerala</div>
-            </div>
+              <div class="text-muted editable" style="font-size:11px;" contenteditable="true">Board of Higher Secondary Education, Kerala</div>
+            <span class="item-actions no-print"><button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button></span></div>
           </div>
-
         </section>
       </div>
 
       <!-- Footer / Declaration Block -->
       <footer class="cv-footer">
-        <div class="section-header mb-2" style="font-size: 11px;">
-          <i class="fa-solid fa-signature"></i>
-          <span>Declaration</span>
+        <div class="section-header mb-2" style="font-size: 11px;" data-add-type="declaration">
+          <span class="heading-label"><i class="fa-solid fa-signature"></i><span>Declaration</span></span>
+          <button class="add-item-btn no-print" type="button" title="Add declaration line" aria-label="Add declaration line"><i class="fa-solid fa-plus"></i></button>
         </div>
-        <p class="declaration-text editable" contenteditable="false" spellcheck="false">
+        <p class="declaration-text editable" contenteditable="true" spellcheck="false">
           I hereby declare that the above information is true and correct to the best of my knowledge and belief.
         </p>
 
         <div class="signature-row mt-3">
           <div>
-            <div><strong>Place:</strong> <span class="editable" contenteditable="false">Randarthani</span></div>
-            <div><strong>Date:</strong> <span class="editable" contenteditable="false">12/11/2026</span></div>
+            <div><strong>Place:</strong> <span class="editable" contenteditable="true">Randarthani</span></div>
+            <div><strong>Date:</strong> <span class="editable" contenteditable="true">12/11/2026</span></div>
           </div>
           <div class="text-center">
             <div class="sig-line"></div>
-            <strong class="editable" contenteditable="false">Shameema Nasari K</strong>
+            <strong class="editable" contenteditable="true">Shameema Nasari K</strong>
           </div>
         </div>
       </footer>
-
     </article>
   </main>
 
+  <!-- Custom Message Toast -->
+  <div id="customToast" class="toast-container-custom no-print"></div>
+
+  <!-- Gemini Helper -->
+  <button class="gemini-launch no-print" id="geminiLaunch" type="button"><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Gemini Helper</button>
+  <section class="gemini-panel no-print" id="geminiPanel" aria-label="Gemini CV assistant">
+    <div class="gemini-top d-flex justify-content-between align-items-start">
+      <div><strong><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Gemini CV Helper</strong><br><small>Rewrite • Add Sections • Polish Wording</small></div>
+      <button class="btn btn-sm btn-light" id="geminiClose" type="button" aria-label="Close assistant"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="gemini-key">
+      <label class="form-label mb-1 fw-semibold" style="font-size:11px" for="geminiApiKey">Gemini API keyAQ.Ab8RN6KGzV4aez2UYMvL3mexbiZoZlAm3ngb_tYMEjJmvDHcSg</label>
+      <div class="input-group input-group-sm mb-2">
+        <input id="geminiApiKey" class="form-control" type="password" placeholder="Paste your Google AI Studio API key" value="">
+        <button class="btn btn-outline-secondary" id="toggleGeminiKey" type="button" title="Show/hide key"><i class="fa-regular fa-eye"></i></button>
+      </div>
+      <div class="d-flex align-items-center justify-content-between gap-2">
+        <label class="mb-0 text-muted" style="font-size:11px" for="geminiModel">Model:</label>
+        <select id="geminiModel" class="form-select form-select-sm w-auto">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          <option value="gemini-3.5-flash">gemini-3.5-flash (Requires API access)</option>
+        </select>
+      </div>
+      <div class="gemini-hint">Key stays in this browser tab only (session storage). If you use a newer model like Gemini 3.5, enter an API key that has access to it.</div>
+    </div>
+      <div class="gemini-hint">Key stays in this browser tab only (session storage). Never share a saved HTML file with your key pasted in.</div>
+    
+    <div class="gemini-messages" id="geminiMessages">
+      <div class="gemini-msg bot">Hello! Tell me what you want to update. Example: “Add a 2024 teaching internship” or “Rewrite the career objective more professionally”. I will show an Apply button before changing your CV.</div>
+    </div>
+    <div class="gemini-compose">
+      <textarea id="geminiPrompt" class="form-control" placeholder="Describe the CV change you want..."></textarea>
+      <div class="gemini-actions">
+        <button class="btn btn-primary" id="geminiSend" type="button"><i class="fa-solid fa-paper-plane me-1"></i> Send &amp; Edit</button>
+        <button class="btn btn-outline-secondary" id="geminiClear" type="button">Clear</button>
+        <button class="btn btn-outline-success" id="geminiUndo" type="button" disabled="">Undo edit</button>
+      </div>
+      <div class="gemini-status" id="geminiStatus" role="status"></div>
+    </div>
+  </section>
+
   <!-- Bootstrap 5.3 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 
-  <!-- Interactive Logic -->
   <script>
-    let isEditMode = false;
+    const STORAGE_KEY_HTML = 'shameema_cv_html_v1';
+    const STORAGE_KEY_THEME = 'shameema_cv_theme_v1';
+    const cvContent = document.getElementById('cvContent');
+    const DEFAULT_CV_HTML = cvContent.innerHTML;
+    let isEditMode = true;
+    let saveTimer = null;
 
-    // Toggle Edit Mode for all text fields
-    document.getElementById('toggleEditBtn').addEventListener('click', function() {
+    function showToast(message, type = 'dark') {
+      const container = document.getElementById('customToast');
+      const div = document.createElement('div');
+      div.className = `alert alert-${type} shadow-sm py-2 px-3 mb-2 d-flex align-items-center justify-content-between gap-2`;
+      div.style.fontSize = '12.5px';
+      div.innerHTML = `<span>${message}</span>`;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 3500);
+    }
+
+    function updateSaveStatus(text, isSaving = false) {
+      const el = document.getElementById('saveStatus');
+      if (!el) return;
+      el.style.color = isSaving ? '#d97706' : '#16a34a';
+      el.innerHTML = isSaving
+        ? '<i class="fa-solid fa-spinner fa-spin"></i> ' + text
+        : '<i class="fa-solid fa-circle-check"></i> ' + text;
+    }
+
+    function scheduleAutoSave() {
+      updateSaveStatus('Saving…', true);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY_HTML, cvContent.innerHTML);
+          localStorage.setItem(STORAGE_KEY_THEME, document.body.getAttribute('data-theme') || 'navy');
+          updateSaveStatus('Saved');
+        } catch (err) {
+          updateSaveStatus('Storage full (photo too large?)', true);
+        }
+      }, 400);
+    }
+
+    function makeEditable(el) {
+      el.classList.add('editable');
+      el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+      el.setAttribute('spellcheck', 'false');
+    }
+
+    function addRemoveControl(item) {
+      item.classList.add('repeat-item');
+      if (item.querySelector(':scope > .item-actions')) return;
+      const actions = document.createElement('span');
+      actions.className = 'item-actions no-print';
+      actions.innerHTML = '<button type="button" class="remove-item-btn" title="Remove this entry" aria-label="Remove this entry"><i class="fa-solid fa-xmark"></i></button>';
+      item.appendChild(actions);
+    }
+
+    function refreshCVControls() {
+      cvContent.querySelectorAll('.editable').forEach(el => {
+        el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+      });
+      cvContent.querySelectorAll('.experience-card, .education-card, .skill-tag, .badge-eligibility, .personal-detail-item').forEach(addRemoveControl);
+      const frame = document.getElementById('photoFrame');
+      const img = document.getElementById('passportImg');
+      if (frame && img && img.getAttribute('src')) {
+        frame.classList.add('has-photo');
+      }
+    }
+
+    // Restore saved state on load
+    (function restoreSavedCV() {
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+        if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+        const savedHtml = localStorage.getItem(STORAGE_KEY_HTML);
+        if (savedHtml) cvContent.innerHTML = savedHtml;
+      } catch (e) {}
+      refreshCVControls();
+    })();
+
+    // Auto-save when user edits any text
+    cvContent.addEventListener('input', scheduleAutoSave);
+
+    // Toggle Edit Mode
+    document.getElementById('toggleEditBtn').addEventListener('click', function () {
       isEditMode = !isEditMode;
       const editables = document.querySelectorAll('.editable');
       const btnText = document.getElementById('editBtnText');
@@ -703,63 +1701,312 @@
       if (isEditMode) {
         document.body.classList.add('edit-mode-active');
         editables.forEach(el => el.setAttribute('contenteditable', 'true'));
-        btnText.textContent = 'Disable Edit Mode';
+        btnText.textContent = 'Preview Mode';
         this.classList.replace('btn-outline-secondary', 'btn-warning');
       } else {
         document.body.classList.remove('edit-mode-active');
         editables.forEach(el => el.setAttribute('contenteditable', 'false'));
-        btnText.textContent = 'Enable Edit Mode';
+        btnText.textContent = 'Edit Mode';
         this.classList.replace('btn-warning', 'btn-outline-secondary');
       }
     });
 
-    // Theme Switcher Function
-    function setTheme(themeName) {
-      document.body.setAttribute('data-theme', themeName);
+    // Theme Picker
+    document.querySelectorAll('[data-theme-choice]').forEach(item => {
+      item.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.body.setAttribute('data-theme', this.dataset.themeChoice);
+        scheduleAutoSave();
+      });
+    });
+
+    // Add repeatable CV entries
+    function addEntry(type, header) {
+      const section = header.parentElement;
+      let item;
+      if (type === 'experience') {
+        item = document.createElement('div');
+        item.className = 'experience-card';
+        item.innerHTML = '<div class="d-flex justify-content-between align-items-start gap-2"><div class="job-title">Job title / Position</div><span class="badge bg-light text-dark border font-monospace" style="font-size:10px;">Duration</span></div><div class="job-meta">Organisation, Location | Year</div><ul class="cv-list"><li>Key responsibility or achievement</li><li>Teaching methods, duties or contribution</li></ul>';
+        item.querySelectorAll('.job-title, .job-meta, .cv-list li, .badge').forEach(makeEditable);
+        section.appendChild(item);
+      } else if (type === 'education') {
+        item = document.createElement('div');
+        item.className = 'education-card';
+        item.innerHTML = '<div class="d-flex justify-content-between gap-2"><div class="job-title">Qualification / Course</div><span class="job-meta">Year</span></div><div class="text-muted" style="font-size:11px;">Institution / University</div>';
+        item.querySelectorAll('.job-title, .job-meta, .text-muted').forEach(makeEditable);
+        section.appendChild(item);
+      } else if (type === 'skill') {
+        item = document.createElement('div');
+        item.className = 'skill-tag';
+        item.textContent = '• Add your skill';
+        makeEditable(item);
+        section.appendChild(item);
+      } else if (type === 'eligibility') {
+        item = document.createElement('div');
+        item.className = 'badge-eligibility';
+        item.innerHTML = '<span class="badge-title">Qualification / Eligibility</span><span class="text-muted d-block" style="font-size:10px;">Category / Level</span><span class="badge-status">Qualified / Status</span>';
+        item.querySelectorAll('span').forEach(makeEditable);
+        section.appendChild(item);
+      } else if (type === 'personal') {
+        item = document.createElement('div');
+        item.className = 'personal-detail-item';
+        item.innerHTML = '<span class="personal-detail-label">Detail name:</span><span class="personal-detail-val">Your information</span>';
+        item.querySelectorAll('span').forEach(makeEditable);
+        section.appendChild(item);
+      } else if (type === 'objective' || type === 'declaration') {
+        item = document.createElement('p');
+        item.className = type === 'objective' ? 'objective-text' : 'declaration-text';
+        item.textContent = type === 'objective'
+          ? 'Add another objective or professional summary point.'
+          : 'Add any additional declaration statement.';
+        makeEditable(item);
+        const anchor = header.nextElementSibling;
+        anchor.parentNode.insertBefore(item, anchor.nextSibling);
+      }
+      if (item) {
+        addRemoveControl(item);
+        item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        scheduleAutoSave();
+      }
     }
 
-    // Load Passport Photo from device
-    function loadPhoto(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const img = document.getElementById('passportImg');
-          const prompt = document.getElementById('photoPrompt');
-          img.src = e.target.result;
-          img.style.display = 'block';
-          prompt.style.display = 'none';
+    // Delegated click handler (works even after Gemini updates CV HTML)
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('#removePhotoBtn')) {
+        event.stopPropagation();
+        const img = document.getElementById('passportImg');
+        const frame = document.getElementById('photoFrame');
+        if (img) img.removeAttribute('src');
+        if (frame) frame.classList.remove('has-photo');
+        document.getElementById('photoInput').value = '';
+        scheduleAutoSave();
+        return;
+      }
+      if (event.target.closest('#photoFrame') || event.target.closest('#uploadPhotoBtn')) {
+        document.getElementById('photoInput').click();
+        return;
+      }
+      const addButton = event.target.closest('.add-item-btn');
+      if (addButton) {
+        const header = addButton.closest('.section-header');
+        addEntry(header.dataset.addType, header);
+        return;
+      }
+      const removeButton = event.target.closest('.remove-item-btn');
+      if (removeButton) {
+        const item = removeButton.closest('.repeat-item');
+        if (item) {
+          item.remove();
+          scheduleAutoSave();
+          showToast('Entry removed.', 'secondary');
         }
-        reader.readAsDataURL(file);
       }
-    }
+    });
 
-    // Trigger Print & PDF Save
+    // Photo Upload with size check
+    document.getElementById('photoInput').addEventListener('change', function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 3 * 1024 * 1024) {
+        showToast('Please choose a photo smaller than 3 MB so it saves smoothly.', 'danger');
+        this.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('passportImg');
+        const frame = document.getElementById('photoFrame');
+        img.src = e.target.result;
+        frame.classList.add('has-photo');
+        scheduleAutoSave();
+        showToast('Photo uploaded successfully.', 'success');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Reset CV
+    document.getElementById('resetCvBtn').addEventListener('click', function () {
+      localStorage.removeItem(STORAGE_KEY_HTML);
+      localStorage.removeItem(STORAGE_KEY_THEME);
+      document.body.setAttribute('data-theme', 'navy');
+      cvContent.innerHTML = DEFAULT_CV_HTML;
+      refreshCVControls();
+      updateSaveStatus('Reset to default');
+      showToast('CV reset back to the original template.', 'warning');
+    });
+
+    // Print / PDF
     function printCV() {
-      // Temporarily disable edit highlights before print
       const wasEdit = isEditMode;
-      if (wasEdit) {
-        document.body.classList.remove('edit-mode-active');
-      }
-      
+      if (wasEdit) document.body.classList.remove('edit-mode-active');
       window.print();
-
-      if (wasEdit) {
-        document.body.classList.add('edit-mode-active');
-      }
+      if (wasEdit) document.body.classList.add('edit-mode-active');
     }
+    document.getElementById('printPdfBtn').addEventListener('click', printCV);
 
-    // Download standalone HTML with modified fields
-    function downloadHTML() {
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html' });
+    // Clean HTML Download (never saves open Gemini panel or API key)
+    document.getElementById('saveHtmlBtn').addEventListener('click', function () {
+      const clone = document.documentElement.cloneNode(true);
+      const clonePanel = clone.querySelector('#geminiPanel');
+      if (clonePanel) clonePanel.classList.remove('open');
+      const cloneKey = clone.querySelector('#geminiApiKey');
+      if (cloneKey) cloneKey.setAttribute('value', '');
+      const cloneBody = clone.querySelector('body');
+      if (cloneBody) cloneBody.classList.add('edit-mode-active');
+
+      const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = 'Shameema_Nasari_CV.html';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('HTML file saved!', 'success');
+    });
+
+    // Gemini Helper Logic
+    let geminiPreviousHTML = null;
+    const geminiMessages = document.getElementById('geminiMessages');
+    const geminiStatus = document.getElementById('geminiStatus');
+    const geminiKeyInput = document.getElementById('geminiApiKey');
+    const geminiModelSelect = document.getElementById('geminiModel');
+
+    geminiKeyInput.value = sessionStorage.getItem('gemini_cv_api_key') || '';
+    document.getElementById('geminiLaunch').addEventListener('click', () => document.getElementById('geminiPanel').classList.toggle('open'));
+    document.getElementById('geminiClose').addEventListener('click', () => document.getElementById('geminiPanel').classList.remove('open'));
+    document.getElementById('toggleGeminiKey').addEventListener('click', () => {
+      geminiKeyInput.type = geminiKeyInput.type === 'password' ? 'text' : 'password';
+    });
+    geminiKeyInput.addEventListener('change', () => sessionStorage.setItem('gemini_cv_api_key', geminiKeyInput.value.trim()));
+
+    function geminiAddMessage(text, role = 'bot') {
+      const div = document.createElement('div');
+      div.className = 'gemini-msg ' + role;
+      div.textContent = text;
+      geminiMessages.appendChild(div);
+      geminiMessages.scrollTop = geminiMessages.scrollHeight;
     }
+
+    document.getElementById('geminiClear').addEventListener('click', () => {
+      geminiMessages.innerHTML = '';
+      geminiAddMessage('Chat cleared. What would you like to improve in your CV?');
+    });
+
+    document.getElementById('geminiUndo').addEventListener('click', () => {
+      if (!geminiPreviousHTML) return;
+      cvContent.innerHTML = geminiPreviousHTML;
+      document.getElementById('geminiUndo').disabled = true;
+      geminiPreviousHTML = null;
+      refreshCVControls();
+      scheduleAutoSave();
+      geminiAddMessage('Previous CV version restored.');
+    });
+
+    function safeApplyGeminiHTML(html) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString('<article>' + html + '</article>', 'text/html');
+      doc.querySelectorAll('script,iframe,object,embed,form,link,meta,base').forEach(n => n.remove());
+      doc.querySelectorAll('*').forEach(el => {
+        Array.from(el.attributes).forEach(a => {
+          if (/^on/i.test(a.name) || a.name === 'srcdoc') el.removeAttribute(a.name);
+        });
+      });
+      return doc.body.firstElementChild.innerHTML;
+    }
+
+    async function sendGeminiPrompt() {
+      const prompt = document.getElementById('geminiPrompt').value.trim();
+      const key = geminiKeyInput.value.trim();
+      const model = geminiModelSelect.value;
+
+      if (!prompt) { geminiStatus.textContent = 'Enter what you want Gemini to do.'; return; }
+      if (!key) { geminiStatus.textContent = 'Add your Gemini API key first.'; geminiKeyInput.focus(); return; }
+
+      geminiAddMessage(prompt, 'user');
+      document.getElementById('geminiPrompt').value = '';
+      const send = document.getElementById('geminiSend');
+      send.disabled = true;
+      geminiStatus.textContent = 'Gemini is working on your CV…';
+
+      try {
+        const currentHTML = cvContent.innerHTML;
+        const instruction = `You are an expert CV writer and front-end HTML editor. Edit the current CV based on the user's request. Preserve all existing real facts and do not invent personal details, qualifications, dates, employers, or achievements. Keep the A4 CV structure and existing class names and IDs (especially #photoFrame, #passportImg, #removePhotoBtn, #photoPrompt) intact. Return ONLY valid JSON with exactly these keys: {"reply":"brief explanation of changes","cvHtml":"complete replacement inner HTML for the CV article"}. cvHtml must have no markdown fences, scripts, event handlers, forms, iframe, or external resources. Keep contenteditable="true" on editable elements.
+
+USER REQUEST:
+${prompt}
+
+CURRENT CV ARTICLE INNER HTML:
+${currentHTML}`;
+
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: instruction }] }],
+              generationConfig: { temperature: 0.35, responseMimeType: 'application/json' }
+            })
+          }
+        );
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error?.message || `Gemini API request failed (${response.status}).`);
+        const raw = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+        if (!raw) throw new Error('Gemini returned an empty response.');
+        const result = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
+        if (typeof result.cvHtml !== 'string' || !result.cvHtml.trim()) {
+          throw new Error('Gemini did not return valid CV HTML. Try a more specific prompt.');
+        }
+
+        geminiAddMessage(result.reply || 'I prepared an updated CV. Review and apply it below.');
+        const preview = document.createElement('div');
+        preview.className = 'gemini-msg bot';
+        const note = document.createElement('div');
+        note.textContent = 'Apply this change to your CV preview?';
+        const apply = document.createElement('button');
+        apply.className = 'btn btn-sm btn-success mt-2 me-2';
+        apply.textContent = 'Apply changes';
+        const discard = document.createElement('button');
+        discard.className = 'btn btn-sm btn-outline-secondary mt-2';
+        discard.textContent = 'Discard';
+        preview.append(note, apply, discard);
+        geminiMessages.appendChild(preview);
+        geminiMessages.scrollTop = geminiMessages.scrollHeight;
+
+        apply.addEventListener('click', () => {
+          geminiPreviousHTML = cvContent.innerHTML;
+          cvContent.innerHTML = safeApplyGeminiHTML(result.cvHtml);
+          refreshCVControls();
+          scheduleAutoSave();
+          document.getElementById('geminiUndo').disabled = false;
+          preview.remove();
+          geminiAddMessage('Changes applied. Click "Undo edit" anytime to revert.');
+        });
+        discard.addEventListener('click', () => {
+          preview.remove();
+          geminiAddMessage('Suggested changes discarded.');
+        });
+        geminiStatus.textContent = 'Ready — review the suggestion above.';
+      } catch (err) {
+        geminiStatus.textContent = 'Error';
+        geminiAddMessage('Could not complete request: ' + err.message);
+      } finally {
+        send.disabled = false;
+      }
+    }
+
+    document.getElementById('geminiSend').addEventListener('click', sendGeminiPrompt);
+    document.getElementById('geminiPrompt').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendGeminiPrompt();
+      }
+    });
   </script>
-</body>
-</html>
+
+</body></html>
